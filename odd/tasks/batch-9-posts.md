@@ -23,7 +23,7 @@ Branch: main (direct deploys, repo convention). Delivery: commit per day once th
 - T11 S1b,S2 delegated W10 — CVT transmission (ma1663, 02/12) — done
 - T12 S1b,S2 delegated W11 — truck ABS brakes (mp2659, 02/12) — done
 - T13 S1b,S2 delegated W12 — oxygen sensor (ma1929, 02/12) — done
-- T10 S3 inline — SVG render check, build, cover prompts, upload, commit, push — 29/11 + 30/11 done; 01/12 + 02/12 pending covers
+- T10 S3 inline — SVG render check, build, cover prompts, upload, commit, push — done (69fce8a for 29/11–30/11; final commit for 01/12–02/12)
 
 Route evidence: nine independent posts with disjoint files, ~2,500 words each, launched together (Writer trigger a); Sunday's covers are due before 06:00 Lima.
 
@@ -41,3 +41,5 @@ Route evidence: nine independent posts with disjoint files, ~2,500 words each, l
 - L10 All 12 writers done (W4 cooling, W8 airbag, W9 spark plugs, W10 CVT, W11 truck ABS, W12 lambda). Parent rendered all 12 SVGs in one contact sheet: no overlaps or cut labels. No post links to a later-dated post. `pnpm build` exit 0; future-dated posts are excluded from the build (jumbo/CVT not in dist on 29/11), so all 12 can ship in one commit once covers exist for each day before its rebuild. Waiting for covers.
 - L11 (2026-11-29) ChatGPT refused a message with 3 prompts pasted together ("actividades ilícitas"), most likely the blasting prompt (blast holes, detonating cord). Rewrote prompt 3 without explosives wording (drill rig + drilled holes) and told the user to send one prompt per message.
 - L12 (2026-11-29) User: "los 6 primeros publiquemos". 6 covers (29/11 + 30/11) converted to 1600x900 webp q70 (48–200 KB), signed upload OK, all 6 image URLs 200. PNGs moved to Trash. None of the 6 posts references the 6 posts still uncommitted. Committed the 6 posts; 01/12 and 02/12 stay uncommitted until their covers exist.
+- L13 Sunday posts live (200) ~270 s after push; Monday jumbo 404 today as expected (future-dated, publishes on the 30/11 rebuild).
+- L14 (2026-11-30) Monday posts live (200). User sent the 6 covers for 01/12 and 02/12 (airbag prompt reworded to a static inflated airbag). Converted to 1600x900 webp q70 (48–180 KB), signed upload OK, all 6 image URLs 200, PNGs moved to Trash. Committed and pushed the last 6 posts; they publish on the 01/12 and 02/12 rebuilds.
