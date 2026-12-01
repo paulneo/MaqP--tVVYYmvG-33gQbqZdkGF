@@ -305,3 +305,7 @@ excavación, el uso de entibado y el volumen de hormigón. Para ver cómo se
 traduce en una solución concreta, sigue con [tipos de cimentación en
 construcción](/posts/tipos-de-cimentacion-en-construccion/), y para entender
 el material que se coloca sobre el suelo, lee [qué es el hormigón armado](/posts/que-es-el-hormigon-armado/).
+
+Si vas a excavar, recuerda que la tierra suelta ocupa más volumen que en
+banco: la [calculadora de esponjamiento de suelos](/herramientas/esponjamiento-de-suelos/)
+te da el volumen real que van a transportar los camiones.

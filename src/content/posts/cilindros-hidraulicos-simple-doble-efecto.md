@@ -291,6 +291,9 @@ D = √(4 × A / π) = √(4 × 24,5 / π) = 5,58 cm ≈ 56 mm
 Elegís un cilindro comercial estándar de 63 mm que da margen (0,5 kg
 extra por bar y ojo).
 
+Para repetir este cálculo con otros diámetros o presiones, usá la
+[calculadora de fuerza de cilindro hidráulico](/herramientas/fuerza-cilindro-hidraulico/).
+
 ## Aplicaciones detalladas por máquina
 
 ### En una excavadora Cat 320D

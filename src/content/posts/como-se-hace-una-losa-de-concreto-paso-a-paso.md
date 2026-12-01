@@ -53,6 +53,8 @@ Antes de empezar, tené todo en obra. Parar a buscar material durante el vaciado
 - Madera o planchas de encofrado
 - Puntales metálicos o de madera (sopandas)
 
+Para saber cuánto pedir, calculá el volumen con la [calculadora de cubicaje de hormigón](/herramientas/cubicaje-de-hormigon/), las bolsas con la de [bolsas de cemento por m³](/herramientas/bolsas-de-cemento-por-metro-cubico/) y la arena y la grava con la de [agregados](/herramientas/agregados-hormigon-arena-grava/). El acero sale con la de [kilos de acero por varilla](/herramientas/kilos-de-acero-por-varilla/).
+
 **Herramientas:**
 - Nivel de manguera o nivel láser
 - Metro y escuadra de carpintero

@@ -213,6 +213,15 @@ Para utilizaciones por debajo del 60% del tiempo disponible, el alquiler
 suele ser más barato en costo total. Para utilizaciones altas, comprar y
 mantener la flota gana.
 
+Para cruzar volumen y plazo con números, el sitio tiene calculadoras de
+[rendimiento de excavadora](/herramientas/rendimiento-de-excavadora/),
+[producción de bulldozer](/herramientas/produccion-bulldozer/),
+[producción de motoniveladora](/herramientas/produccion-motoniveladora/) y
+[volquetes por excavadora](/herramientas/numero-de-volquetes-por-excavadora/).
+Para la decisión de comprar o alquilar sirven la de
+[costo por hora de operación](/herramientas/costo-hora-operacion-excavadora/)
+y la de [amortización de maquinaria](/herramientas/amortizacion-maquinaria-pesada/).
+
 ## Seguridad: las tres reglas comunes
 
 Cada máquina tiene su manual y su normativa, pero hay tres reglas que se

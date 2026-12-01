@@ -153,6 +153,11 @@ Todo esto lo hace un ingeniero estructural siguiendo el reglamento
 local (ACI 318, Eurocódigo 2, NSR-10, CIRSOC 201, NTC). No se
 "ojo" una zapata: se calcula.
 
+Lo que sí puedes estimar tú, una vez que tienes las medidas del plano,
+es la cantidad de material: el volumen de concreto con la
+[calculadora de cubicaje](/herramientas/cubicaje-de-hormigon/) y el acero
+con la de [kilos de acero por varilla](/herramientas/kilos-de-acero-por-varilla/).
+
 ## Errores comunes
 
 - **No hacer estudio de suelo**: la falla más cara y la más evitable.

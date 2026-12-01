@@ -40,6 +40,8 @@ Las bombas son dispositivos que transforman energía mecánica en energía hidr�
 
 Los actuadores son componentes que convierten la energía hidráulica de vuelta en energía mecánica. Los tipos más comunes son los cilindros hidráulicos y los motores hidráulicos. Los cilindros hidráulicos producen movimiento lineal, mientras que los motores hidráulicos generan movimiento rotativo.
 
+La fuerza que entrega un cilindro depende de la presión y del área del pistón; puedes calcularla con la [calculadora de fuerza de cilindro hidráulico](/herramientas/fuerza-cilindro-hidraulico/). Si tus datos vienen en psi, bar o MPa, conviértelos antes con el [conversor de presión y torque](/herramientas/conversor-presion-torque/).
+
 ### Válvulas
 
 Las válvulas controlan la dirección, la presión y el caudal del fluido en el sistema. Pueden ser manuales o automáticas y se clasifican en válvulas de control direccional, de presión y de caudal.

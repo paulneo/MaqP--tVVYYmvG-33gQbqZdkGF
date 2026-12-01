@@ -128,6 +128,13 @@ La regla práctica de campo: \*\*siempre conviene una talla por debajo de lo que
 crees que necesitas, no por encima\*\*. Una excavadora sobredimensionada cuesta
 más por hora, consume más combustible y puede no caber donde se necesita.
 
+Para pasar de la talla a números, estima cuántos m³ por hora mueve cada
+modelo con la [calculadora de rendimiento de excavadora](/herramientas/rendimiento-de-excavadora/)
+y compáralo con su [costo por hora de operación](/herramientas/costo-hora-operacion-excavadora/).
+Si la tierra sale en camiones, la calculadora de
+[volquetes por excavadora](/herramientas/numero-de-volquetes-por-excavadora/)
+te dice cuántos necesitas para que la máquina no espere.
+
 ## Errores comunes al trabajar con excavadoras
 
 - **No replantear los servicios enterrados antes de excavar**: cortar un cable

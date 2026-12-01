@@ -165,3 +165,5 @@ Para el proceso completo de ejecución de la losa, mirá [cómo se hace una losa
 Con dosificación estándar 1:2:3, necesitás **8 bolsas de cemento de 42.5 kg por metro cúbico de concreto**, más un 10% de desperdicio. El volumen de la losa sale de multiplicar el área por el espesor en metros. Una losa de 20 m² × 10 cm de espesor necesita alrededor de **18 bolsas** con margen incluido.
 
 Consultá la tabla pivote para las combinaciones de área y espesor más comunes, y recordá que el número de bolsas es solo uno de los materiales a presupuestar. La arena, la grava y el agua tienen la misma importancia para que la mezcla quede con la dosificación correcta.
+
+Para hacer la cuenta con tus medidas, usá la [calculadora de bolsas de cemento por metro cúbico](/herramientas/bolsas-de-cemento-por-metro-cubico/) y, para la arena y la grava, la de [agregados para hormigón](/herramientas/agregados-hormigon-arena-grava/).

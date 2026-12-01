@@ -25,7 +25,7 @@ Los actuadores hidráulicos se clasifican principalmente en dos tipos: actuadore
 
 ## Actuadores Lineales
 
-Los actuadores lineales, conocidos como cilindros hidráulicos, son esenciales en una amplia gama de aplicaciones industriales y móviles. Se componen de varias piezas fundamentales:
+Los actuadores lineales, conocidos como cilindros hidráulicos, son esenciales en una amplia gama de aplicaciones industriales y móviles. Para saber cuánta fuerza entrega un cilindro según su diámetro y la presión del sistema, usa la [calculadora de fuerza de cilindro hidráulico](/herramientas/fuerza-cilindro-hidraulico/). Se componen de varias piezas fundamentales:
 
 ### Piezas que Forman un Cilindro
 
