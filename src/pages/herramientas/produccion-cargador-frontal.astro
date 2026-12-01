@@ -1,0 +1,230 @@
+---
+import ToolLayout from '../../layouts/ToolLayout.astro'
+import ProduccionCargadorFrontal from '../../components/tools/ProduccionCargadorFrontal.svelte'
+---
+
+<ToolLayout slug="produccion-cargador-frontal">
+    <ProduccionCargadorFrontal slot="calculator" client:visible />
+
+    <div slot="explanation">
+        <h2>Cómo se calcula la producción de un cargador frontal</h2>
+        <p>
+            Un cargador frontal trabaja en ciclos: penetra la pila, llena el cucharón, retrocede,
+            avanza hasta el camión o la tolva, descarga y vuelve. La producción horaria sale de
+            multiplicar el material que lleva en cada pase por los ciclos que completa en una hora,
+            corregido por el tiempo realmente productivo:
+        </p>
+        <p class="text-center text-lg font-mono bg-black/[0.03] dark:bg-white/[0.05] p-3 rounded-lg">Q = q × K × (60 / Cm) × E</p>
+        <p>
+            <code>Qb = Q / (1 + esponjamiento)</code> &nbsp;·&nbsp; <code>Qt = Q × densidad suelta</code>
+            &nbsp;·&nbsp; <code>pases = capacidad del camión / (q × K)</code>
+        </p>
+
+        <h3>Variables</h3>
+        <ul>
+            <li><strong>Q</strong> = producción en m³ sueltos por hora</li>
+            <li><strong>q</strong> = capacidad colmada nominal del cucharón (m³), la que indica la ficha técnica según la norma SAE J742 / ISO 7546</li>
+            <li><strong>K</strong> = factor de llenado del cucharón: la fracción de la capacidad colmada que realmente se carga en cada pase</li>
+            <li><strong>Cm</strong> = tiempo de ciclo en minutos (60 / Cm = ciclos por hora)</li>
+            <li><strong>E</strong> = eficiencia de trabajo (minutos efectivos por hora / 60; 50 min/h = 0,83)</li>
+            <li><strong>Qb</strong> = producción en m³ en banco por hora, útil para comparar con volúmenes de proyecto</li>
+            <li><strong>Qt</strong> = producción en toneladas por hora, con la densidad del material suelto</li>
+        </ul>
+
+        <h3>Factor de llenado (K): valores de referencia</h3>
+        <p>
+            Son rangos de referencia como los que publican los manuales de rendimiento de los fabricantes
+            para cargadores de ruedas, no datos de una máquina en particular. Si el fabricante de su
+            equipo o sus mediciones en obra indican otro valor, use ese.
+        </p>
+        <ul>
+            <li><strong>Agregados húmedos mezclados</strong>: 0,95 - 1,00</li>
+            <li><strong>Agregados uniformes hasta 3 mm</strong>: 0,95 - 1,00 · de 3 a 9 mm: 0,90 - 0,95 · de 12 mm en adelante: 0,85 - 0,90</li>
+            <li><strong>Tierra húmeda (marga)</strong>: 1,00 - 1,10 · <strong>mezclas de roca y tierra</strong>: 1,00 - 1,20</li>
+            <li><strong>Suelo con bolones y raíces</strong>: 0,80 - 1,00 · <strong>materiales cementados</strong>: 0,85 - 0,95</li>
+            <li><strong>Roca volada</strong>: bien volada 0,80 - 0,95 · voladura regular 0,75 - 0,90 · mal volada 0,60 - 0,75</li>
+        </ul>
+        <p>
+            Un K mayor que 1 significa que el operador carga por encima del colmo nominal, algo posible
+            con materiales cohesivos que forman un montículo alto. En roca, la fragmentación manda: una
+            mala voladura deja huecos en el cucharón y hace caer el llenado.
+        </p>
+
+        <h3>Tiempo de ciclo (Cm)</h3>
+        <p>
+            El <strong>ciclo básico</strong> de un cargador de ruedas (cargar, cuatro cambios de dirección,
+            el ciclo completo del sistema hidráulico y descargar, con un recorrido mínimo) ronda, como
+            referencia, <strong>0,45 a 0,60 min</strong>: los cargadores pequeños y medianos quedan en el
+            extremo bajo y los grandes en el alto. A ese valor se suman o restan ajustes de unas
+            centésimas de minuto: material mezclado o muy grueso, pila baja o formada por descarga de
+            camiones, un camión o tolva estrecha o frágil y una operación irregular lo alargan; una
+            operación constante y bien coordinada con los camiones lo acorta.
+        </p>
+        <p>
+            Si el cargador además <strong>carga y acarrea</strong>, sume el tiempo de viaje de ida y vuelta
+            (distancia / velocidad, con 1 km/h = 16,67 m/min). Lo más confiable es cronometrar varios
+            ciclos en obra y usar el promedio.
+        </p>
+
+        <h3>Ejemplo resuelto con los valores por defecto</h3>
+        <p>
+            Un cargador mediano con cucharón de <strong>3,5 m³</strong> colmados carga grava de 12 a 20 mm
+            (K = 0,90) en volquetes de <strong>15 m³</strong>. El tiempo de ciclo es 0,55 min (ciclo básico
+            de referencia de 0,50 min más 0,05 min de ajustes por la pila y el camión) y la eficiencia
+            0,83 (50 minutos efectivos por hora). La grava tiene 15 % de esponjamiento y una densidad
+            suelta de 1,6 t/m³.
+        </p>
+        <ol>
+            <li>Carga por pase: q × K = 3,5 × 0,90 = <strong>3,15 m³ sueltos</strong> (3,15 × 1,6 = 5,04 t).</li>
+            <li>Ciclos por hora: 60 / 0,55 = <strong>109,1</strong>.</li>
+            <li>Producción: Q = 3,15 × 109,1 × 0,83 = <strong>285,2 m³ sueltos/h</strong>.</li>
+            <li>En banco: 285,2 / 1,15 = <strong>248,0 m³/h</strong>.</li>
+            <li>En peso: 285,2 × 1,6 = <strong>456 t/h</strong>.</li>
+            <li>Jornada de 8 horas: 2.282 m³ sueltos, es decir, 1.984 m³ en banco.</li>
+            <li>Pases por volquete: 15 / 3,15 = 4,76, redondeado hacia arriba a <strong>5 pases</strong>. Con 4 pases completos el volquete queda al 84 %; el quinto pase lleva el 76 % de un cucharón para completarlo. Con 5 cucharones llenos quedaría al 105 %, es decir, sobrecargado.</li>
+            <li>Tiempo de carga del volquete: 5 × 0,55 = <strong>2,75 min</strong>, más el tiempo que tarda el camión en cuadrarse.</li>
+        </ol>
+
+        <h3>Cuántos pases conviene para cargar un camión</h3>
+        <p>
+            Como referencia práctica, el cargador y el camión están bien emparejados cuando el camión se
+            llena en <strong>3 a 6 pases</strong>. Con menos pases, el cucharón es grande para la tolva y
+            se derrama material o se golpea el camión; con más, el camión espera demasiado bajo el
+            cargador y la flota rinde menos. El número de pases se redondea hacia arriba, y el último
+            pase suele ser parcial para no superar la carga útil del camión. Si cuenta la capacidad en
+            toneladas, la calculadora usa la densidad suelta para el peso por pase. Para dimensionar la
+            flota de camiones a partir del tiempo de carga use la
+            <a href="/herramientas/numero-de-volquetes-por-excavadora/">calculadora de número de volquetes</a>.
+        </p>
+
+        <h3>Qué variable pesa más</h3>
+        <p>
+            La producción es inversamente proporcional al tiempo de ciclo. Con los datos del ejemplo:
+        </p>
+        <ul>
+            <li>Ciclo de 0,50 min: unos 314 m³/h sueltos</li>
+            <li>Ciclo de 0,55 min: unos 285 m³/h</li>
+            <li>Ciclo de 0,65 min: unos 241 m³/h</li>
+            <li>Carga y acarreo de 60 m (ida a 10 km/h y vuelta a 12 km/h, unos 0,66 min más): ciclo de 1,21 min y unos 130 m³/h</li>
+        </ul>
+        <p>
+            Bajar el factor de llenado de 0,90 a 0,80 deja la producción en unos 254 m³/h, y trabajar con
+            una eficiencia de 0,75 en lugar de 0,83, en unos 258 m³/h. Por eso el acarreo largo con el
+            cargador es caro: más allá de distancias cortas conviene cargar camiones.
+        </p>
+
+        <h3>Cómo interpretar el resultado</h3>
+        <p>
+            El resultado es una producción de planificación en volumen suelto, el mismo que se mide en
+            la tolva del camión. Para un volumen de proyecto medido en banco use el valor en banco; el
+            esponjamiento propio de su material puede calcularlo con la
+            <a href="/herramientas/esponjamiento-de-suelos/">calculadora de esponjamiento de suelos</a>.
+            Cuando el cargador alimenta camiones, la producción real queda limitada por el elemento más
+            lento: si los camiones no llegan a tiempo, el cargador espera y la cifra calculada no se
+            alcanza. Compare con lo medido durante un par de turnos (camiones cargados por hora o
+            pesajes en báscula) y ajuste K, el ciclo y la eficiencia hasta que coincidan.
+        </p>
+
+        <h3>Errores comunes al calcular</h3>
+        <ul>
+            <li><strong>Usar la capacidad del cucharón sin factor de llenado</strong>: el cucharón casi nunca lleva exactamente su capacidad colmada; en roca puede quedar bastante por debajo.</li>
+            <li><strong>Confundir m³ sueltos con m³ en banco</strong>: el cucharón y la tolva se llenan con material suelto; los volúmenes de proyecto suelen medirse en banco.</li>
+            <li><strong>Usar la densidad en banco para pasar a toneladas</strong>: el material en el cucharón ya está esponjado; use la densidad suelta.</li>
+            <li><strong>Copiar el ciclo básico sin ajustes</strong>: pila baja, camión estrecho o acarreo alargan el ciclo; el ciclo básico supone condiciones favorables.</li>
+            <li><strong>Suponer 60 minutos útiles por hora</strong>: esperas de camiones, limpieza del frente y traslados reducen el tiempo productivo; 45 a 50 minutos es más realista.</li>
+            <li><strong>Redondear los pases hacia abajo sin revisar el llenado</strong>: el camión viaja con menos carga de la que puede llevar; redondear hacia arriba y llenar todos los cucharones lo sobrecarga.</li>
+            <li><strong>Ignorar la carga de vuelco del cargador</strong>: un cucharón grande con material pesado puede superar la carga útil recomendada; el fabricante indica qué tamaño de cucharón corresponde a cada densidad.</li>
+        </ul>
+
+        <h3>Artículos relacionados</h3>
+        <ul>
+            <li><a href="/posts/operacion-cargadores-frontales/">Operación de cargadores frontales</a></li>
+            <li><a href="/posts/componentes-cargador-frontal/">Partes y componentes de un cargador Komatsu: sistema y funcionamiento</a></li>
+            <li><a href="/posts/tipos-cargadores-frontales/">Tipos de cargadores frontales: sobre orugas vs sobre ruedas</a></li>
+            <li><a href="/posts/sistema-hidraulico-cargador-frontal/">Sistema hidráulico y herramientas de trabajo en cargadores frontales</a></li>
+            <li><a href="/posts/diferencia-retroexcavadora-cargador-frontal/">Diferencia entre retroexcavadora y cargador frontal</a></li>
+        </ul>
+
+        <h3>Herramientas relacionadas</h3>
+        <ul>
+            <li><a href="/herramientas/numero-de-volquetes-por-excavadora/">Número de volquetes por excavadora</a></li>
+            <li><a href="/herramientas/esponjamiento-de-suelos/">Esponjamiento de suelos</a></li>
+            <li><a href="/herramientas/rendimiento-de-excavadora/">Rendimiento de excavadora</a></li>
+            <li><a href="/herramientas/consumo-combustible-maquinaria/">Consumo de combustible de maquinaria</a></li>
+        </ul>
+    </div>
+
+    <div slot="faq">
+        <details class="mb-3 p-4 rounded-lg bg-black/[0.02] dark:bg-white/[0.03] border border-black/[0.05] dark:border-white/[0.06]">
+            <summary class="font-semibold cursor-pointer text-[var(--deep-text)] dark:text-white/90">
+                ¿Cuántos m³ por hora mueve un cargador frontal?
+            </summary>
+            <p class="mt-3 text-black/70 dark:text-white/70 leading-relaxed">
+                Depende del cucharón, el material y el ciclo. Como referencia (no es un dato de fabricante), un cargador mediano con cucharón de 3,5 m³ cargando grava en camiones, con un ciclo de 0,55 min y 50 minutos efectivos por hora, produce unos <strong>285 m³ sueltos por hora</strong>, que equivalen a unos 248 m³/h en banco con 15 % de esponjamiento. Si además acarrea el material 60 m, baja a unos 130 m³/h.
+            </p>
+        </details>
+
+        <details class="mb-3 p-4 rounded-lg bg-black/[0.02] dark:bg-white/[0.03] border border-black/[0.05] dark:border-white/[0.06]">
+            <summary class="font-semibold cursor-pointer text-[var(--deep-text)] dark:text-white/90">
+                ¿Qué es el factor de llenado del cucharón?
+            </summary>
+            <p class="mt-3 text-black/70 dark:text-white/70 leading-relaxed">
+                Es la fracción de la capacidad colmada nominal que realmente se carga en cada pase. Como referencia, va de 0,95 a 1,10 en tierras húmedas y agregados mezclados, de 0,85 a 0,95 en agregados de tamaño uniforme y de 0,60 a 0,95 en roca volada, según la fragmentación. Con 3,5 m³ y K = 0,90, cada pase lleva 3,15 m³ sueltos.
+            </p>
+        </details>
+
+        <details class="mb-3 p-4 rounded-lg bg-black/[0.02] dark:bg-white/[0.03] border border-black/[0.05] dark:border-white/[0.06]">
+            <summary class="font-semibold cursor-pointer text-[var(--deep-text)] dark:text-white/90">
+                ¿Qué tiempo de ciclo uso para un cargador frontal?
+            </summary>
+            <p class="mt-3 text-black/70 dark:text-white/70 leading-relaxed">
+                Como referencia, el ciclo básico de carga y descarga con recorrido mínimo ronda 0,45 a 0,60 min según el tamaño del cargador, más unas centésimas de minuto por las condiciones de la pila, el material y el camión. Si el cargador transporta el material, sume el tiempo de ida y vuelta. Lo mejor es cronometrar al menos diez ciclos en obra y usar el promedio.
+            </p>
+        </details>
+
+        <details class="mb-3 p-4 rounded-lg bg-black/[0.02] dark:bg-white/[0.03] border border-black/[0.05] dark:border-white/[0.06]">
+            <summary class="font-semibold cursor-pointer text-[var(--deep-text)] dark:text-white/90">
+                ¿Cuántos pases necesita un cargador para llenar un volquete?
+            </summary>
+            <p class="mt-3 text-black/70 dark:text-white/70 leading-relaxed">
+                Divida la capacidad del volquete entre la carga por pase (q × K) y redondee hacia arriba. Con un volquete de 15 m³ y un cucharón de 3,5 m³ con K = 0,90: 15 / 3,15 = 4,76, es decir, <strong>5 pases</strong>, el último parcial. Como referencia práctica, un buen emparejamiento llena el camión en 3 a 6 pases.
+            </p>
+        </details>
+
+        <details class="mb-3 p-4 rounded-lg bg-black/[0.02] dark:bg-white/[0.03] border border-black/[0.05] dark:border-white/[0.06]">
+            <summary class="font-semibold cursor-pointer text-[var(--deep-text)] dark:text-white/90">
+                ¿Cómo paso la producción a toneladas por hora?
+            </summary>
+            <p class="mt-3 text-black/70 dark:text-white/70 leading-relaxed">
+                Multiplique la producción en m³ sueltos por hora por la densidad del material suelto. Con 285,2 m³/h y 1,6 t/m³ resultan unas 456 t/h. No use la densidad en banco: el material en el cucharón ya está esponjado y pesa menos por m³.
+            </p>
+        </details>
+
+        <details class="mb-3 p-4 rounded-lg bg-black/[0.02] dark:bg-white/[0.03] border border-black/[0.05] dark:border-white/[0.06]">
+            <summary class="font-semibold cursor-pointer text-[var(--deep-text)] dark:text-white/90">
+                ¿Cuál es la diferencia entre m³ sueltos y m³ en banco?
+            </summary>
+            <p class="mt-3 text-black/70 dark:text-white/70 leading-relaxed">
+                El m³ en banco es el material en su estado natural, antes de excavarlo; el m³ suelto es el mismo material después de removido, con más vacíos. Se relacionan con el esponjamiento: <strong>Vb = Vs / (1 + esponjamiento)</strong>. Con 15 %, 285,2 m³ sueltos equivalen a 248,0 m³ en banco. Puede calcular el esponjamiento con la <a href="/herramientas/esponjamiento-de-suelos/">calculadora de esponjamiento de suelos</a>.
+            </p>
+        </details>
+
+        <details class="mb-3 p-4 rounded-lg bg-black/[0.02] dark:bg-white/[0.03] border border-black/[0.05] dark:border-white/[0.06]">
+            <summary class="font-semibold cursor-pointer text-[var(--deep-text)] dark:text-white/90">
+                ¿Conviene acarrear el material con el cargador frontal?
+            </summary>
+            <p class="mt-3 text-black/70 dark:text-white/70 leading-relaxed">
+                Solo en distancias cortas. Cada metro de acarreo alarga el ciclo y la producción cae en la misma proporción: en el ejemplo, 60 m de acarreo más que duplican el ciclo (de 0,55 a 1,21 min) y reducen la producción de 285 a unos 130 m³/h. Para distancias mayores suele ser más económico cargar camiones y dejar que ellos transporten.
+            </p>
+        </details>
+
+        <details class="p-4 rounded-lg bg-black/[0.02] dark:bg-white/[0.03] border border-black/[0.05] dark:border-white/[0.06]">
+            <summary class="font-semibold cursor-pointer text-[var(--deep-text)] dark:text-white/90">
+                ¿Puedo usar esta calculadora para estimar el costo por m³?
+            </summary>
+            <p class="mt-3 text-black/70 dark:text-white/70 leading-relaxed">
+                Sí, como segundo paso. Divida el costo horario del cargador (incluyendo operador y combustible) entre la producción en m³ por hora. Para el combustible puede apoyarse en la <a href="/herramientas/consumo-combustible-maquinaria/">calculadora de consumo de combustible de maquinaria</a>.
+            </p>
+        </details>
+    </div>
+</ToolLayout>

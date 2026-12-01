@@ -33,7 +33,7 @@ El **sistema de volteo** controla la inclinación del cucharón, permitiendo vac
 
 ### Cucharon
 
-El **cucharon** es el elemento frontal que se utiliza para recoger y transportar materiales. En un cargador Komatsu, el cucharón está diseñado para soportar grandes cargas y resistir condiciones extremas. Su tamaño y forma dependen del tipo de trabajo, pudiendo variar en capacidad y diseño para ajustarse a materiales específicos como tierra, grava o rocas.
+El **cucharon** es el elemento frontal que se utiliza para recoger y transportar materiales. En un cargador Komatsu, el cucharón está diseñado para soportar grandes cargas y resistir condiciones extremas. Su tamaño y forma dependen del tipo de trabajo, pudiendo variar en capacidad y diseño para ajustarse a materiales específicos como tierra, grava o rocas. La capacidad del cucharón, junto con el factor de llenado y el tiempo de ciclo, define cuánto material mueve el cargador por hora; puede estimarlo con la [calculadora de producción de cargador frontal](/herramientas/produccion-cargador-frontal/).
 
 ### Cilindro de Volteo
 

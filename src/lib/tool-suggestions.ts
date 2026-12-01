@@ -57,6 +57,8 @@ const SLUG_RULES: { keywords: RegExp; toolSlug: string }[] = [
   { keywords: /amortizacion|depreciacion|vida-util-maquinaria|valor-contable/, toolSlug: 'amortizacion-maquinaria-pesada' },
   { keywords: /montacarga|autoelevador|forklift|centro-de-carga/, toolSlug: 'capacidad-montacargas-centro-de-carga' },
   { keywords: /tkph|neumaticos-otr|neumatico-otr|llantas-otr/, toolSlug: 'tkph-neumaticos-otr' },
+  { keywords: /cargador-frontal|cargadores-frontales/, toolSlug: 'produccion-cargador-frontal' },
+  { keywords: /bomba-hidraulica|bombas-hidraulicas|bombas-motores-hidraulicos/, toolSlug: 'caudal-potencia-bomba-hidraulica' },
 ]
 
 // Fallback por categoría — si ningún slug matchea, sugerir según la categoría del post.

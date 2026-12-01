@@ -1,0 +1,212 @@
+---
+import ToolLayout from '../../layouts/ToolLayout.astro'
+import CaudalPotenciaBomba from '../../components/tools/CaudalPotenciaBomba.svelte'
+---
+
+<ToolLayout slug="caudal-potencia-bomba-hidraulica">
+    <CaudalPotenciaBomba slot="calculator" client:visible />
+
+    <div slot="explanation">
+        <h2>Cómo se calcula el caudal y la potencia de una bomba hidráulica</h2>
+        <p>
+            Una bomba hidráulica de desplazamiento positivo entrega, en cada vuelta del eje, un
+            volumen fijo de aceite: su <strong>cilindrada</strong> o desplazamiento (Vg). Multiplicada
+            por las rpm da el <strong>caudal teórico</strong>. Parte de ese aceite se fuga internamente
+            por los juegos entre piezas, así que el <strong>caudal real</strong> es menor; la relación
+            entre ambos es el <strong>rendimiento volumétrico</strong> (ηv). La bomba, además, pierde
+            energía por fricción y por la viscosidad del aceite (<strong>rendimiento hidromecánico</strong>,
+            ηhm). El producto de los dos es el <strong>rendimiento total</strong> (ηt), que define cuánta
+            potencia le pide la bomba al motor.
+        </p>
+        <p class="text-center text-lg font-mono bg-black/[0.03] dark:bg-white/[0.05] p-3 rounded-lg">
+            Qt = Vg × n / 1000 &nbsp;·&nbsp; Q = Qt × ηv &nbsp;·&nbsp; Ph = p × Q / 600 &nbsp;·&nbsp; Pin = Ph / ηt
+        </p>
+        <p>
+            El torque que la bomba exige en el eje sale de la cilindrada y la presión:
+            <code>T = Vg × Δp / (20π × ηhm)</code>, con <code>ηhm = ηt / ηv</code>. Es coherente con la
+            potencia de entrada: Pin = T × ω, donde ω = 2π × n / 60.
+        </p>
+
+        <h3>Variables</h3>
+        <ul>
+            <li><strong>Vg</strong> = cilindrada de la bomba (cm³/rev); en bombas de desplazamiento variable, la cilindrada en la condición que analiza (la máxima figura en el catálogo)</li>
+            <li><strong>n</strong> = velocidad del eje de la bomba (rpm)</li>
+            <li><strong>Qt</strong> = caudal teórico (L/min) y <strong>Q</strong> = caudal real (L/min)</li>
+            <li><strong>p</strong> o <strong>Δp</strong> = presión de trabajo (bar): diferencia entre la salida y la succión, que en circuito abierto está cerca de 0 bar manométricos</li>
+            <li><strong>Ph</strong> = potencia hidráulica que entrega la bomba al aceite (kW)</li>
+            <li><strong>Pin</strong> = potencia mecánica que debe recibir la bomba en el eje (kW)</li>
+            <li><strong>ηv, ηhm, ηt</strong> = rendimientos volumétrico, hidromecánico y total (fracción de 0 a 1)</li>
+            <li><strong>T</strong> = torque en el eje de la bomba (N·m)</li>
+        </ul>
+
+        <h3>Constantes y unidades</h3>
+        <p>
+            El 1000 convierte cm³/min a L/min. El <strong>600</strong> sale de las unidades: 1 bar =
+            100.000 Pa y 1 L/min = 1/60.000 m³/s, así que bar × L/min / 600 da kW. En unidades
+            imperiales la regla equivalente es <code>HP = psi × gpm / 1714</code> (galones de EE. UU.);
+            la calculadora muestra ambas. Las conversiones usadas son 1 gal (EE. UU.) = 3,785 L, 1 in³ = 16,387 cm³ y
+            1 hp = 0,7457 kW; para presión y torque, 1 bar = 14,504 psi y 1 lb·ft = 1,356 N·m, las
+            mismas del <a href="/herramientas/conversor-presion-torque/">conversor de presión y torque</a>.
+        </p>
+
+        <h3>Valores de referencia de los rendimientos</h3>
+        <p>
+            Los valores siguientes son <strong>referencias</strong> para bombas en buen estado a
+            presión y viscosidad normales; el catálogo del fabricante, que da los rendimientos según
+            presión y rpm, siempre prevalece:
+        </p>
+        <ul>
+            <li><strong>Rendimiento volumétrico</strong>: alrededor de 0,85 a 0,95 en bombas de engranajes y de 0,92 a 0,97 en bombas de pistones. Baja con el desgaste, con la presión y con el aceite caliente o demasiado fluido.</li>
+            <li><strong>Rendimiento hidromecánico</strong>: alrededor de 0,85 a 0,95.</li>
+            <li><strong>Rendimiento total</strong>: el producto de ambos, típicamente entre 0,80 y 0,90.</li>
+        </ul>
+
+        <h3>Ejemplo resuelto con los valores por defecto</h3>
+        <p>
+            Es el mismo caso de la guía de <a href="/posts/bombas-hidraulicas/">bombas hidráulicas</a>:
+            una bomba de pistones axiales de <strong>100 cm³/rev</strong> girando a
+            <strong>2.000 rpm</strong>, que en la prueba de caudal entrega 188 L/min a
+            <strong>250 bar</strong> (rendimiento volumétrico de <strong>94 %</strong>) y tiene un
+            rendimiento total de <strong>85 %</strong>.
+        </p>
+        <ol>
+            <li>Caudal teórico: Qt = 100 × 2.000 / 1000 = <strong>200 L/min</strong>.</li>
+            <li>Caudal real: Q = 200 × 0,94 = <strong>188 L/min</strong> (≈ 49,7 gpm). La fuga interna es de 12 L/min.</li>
+            <li>Potencia hidráulica: Ph = 250 × 188 / 600 = <strong>78,3 kW</strong>.</li>
+            <li>Potencia en el eje: Pin = 78,3 / 0,85 = <strong>92,2 kW</strong> (≈ 123,6 hp). La diferencia, 13,8 kW, se convierte en calor dentro de la bomba.</li>
+            <li>Rendimiento hidromecánico: ηhm = 0,85 / 0,94 = <strong>90,4 %</strong>.</li>
+            <li>Torque en el eje: T = 100 × 250 / (20π × 0,904) = <strong>440 N·m</strong> (≈ 325 lb·ft). Comprobación: 440 × 2π × 2.000 / 60 = 92,2 kW.</li>
+            <li>En unidades imperiales: 250 bar ≈ 3.626 psi, y HP = 3.626 × 49,7 / 1714 ≈ <strong>105 hp</strong> de potencia hidráulica, igual que 78,3 kW / 0,7457.</li>
+        </ol>
+        <p>
+            En el modo inverso, si necesita 188 L/min reales a 2.000 rpm con un rendimiento
+            volumétrico de 94 %, la cilindrada necesaria es Vg = 188 × 1000 / (2.000 × 0,94) =
+            <strong>100 cm³/rev</strong>.
+        </p>
+
+        <h3>Cómo interpretar el resultado</h3>
+        <p>
+            <strong>Caudal real frente a teórico.</strong> La diferencia entre ambos es la fuga interna
+            de la bomba y crece con el desgaste. Por eso el caudal medido con un caudalímetro de carga a
+            la presión de prueba, comparado con el teórico, es el mejor indicador del estado de la bomba:
+            si el rendimiento volumétrico cae de forma marcada respecto del valor de la bomba nueva, o el
+            caudal queda por debajo del mínimo que fija el manual, la bomba está gastada. Mida siempre
+            con el aceite a temperatura de trabajo y a las rpm indicadas; el caudal libre, sin presión,
+            no revela la fuga.
+        </p>
+        <p>
+            <strong>Potencia frente a la del motor.</strong> La potencia en el eje es lo que la bomba le
+            pide al motor diésel o eléctrico en esa condición. Compárela con la potencia disponible del
+            motor a esas rpm, descontando lo que consumen otros equipos (ventilador, otras bombas,
+            alternador, transmisión). Si la supera, el motor se ahoga o baja de vueltas. Las bombas de
+            desplazamiento variable con limitador de potencia reducen la cilindrada cuando sube la
+            presión justamente para no pasar ese límite: en ellas, el cálculo con la cilindrada máxima y
+            la presión máxima a la vez da un valor que la máquina no alcanza en la práctica.
+        </p>
+        <p>
+            <strong>Calor.</strong> La diferencia entre la potencia en el eje y la hidráulica se
+            transforma en calor en la bomba, y el aceite la lleva al enfriador. Una bomba que pierde
+            rendimiento calienta más el aceite aunque el equipo trabaje igual.
+        </p>
+
+        <h3>Errores comunes al calcular</h3>
+        <ul>
+            <li><strong>Mezclar unidades de cilindrada</strong>: muchos catálogos estadounidenses dan la cilindrada en in³/rev. Una bomba de 6,1 in³/rev tiene unos 100 cm³/rev (multiplique por 16,387); ingresar 6,1 como si fueran cm³ da un caudal 16 veces menor.</li>
+            <li><strong>Usar la presión del alivio en lugar de la de trabajo</strong>: el alivio es el máximo del circuito, no la presión con la que la bomba trabaja la mayor parte del tiempo. Úselo solo si quiere el caso extremo.</li>
+            <li><strong>Olvidar los rendimientos</strong>: con 100 % en ambos campos el caudal sale sobrestimado y la potencia en el eje subestimada; en el ejemplo, el motor necesitaría 83,3 kW en lugar de 92,2 kW.</li>
+            <li><strong>Usar las rpm del motor cuando la bomba va por una caja de transferencia</strong>: aplique la relación de transmisión para obtener las rpm reales del eje de la bomba.</li>
+            <li><strong>Confundir potencia hidráulica con potencia en el eje</strong>: para elegir el motor manda la potencia en el eje, que siempre es mayor.</li>
+            <li><strong>Aplicar la regla 600 con psi y gpm</strong>: el 600 vale solo para bar y L/min; con psi y gpm se usa 1714.</li>
+        </ul>
+
+        <h3>Artículos relacionados</h3>
+        <ul>
+            <li><a href="/posts/bombas-hidraulicas/">Bombas hidráulicas: tipos, rendimiento, cavitación y pruebas de caudal</a></li>
+            <li><a href="/posts/bombas-hidraulicas-tipos-engranajes-paletas-pistones/">Bombas hidráulicas: tipos de engranajes, paletas y pistones explicados</a></li>
+            <li><a href="/posts/como-funciona-la-bomba-hidraulica-de-una-excavadora/">Cómo funciona la bomba hidráulica de una excavadora</a></li>
+            <li><a href="/posts/principios-hidraulica/">Principios fundamentales de la hidráulica</a></li>
+            <li><a href="/posts/fallas-comunes-sistema-hidraulico-diagnostico/">Fallas comunes del sistema hidráulico y cómo diagnosticarlas</a></li>
+            <li><a href="/posts/simbolos-hidraulicos-iso-1219-como-leer/">Símbolos hidráulicos ISO 1219: cómo leer un esquema hidráulico</a></li>
+        </ul>
+
+        <h3>Herramientas relacionadas</h3>
+        <ul>
+            <li><a href="/herramientas/fuerza-cilindro-hidraulico/">Fuerza de cilindro hidráulico</a>: con el caudal real que obtuvo aquí calcula la velocidad del cilindro, y con la presión, su fuerza.</li>
+            <li><a href="/herramientas/conversor-presion-torque/">Conversor de presión y torque</a>: para pasar bar, psi, MPa, N·m y lb·ft.</li>
+        </ul>
+    </div>
+
+    <div slot="faq">
+        <details class="mb-3 p-4 rounded-lg bg-black/[0.02] dark:bg-white/[0.03] border border-black/[0.05] dark:border-white/[0.06]">
+            <summary class="font-semibold cursor-pointer text-[var(--deep-text)] dark:text-white/90">
+                ¿Cómo se calcula el caudal de una bomba hidráulica?
+            </summary>
+            <p class="mt-3 text-black/70 dark:text-white/70 leading-relaxed">
+                Multiplique la cilindrada (cm³/rev) por las rpm y divida por 1000 para obtener el caudal teórico en L/min: <strong>Qt = Vg × n / 1000</strong>. Luego multiplique por el rendimiento volumétrico para el caudal real. Una bomba de 100 cm³/rev a 2.000 rpm da 200 L/min teóricos y, con 94 % de rendimiento volumétrico, 188 L/min reales.
+            </p>
+        </details>
+
+        <details class="mb-3 p-4 rounded-lg bg-black/[0.02] dark:bg-white/[0.03] border border-black/[0.05] dark:border-white/[0.06]">
+            <summary class="font-semibold cursor-pointer text-[var(--deep-text)] dark:text-white/90">
+                ¿Qué potencia necesita una bomba hidráulica?
+            </summary>
+            <p class="mt-3 text-black/70 dark:text-white/70 leading-relaxed">
+                Primero calcule la potencia hidráulica, <strong>Ph (kW) = p (bar) × Q (L/min) / 600</strong>, y divídala por el rendimiento total para obtener la potencia en el eje. Con 188 L/min a 250 bar la potencia hidráulica es 78,3 kW y, con un rendimiento total de 85 %, el motor debe entregar 92,2 kW a la bomba.
+            </p>
+        </details>
+
+        <details class="mb-3 p-4 rounded-lg bg-black/[0.02] dark:bg-white/[0.03] border border-black/[0.05] dark:border-white/[0.06]">
+            <summary class="font-semibold cursor-pointer text-[var(--deep-text)] dark:text-white/90">
+                ¿De dónde sale el 600 de la fórmula de potencia?
+            </summary>
+            <p class="mt-3 text-black/70 dark:text-white/70 leading-relaxed">
+                De convertir unidades: 1 bar son 100.000 Pa y 1 L/min son 1/60.000 m³/s. Presión por caudal en esas unidades da vatios divididos por 600.000, es decir, kilovatios divididos por 600. En unidades imperiales el equivalente es <strong>HP = psi × gpm / 1714</strong>.
+            </p>
+        </details>
+
+        <details class="mb-3 p-4 rounded-lg bg-black/[0.02] dark:bg-white/[0.03] border border-black/[0.05] dark:border-white/[0.06]">
+            <summary class="font-semibold cursor-pointer text-[var(--deep-text)] dark:text-white/90">
+                ¿Qué rendimiento volumétrico indica que la bomba está gastada?
+            </summary>
+            <p class="mt-3 text-black/70 dark:text-white/70 leading-relaxed">
+                No hay un número único: lo fija el manual del equipo como caudal mínimo a una presión y rpm de prueba. Como referencia, una bomba nueva suele estar entre 85 y 97 % según el tipo (más bajo en engranajes, más alto en pistones), y una caída marcada respecto de ese valor (por ejemplo, de 94 % a 85 %) indica fuga interna por desgaste. La <a href="/posts/bombas-hidraulicas/">guía de bombas hidráulicas</a> explica cómo hacer la prueba de caudal.
+            </p>
+        </details>
+
+        <details class="mb-3 p-4 rounded-lg bg-black/[0.02] dark:bg-white/[0.03] border border-black/[0.05] dark:border-white/[0.06]">
+            <summary class="font-semibold cursor-pointer text-[var(--deep-text)] dark:text-white/90">
+                ¿Cómo calculo el torque en el eje de la bomba?
+            </summary>
+            <p class="mt-3 text-black/70 dark:text-white/70 leading-relaxed">
+                Con <strong>T (N·m) = Vg (cm³/rev) × Δp (bar) / (20π × ηhm)</strong>. Para 100 cm³/rev a 250 bar y un rendimiento hidromecánico de 90,4 %, el torque es 440 N·m. Ese valor sirve para verificar el acople, el eje estriado o la toma de fuerza que acciona la bomba.
+            </p>
+        </details>
+
+        <details class="mb-3 p-4 rounded-lg bg-black/[0.02] dark:bg-white/[0.03] border border-black/[0.05] dark:border-white/[0.06]">
+            <summary class="font-semibold cursor-pointer text-[var(--deep-text)] dark:text-white/90">
+                ¿Qué cilindrada necesito para un caudal determinado?
+            </summary>
+            <p class="mt-3 text-black/70 dark:text-white/70 leading-relaxed">
+                Despeje la fórmula: <strong>Vg = Q × 1000 / (n × ηv)</strong>. Para 188 L/min reales a 2.000 rpm con 94 % de rendimiento volumétrico se necesitan 100 cm³/rev. Use el modo «El caudal que necesita» de la calculadora y elija la cilindrada comercial inmediata superior.
+            </p>
+        </details>
+
+        <details class="mb-3 p-4 rounded-lg bg-black/[0.02] dark:bg-white/[0.03] border border-black/[0.05] dark:border-white/[0.06]">
+            <summary class="font-semibold cursor-pointer text-[var(--deep-text)] dark:text-white/90">
+                ¿Qué presión debo usar en el cálculo?
+            </summary>
+            <p class="mt-3 text-black/70 dark:text-white/70 leading-relaxed">
+                La presión de trabajo de la condición que quiere analizar. Si usa la presión de ajuste del alivio obtiene el caso extremo, útil para dimensionar el motor de una bomba de desplazamiento fijo, pero no la potencia habitual. En bombas de desplazamiento variable con limitador de potencia, a la presión máxima la cilindrada ya es menor que la máxima.
+            </p>
+        </details>
+
+        <details class="p-4 rounded-lg bg-black/[0.02] dark:bg-white/[0.03] border border-black/[0.05] dark:border-white/[0.06]">
+            <summary class="font-semibold cursor-pointer text-[var(--deep-text)] dark:text-white/90">
+                ¿Sirve la calculadora para un motor hidráulico?
+            </summary>
+            <p class="mt-3 text-black/70 dark:text-white/70 leading-relaxed">
+                No directamente. En un motor hidráulico los rendimientos actúan al revés: necesita más caudal que el teórico para girar a unas rpm dadas (n = Q × ηv × 1000 / Vg) y entrega menos torque que el teórico (T = Vg × Δp × ηhm / 20π). Esta calculadora está planteada para bombas.
+            </p>
+        </details>
+    </div>
+</ToolLayout>

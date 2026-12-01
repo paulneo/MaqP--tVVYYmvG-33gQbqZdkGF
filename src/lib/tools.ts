@@ -531,6 +531,44 @@ export const TOOLS: Tool[] = [
     status: 'active',
     tier: 'free',
   },
+  {
+    slug: 'produccion-cargador-frontal',
+    title: 'Calculadora de producción de cargador frontal',
+    description:
+      'Calcule los m³ y toneladas por hora que mueve un cargador frontal según la capacidad del cucharón, el factor de llenado, el tiempo de ciclo y la eficiencia de obra, y cuántos pases necesita para llenar un camión.',
+    category: 'maquinaria',
+    icon: 'fa6-solid:tractor',
+    relatedPost: 'operacion-cargadores-frontales',
+    relatedTools: ['numero-de-volquetes-por-excavadora', 'esponjamiento-de-suelos', 'rendimiento-de-excavadora'],
+    keywords: [
+      'producción cargador frontal',
+      'rendimiento cargador frontal m3 hora',
+      'tiempo de ciclo cargador',
+      'factor de llenado cucharón',
+      'pases para llenar volquete',
+    ],
+    status: 'active',
+    tier: 'free',
+  },
+  {
+    slug: 'caudal-potencia-bomba-hidraulica',
+    title: 'Calculadora de caudal y potencia de bomba hidráulica',
+    description:
+      'Calcule el caudal real de una bomba hidráulica a partir de su cilindrada y las rpm, la potencia hidráulica y la potencia que exige al motor, y el torque en el eje, con rendimiento volumétrico y total.',
+    category: 'maquinaria',
+    icon: 'material-symbols:water-pump',
+    relatedPost: 'bombas-hidraulicas',
+    relatedTools: ['fuerza-cilindro-hidraulico', 'conversor-presion-torque', 'consumo-combustible-maquinaria'],
+    keywords: [
+      'caudal bomba hidráulica',
+      'potencia bomba hidráulica kW',
+      'cilindrada bomba cm3/rev',
+      'fórmula caudal bomba rpm',
+      'torque bomba hidráulica',
+    ],
+    status: 'active',
+    tier: 'free',
+  },
 ]
 
 /** Devuelve las herramientas activas (excluye coming-soon) */

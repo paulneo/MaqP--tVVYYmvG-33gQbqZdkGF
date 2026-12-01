@@ -73,7 +73,9 @@ Dos parámetros definen a cada bomba:
 - **Presión máxima**: hasta qué presión puede trabajar antes de dañarse.
 
 El **caudal** que entrega es cilindrada × RPM. La **potencia** que
-maneja es caudal × presión.
+maneja es caudal × presión. Para hacer esas cuentas con rendimientos y
+unidades reales, tiene la
+[calculadora de caudal y potencia de bomba hidráulica](/herramientas/caudal-potencia-bomba-hidraulica/).
 
 ## Familia 1: bombas de engranajes
 

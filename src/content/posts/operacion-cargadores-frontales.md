@@ -146,6 +146,8 @@ Antes de trasladar el cargador frontal, siga estos pasos:
 - **Movimiento de Palanqueo:** Para el carguío de rocas voladas, realice el movimiento de palanqueo, que consiste en mover el lampón inclinándolo hacia atrás y regresándolo hacia adelante para esquivar los posibles atajos que realicen las rocas en la penetración de las uñas y el lampón a la carga.
 - **Velocidad de Marcha:** El carguío y transporte de material ligero y uniforme se puede hacer en segunda marcha, pero el carguío exclusivo de material mediano y rocas se realiza con la velocidad de primera. Recuerde que la mayor cantidad de carga siempre se obtendrá en la parte más baja de la pila.
 
+Una buena técnica de carguío se refleja directamente en el rendimiento: un lampón bien lleno y un ciclo corto aumentan los metros cúbicos movidos por hora. Para estimar la producción de su equipo y cuántos pases necesita para llenar un volquete, use la [calculadora de producción de cargador frontal](/herramientas/produccion-cargador-frontal/).
+
 ## Programa de Intervalos de Mantenimiento
 
 Es fundamental leer y entender toda la información de seguridad, las advertencias y las instrucciones antes de realizar cualquier operación o procedimiento de mantenimiento. Antes de efectuar cada intervalo consecutivo, asegúrese de cumplir con todos los requerimientos de mantenimiento del intervalo previo.

@@ -149,6 +149,12 @@ La regla 600 sirve para estimaciones rápidas de campo. Una bomba que baja de
 94 % a 85 % ya no es la misma: los 9 puntos perdidos vuelven al depósito como
 calor, y el aceite lo muestra con temperatura más alta de lo normal.
 
+Para repetir estas cuentas con los datos de su bomba (cilindrada, rpm, presión
+y rendimientos), use la
+[calculadora de caudal y potencia de bomba hidráulica](/herramientas/caudal-potencia-bomba-hidraulica/):
+trae este mismo ejemplo cargado y agrega el torque en el eje y los valores en
+gpm, psi y hp.
+
 ## Cavitación y aireación
 
 Son las dos causas más frecuentes de destrucción prematura de una bomba y
