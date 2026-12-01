@@ -14,7 +14,7 @@ Branch: main (direct deploys, repo convention). Delivery: one commit for the fea
 - T1 S2,S5 inline (parent owns shared files) — registry entries in src/lib/tools.ts (produccion-cargador-frontal → relatedPost operacion-cargadores-frontales; caudal-potencia-bomba-hidraulica → relatedPost bombas-hidraulicas) + SLUG_RULES — done
 - T2 S1–S5 delegated (writer A, parallel) — produccion-cargador-frontal + link from loader posts — done
 - T3 S1–S5 delegated (writer B, parallel) — caudal-potencia-bomba-hidraulica + link from pump posts — done
-- T4 inline — seam check (pnpm test, pnpm build, dist link scan), commit, push, live check — pending
+- T4 inline — seam check (pnpm test, pnpm build, dist link scan), commit, push, live check — done (c1e3514)
 
 Route evidence: T2 and T3 are independent units with disjoint files (~500 lines each: lib, test, island, page, post link), launched together (Writer trigger a). tools.ts and tool-suggestions.ts are shared, so the parent owns them (T1).
 
@@ -24,3 +24,4 @@ Route evidence: T2 and T3 are independent units with disjoint files (~500 lines 
 - L2 Writer A done: loader-production module + 9 tests (RED then GREEN), page with worked example q 3.5 m³, K 0.90, Cm 0.55 min, E 0.83 → 285.2 loose m³/h, 248.0 bank m³/h (swell 15 %), 456 t/h, 5 passes for a 15 m³ truck; links from operacion-cargadores-frontales and componentes-cargador-frontal. Parent recomputed the example by hand: matches. Writer used 0.60–0.75 for poorly blasted rock fill factor (handbook band) instead of the brief's 0.75–0.90.
 - L3 Writer B done: hydraulic-pump module + 10 tests, inverse displacement mode kept; worked example equals the bombas-hidraulicas post (100 cm³/rev, 2,000 rpm, 250 bar, ηv 0.94, ηt 0.85 → 188 L/min, 78.3 kW, 92.2 kW shaft, 440 N·m); post example verified correct. Gear-pump ηv reference widened to 0.85–0.95 to overlap the types post (80–92 %). Parent recomputed: matches.
 - L4 Seam check (parent, alone): `pnpm test` 38 pass / 0 fail; `pnpm build` exit 0, 0 empty-collection warnings, 411 posts in dist; both tool pages: 0 broken /posts/ or /herramientas/ links; both listed on /herramientas/. Writers' concurrent builds collided on dist/.prerender (environmental, not code).
+- L5 Committed c1e3514. `gentle-ai review assess --base-ref a5c5d3e --committed-only`: risk medium, review_due false (under_budget) → writer self-verification stands. Pushed; both tool pages 200 after ~285 s and the pump and loader posts link to them live. Risk: none (new pages and modules; tools.ts/tool-suggestions.ts only gained entries).
