@@ -19,7 +19,7 @@ Branch: main (direct deploys, repo convention). Delivery: commit per day once th
 - T7 S1,S2 delegated W7 — engine timing system belt/chain (ma1273 + ma1553, 05/12, motores) — done
 - T8 S1,S2 delegated W8 — engine lubrication system (ma1722 + ma1274 + ma1021, 05/12, motores) — done
 - T9 S1,S2 delegated W9 — EGR valve (ma1538, 05/12, motores) — done
-- T10 S3 inline — SVG render check, build, cover prompts, upload, commit, push — pending
+- T10 S3 inline — SVG render check, build, cover prompts, upload, commit, push — done (b575dcc, dbd1ad3, this commit)
 
 Route evidence: nine independent posts with disjoint files, ~2,500 words each, launched together (Writer trigger a).
 
@@ -30,3 +30,4 @@ Route evidence: nine independent posts with disjoint files, ~2,500 words each, l
 - L3 All 9 writers done (YAML and links valid; worked examples checked against the site calculators in W3/W6). Parent fixes: EPS category maquinaria-pesada → mecanica-automotriz (the brief pointed at a heavy-machinery steering post); W3 title cut to 71 chars (schema max 80; build failed). W7 chose mecanica-automotriz itself. SVG renders checked by writers (W1, W4, W7, W8) and parent (W2, W3, W5, W6, W9): no overlaps. `pnpm build` exit 0, 0 empty-collection warnings.
 - L4 (2026-12-01) User sent 7 images; 5 usable (gearbox, truck on grade, CV axle, EPS rack, excavator cost) → webp 1600x900 q70, uploaded, all 200, PNGs trashed. Two were 6-panel collages (left in Downloads, untouched). Missing covers: rendimiento (03/12, asked again as a single image) and the 3 Saturday covers. None of the 5 covered posts links to the 4 uncovered ones; committed the 5.
 - L5 (2026-12-01) User sent the 3 Saturday covers (timing belt, oil pour, sooty EGR valve): webp 1600x900 q70, uploaded, all 200, PNGs trashed. None links to the uncovered rendimiento post; committed the 3. Only rendimiento (03/12) still waits for its cover.
+- L6 (2026-12-01) ChatGPT refused the first rendimiento prompt (false harassment flag); a simpler wording worked. Cover uploaded (webp q70, 200), PNG trashed, post committed. Batch 11 complete: 9 posts for 03–05/12.
