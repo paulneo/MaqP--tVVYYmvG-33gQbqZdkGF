@@ -22,7 +22,7 @@ Branch: main (direct deploys, repo convention). Delivery: commit per day once th
 - T10 S2,S3 delegated W10 — topographic survey and leveling (mp188, 10/12, construccion) — done
 - T11 S2,S3 delegated W11 — hidrovac brake booster (mp2479, 10/12, frenos) — done
 - T12 S2,S3 delegated W12 — Ohm's law with automotive examples (mp3002 + mp6787, 10/12, electricidad-automotriz) — done
-- T13 S4 inline — SVG render check, build, cover prompts, upload, commit, push — pending
+- T13 S4 inline — SVG render check, build, cover prompts, upload, commit, push — done
 
 Route evidence: independent posts with disjoint files, ~2,500 words each, launched together per day group (Writer trigger a).
 
@@ -37,3 +37,4 @@ Route evidence: independent posts with disjoint files, ~2,500 words each, launch
 - L7 W10: mp188 is an excerpt (book pp.1–60); its leveling chapter is missing, so the leveling example/tolerance use general criteria (FGCS 12 mm·√K), labelled in the post. 15 planimetry data points from mp188 used.
 - L8 All 12 writers done (YAML valid, SVGs rendered by writers). Parent seam check: 3 posts per date 07–10/12, titles 60–72 chars, no internal link to a missing or later-dated post, all /herramientas/ targets exist; `pnpm build` exit 0, today's 3 pages in dist. KaTeX unicodeTextInMathMode warnings come from older posts (no `$` in batch-12 files). Waiting on the user's covers for 07/12.
 - L9 (2026-12-07) User sent 6 covers (07/12 and 08/12 posts): webp 1600x900 q70 (52–136 KB), uploaded, all 200, PNGs trashed. Committed 07/12 and 08/12. Remaining: 6 covers for 09–10/12.
+- L10 (2026-12-07) User sent the 6 covers for 09–10/12: webp 1600x900 q70 (56–188 KB), uploaded, all 200, PNGs trashed. Committed 09/12 and 10/12. Batch 12 complete: 12 posts for 07–10/12.
