@@ -1,0 +1,233 @@
+---
+import ToolLayout from '../../layouts/ToolLayout.astro'
+import LlantasRines from '../../components/tools/LlantasRines.svelte'
+---
+
+<ToolLayout slug="calculadora-de-llantas-y-rines">
+    <LlantasRines slot="calculator" client:visible />
+
+    <div slot="explanation">
+        <h2>Cómo se calculan las medidas de una llanta</h2>
+        <p>
+            La medida que trae impresa la <strong>llanta</strong> (también llamada neumático o, en
+            algunos países, cubierta) en el flanco no dice directamente su diámetro: da el ancho en
+            milímetros, la altura del flanco como porcentaje de ese ancho y el diámetro del
+            <strong>rin</strong> (aro o llanta, según el país) en pulgadas. Con esos tres números se
+            obtiene la altura del flanco, el diámetro total, la circunferencia y las vueltas que da la
+            rueda en cada kilómetro. Es la notación métrica normalizada por la ETRTO (European Tyre and
+            Rim Technical Organisation), la norma ISO 4000-1 y, en América, la Tire and Rim Association
+            (TRA); se usa igual en autos, camionetas y motos.
+        </p>
+        <p class="text-center text-lg font-mono bg-black/[0.03] dark:bg-white/[0.05] p-3 rounded-lg">
+            H = W × S / 100 &nbsp;·&nbsp; D = R × 25,4 + 2 × H &nbsp;·&nbsp; C = π × D &nbsp;·&nbsp; vueltas/km = 1.000.000 / C
+        </p>
+        <p>
+            Al comparar dos medidas se supone que el velocímetro estaba calibrado para la llanta
+            original. El tablero cuenta vueltas de la rueda, así que con otra medida la velocidad y la
+            distancia reales cambian en la misma proporción que el diámetro:
+            <code>velocidad real = velocidad marcada × D nueva / D original</code>, y lo mismo para los
+            kilómetros del odómetro.
+        </p>
+
+        <h3>Cómo leer el flanco de una llanta</h3>
+        <p>Tomemos la medida <strong>205/55 R16 91V</strong>:</p>
+        <ul>
+            <li><strong>205</strong> = ancho de sección de la llanta, en milímetros.</li>
+            <li><strong>55</strong> = serie o perfil: la altura del flanco es el 55 % del ancho. Cuanto más bajo el número, más delgado el flanco.</li>
+            <li><strong>R</strong> = construcción radial. En motos y llantas antiguas puede aparecer un guion (110/90-18, construcción diagonal) y en llantas de alta velocidad <strong>ZR</strong> (aptas para más de 240 km/h).</li>
+            <li><strong>16</strong> = diámetro del rin en pulgadas. Es el número que debe coincidir con el rin que va a usar.</li>
+            <li><strong>91</strong> = índice de carga: 615 kg como máximo por llanta, según la tabla de más abajo.</li>
+            <li><strong>V</strong> = código de velocidad: 240 km/h como máximo, a la carga del índice.</li>
+        </ul>
+        <p>
+            Otras marcas frecuentes: <strong>P</strong> delante de la medida (P205/55 R16) indica
+            llanta para auto de pasajeros según la norma estadounidense y <strong>LT</strong>, para
+            camioneta de carga ligera; <strong>C</strong> después del rin (195/75 R16C) es una llanta
+            comercial para furgonetas, con dos índices de carga (107/105: montaje sencillo y doble);
+            <strong>XL</strong> es una llanta reforzada; y el código <strong>DOT</strong> termina en
+            cuatro dígitos con la semana y el año de fabricación. Las medidas en pulgadas de las
+            camionetas todoterreno, como <strong>31x10.50 R15</strong>, se leen distinto: 31 pulgadas de
+            diámetro total, 10,50 de ancho y rin de 15. La calculadora acepta ambas notaciones.
+        </p>
+
+        <h3>Variables</h3>
+        <ul>
+            <li><strong>W</strong> = ancho de sección (mm)</li>
+            <li><strong>S</strong> = serie o perfil (% del ancho)</li>
+            <li><strong>R</strong> = diámetro del rin (pulgadas); 1 pulgada = 25,4 mm</li>
+            <li><strong>H</strong> = alto del flanco (mm)</li>
+            <li><strong>D</strong> = diámetro total de la llanta (mm)</li>
+            <li><strong>C</strong> = circunferencia (mm)</li>
+        </ul>
+
+        <h3>Ejemplo resuelto con los valores por defecto</h3>
+        <p>Medida de una llanta <strong>205/55 R16 91V</strong>:</p>
+        <ol>
+            <li>Alto del flanco: H = 205 × 55 / 100 = <strong>112,75 mm</strong>.</li>
+            <li>Diámetro total: D = 16 × 25,4 + 2 × 112,75 = 406,4 + 225,5 = <strong>631,9 mm</strong> (≈ 24,88 pulgadas).</li>
+            <li>Circunferencia: C = π × 631,9 = <strong>1.985 mm</strong> (1,985 m).</li>
+            <li>Vueltas por kilómetro: 1.000.000 / 1.985,17 = <strong>503,7</strong>.</li>
+            <li>Índice de carga 91 = <strong>615 kg</strong> por llanta; código V = <strong>240 km/h</strong>.</li>
+        </ol>
+        <p>
+            Comparación de la original <strong>205/55 R16</strong> con una <strong>215/60 R16</strong>,
+            con el velocímetro marcando <strong>80 km/h</strong>:
+        </p>
+        <ol>
+            <li>Nueva: H = 215 × 60 / 100 = 129 mm y D = 406,4 + 258 = <strong>664,4 mm</strong>.</li>
+            <li>Diferencia: 664,4 − 631,9 = <strong>+32,5 mm</strong>, es decir 32,5 / 631,9 = <strong>+5,14 %</strong>. El flanco crece 16,25 mm, el ancho 10 mm y el vehículo queda unos 16 mm más alto en el eje (la mitad de la diferencia de diámetro).</li>
+            <li>Velocidad real: con 80 km/h marcados, 80 × 664,4 / 631,9 = <strong>84,1 km/h</strong>; con 100 km/h marcados, <strong>105,1 km/h</strong>.</li>
+            <li>Odómetro: cuando marca 100 km se recorrieron <strong>105,14 km</strong>, un error de +5,14 km cada 100 km.</li>
+        </ol>
+        <p>
+            Ese +5,14 % pasa la regla práctica de ±3 %. En cambio, subir a rin 17 con una
+            <strong>225/45 R17</strong> da un diámetro de 634,3 mm, apenas +2,4 mm (+0,38 %).
+        </p>
+
+        <h3>Medidas equivalentes de la 205/55 R16 al cambiar de rin</h3>
+        <p>
+            Para montar un rin más grande sin cambiar el diámetro total se sube el ancho y se baja la
+            serie. Valores nominales calculados con las fórmulas de arriba:
+        </p>
+        <div class="overflow-x-auto">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Medida</th>
+                        <th>Flanco (mm)</th>
+                        <th>Diámetro (mm)</th>
+                        <th>Diferencia</th>
+                        <th>Velocímetro en 100</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td>195/65 R15</td><td>126,75</td><td>634,5</td><td>+0,41 %</td><td>100,4 km/h</td></tr>
+                    <tr><td>205/55 R16 (original)</td><td>112,75</td><td>631,9</td><td>0</td><td>100 km/h</td></tr>
+                    <tr><td>225/45 R17</td><td>101,25</td><td>634,3</td><td>+0,38 %</td><td>100,4 km/h</td></tr>
+                    <tr><td>225/40 R18</td><td>90</td><td>637,2</td><td>+0,84 %</td><td>100,8 km/h</td></tr>
+                    <tr><td>235/35 R19</td><td>82,25</td><td>647,1</td><td>+2,41 %</td><td>102,4 km/h</td></tr>
+                </tbody>
+            </table>
+        </div>
+        <p>
+            Que el diámetro coincida no basta: el ancho nuevo debe caber en el rin (cada medida tiene un
+            rango de anchos de rin aprobado por la ETRTO o la TRA, que publica el fabricante de la
+            llanta) y no rozar con la suspensión ni con la carrocería al girar.
+        </p>
+
+        <h3>Tabla de índice de carga (extracto)</h3>
+        <p>
+            Carga máxima por llanta según ISO 4000-1 y ETRTO. La calculadora incluye la tabla del 50 al
+            150.
+        </p>
+        <div class="overflow-x-auto">
+            <table>
+                <thead>
+                    <tr><th>Índice</th><th>kg</th><th>Índice</th><th>kg</th><th>Índice</th><th>kg</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td>75</td><td>387</td><td>86</td><td>530</td><td>97</td><td>730</td></tr>
+                    <tr><td>78</td><td>425</td><td>87</td><td>545</td><td>98</td><td>750</td></tr>
+                    <tr><td>80</td><td>450</td><td>88</td><td>560</td><td>99</td><td>775</td></tr>
+                    <tr><td>81</td><td>462</td><td>89</td><td>580</td><td>100</td><td>800</td></tr>
+                    <tr><td>82</td><td>475</td><td>90</td><td>600</td><td>102</td><td>850</td></tr>
+                    <tr><td>83</td><td>487</td><td>91</td><td>615</td><td>104</td><td>900</td></tr>
+                    <tr><td>84</td><td>500</td><td>94</td><td>670</td><td>109</td><td>1.030</td></tr>
+                    <tr><td>85</td><td>515</td><td>95</td><td>690</td><td>112</td><td>1.120</td></tr>
+                </tbody>
+            </table>
+        </div>
+
+        <h3>Tabla de códigos de velocidad</h3>
+        <div class="overflow-x-auto">
+            <table>
+                <thead>
+                    <tr><th>Código</th><th>km/h</th><th>Código</th><th>km/h</th><th>Código</th><th>km/h</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td>L</td><td>120</td><td>Q</td><td>160</td><td>U</td><td>200</td></tr>
+                    <tr><td>M</td><td>130</td><td>R</td><td>170</td><td>H</td><td>210</td></tr>
+                    <tr><td>N</td><td>140</td><td>S</td><td>180</td><td>V</td><td>240</td></tr>
+                    <tr><td>P</td><td>150</td><td>T</td><td>190</td><td>W</td><td>270</td></tr>
+                    <tr><td colspan="4"></td><td>Y</td><td>300</td></tr>
+                </tbody>
+            </table>
+        </div>
+        <p>
+            Observe que la H (210 km/h) va entre la U y la V, fuera del orden alfabético. Un código
+            entre paréntesis, como (Y), y la marca ZR indican que la llanta admite velocidades mayores
+            que la de la tabla, con las condiciones que fija su fabricante.
+        </p>
+
+        <h3>Errores comunes y límites del cálculo</h3>
+        <ul>
+            <li><strong>Creer que el último número es el diámetro de la llanta</strong>: el 16 de 205/55 R16 es el diámetro del rin, no el de la llanta, que mide 631,9 mm (casi 25 pulgadas).</li>
+            <li><strong>Leer el 55 como milímetros</strong>: es un porcentaje del ancho. Una 225/55 tiene un flanco más alto que una 205/55, aunque las dos sean serie 55.</li>
+            <li><strong>Comparar solo el rin</strong>: dos llantas de rin 16 pueden diferir más de 5 % en diámetro, como en el ejemplo.</li>
+            <li><strong>Bajar el índice de carga o el código de velocidad</strong>: la llanta nueva debe tener índice de carga y código de velocidad iguales o mayores que los de la medida de fábrica.</li>
+            <li><strong>Tomar las medidas como exactas</strong>: son nominales. El diámetro real de una llanta nueva varía un poco entre marcas y modelos, y en marcha el radio de rodadura es algo menor por la carga y el desgaste. Para calibrar un velocímetro con precisión, mida la distancia real recorrida.</li>
+            <li><strong>Suponer que el velocímetro de fábrica es exacto</strong>: el Reglamento 39 de la CEPE/ONU, adoptado en muchos países, exige que nunca marque menos que la velocidad real, por lo que muchos marcan algo de más. La calculadora solo muestra el cambio que produce la llanta.</li>
+        </ul>
+        <p>
+            Los resultados son referenciales. La medida, el índice de carga y la presión que mandan son
+            los de la etiqueta de la puerta o el manual del vehículo, la ficha técnica del fabricante de
+            la llanta y el reglamento de tránsito de su país.
+        </p>
+    </div>
+
+    <div slot="faq">
+        <details class="mb-3 p-4 rounded-lg bg-black/[0.02] dark:bg-white/[0.03] border border-black/[0.05] dark:border-white/[0.06]">
+            <summary class="font-semibold cursor-pointer text-[var(--deep-text)] dark:text-white/90">
+                ¿Cómo se calcula el diámetro de una llanta?
+            </summary>
+            <p class="mt-3 text-black/70 dark:text-white/70 leading-relaxed">
+                Multiplique el ancho por la serie y divida entre 100 para obtener el alto del flanco; luego sume dos flancos al diámetro del rin pasado a milímetros: <strong>D = R × 25,4 + 2 × W × S / 100</strong>. Para una 205/55 R16: 406,4 + 2 × 112,75 = 631,9 mm, unas 24,9 pulgadas.
+            </p>
+        </details>
+
+        <details class="mb-3 p-4 rounded-lg bg-black/[0.02] dark:bg-white/[0.03] border border-black/[0.05] dark:border-white/[0.06]">
+            <summary class="font-semibold cursor-pointer text-[var(--deep-text)] dark:text-white/90">
+                ¿Qué significa 205/55 R16 91V?
+            </summary>
+            <p class="mt-3 text-black/70 dark:text-white/70 leading-relaxed">
+                205 mm de ancho; flanco del 55 % del ancho (112,75 mm); construcción radial (R); rin de 16 pulgadas; índice de carga 91, es decir 615 kg como máximo por llanta; y código de velocidad V, 240 km/h como máximo.
+            </p>
+        </details>
+
+        <details class="mb-3 p-4 rounded-lg bg-black/[0.02] dark:bg-white/[0.03] border border-black/[0.05] dark:border-white/[0.06]">
+            <summary class="font-semibold cursor-pointer text-[var(--deep-text)] dark:text-white/90">
+                ¿Puedo poner llantas más grandes o rines de otra medida?
+            </summary>
+            <p class="mt-3 text-black/70 dark:text-white/70 leading-relaxed">
+                Compare las dos medidas con la calculadora. Como regla práctica de taller, no una norma, se busca que el diámetro total no cambie más de ±3 %; además, la llanta debe caber sin rozar, el ancho debe ser apto para el rin y el índice de carga y el código de velocidad no deben ser menores que los de fábrica. Al subir de rin, baje la serie: 205/55 R16 pasa a 225/45 R17 con solo +0,38 % de diámetro.
+            </p>
+        </details>
+
+        <details class="mb-3 p-4 rounded-lg bg-black/[0.02] dark:bg-white/[0.03] border border-black/[0.05] dark:border-white/[0.06]">
+            <summary class="font-semibold cursor-pointer text-[var(--deep-text)] dark:text-white/90">
+                ¿Cuánto cambia el velocímetro al cambiar la medida de la llanta?
+            </summary>
+            <p class="mt-3 text-black/70 dark:text-white/70 leading-relaxed">
+                En la misma proporción que el diámetro. Con una 215/60 R16 en lugar de una 205/55 R16 el diámetro crece 5,14 %: cuando el tablero marca 100 km/h usted va a 105,1 km/h, y el odómetro cuenta 100 km cuando recorrió 105,14 km. Una llanta más chica hace lo contrario: el velocímetro marca de más.
+            </p>
+        </details>
+
+        <details class="mb-3 p-4 rounded-lg bg-black/[0.02] dark:bg-white/[0.03] border border-black/[0.05] dark:border-white/[0.06]">
+            <summary class="font-semibold cursor-pointer text-[var(--deep-text)] dark:text-white/90">
+                ¿Sirve la calculadora para llantas de moto?
+            </summary>
+            <p class="mt-3 text-black/70 dark:text-white/70 leading-relaxed">
+                Sí. Las llantas de moto usan la misma notación métrica: escriba, por ejemplo, 120/70 ZR17 o 110/90-18 (el guion indica construcción diagonal). Las medidas antiguas solo en pulgadas, como 3.00-18, no indican la serie y no se pueden calcular con estas fórmulas.
+            </p>
+        </details>
+
+        <details class="p-4 rounded-lg bg-black/[0.02] dark:bg-white/[0.03] border border-black/[0.05] dark:border-white/[0.06]">
+            <summary class="font-semibold cursor-pointer text-[var(--deep-text)] dark:text-white/90">
+                ¿Qué medida es 31x10.50 R15 en milímetros?
+            </summary>
+            <p class="mt-3 text-black/70 dark:text-white/70 leading-relaxed">
+                En esta notación en pulgadas el primer número ya es el diámetro total: 31 pulgadas = 787,4 mm, con 10,50 pulgadas (266,7 mm) de ancho, rin de 15 y un flanco de (31 − 15) / 2 = 8 pulgadas (203,2 mm). Una medida métrica cercana es la 265/75 R16, de 803,9 mm: 16,5 mm (2,1 %) más grande.
+            </p>
+        </details>
+    </div>
+</ToolLayout>
