@@ -1,0 +1,202 @@
+---
+import ToolLayout from '../../layouts/ToolLayout.astro'
+import ConsumoGasolina from '../../components/tools/ConsumoGasolina.svelte'
+---
+
+<ToolLayout slug="calculadora-consumo-de-gasolina">
+    <ConsumoGasolina slot="calculator" client:visible />
+
+    <div slot="explanation">
+        <h2>Cómo se calcula el consumo de gasolina de un auto</h2>
+        <p>
+            El consumo real de un auto se mide con dos datos: los <strong>kilómetros recorridos</strong>
+            y los <strong>litros de gasolina</strong> que gastó en ese tramo. En América Latina se expresa
+            como <strong>rendimiento en km/l</strong> (cuántos kilómetros recorre con un litro; más es
+            mejor). En España y en las fichas técnicas europeas se usa el <strong>consumo en L/100 km</strong>
+            (cuántos litros gasta cada 100 kilómetros; menos es mejor). En Estados Unidos y el Reino Unido
+            se usan millas por galón (mpg), con galones de distinto tamaño.
+        </p>
+        <p class="text-center text-lg font-mono bg-black/[0.03] dark:bg-white/[0.05] p-3 rounded-lg">
+            km/l = d / V &nbsp;·&nbsp; L/100 km = 100 × V / d = 100 / (km/l)
+        </p>
+        <p>
+            Para un viaje, la cuenta se hace al revés: con la distancia y el rendimiento del auto se
+            obtienen los litros necesarios, y con el precio del litro, el costo:
+            <code>V = D / (km/l) = D × (L/100 km) / 100</code> y <code>Costo = V × precio por litro</code>.
+            Si el viaje es de ida y vuelta, D es el doble de la distancia de ida; si el gasto se comparte,
+            el costo por persona es el costo dividido entre el número de personas.
+        </p>
+
+        <h3>Variables</h3>
+        <ul>
+            <li><strong>d</strong> = kilómetros recorridos entre dos cargas a tanque lleno (km)</li>
+            <li><strong>V</strong> = litros cargados al volver a llenar el tanque (L); en un viaje, litros necesarios</li>
+            <li><strong>D</strong> = distancia total del viaje (km): la de ida, o el doble si es ida y vuelta</li>
+            <li><strong>km/l</strong> = rendimiento, kilómetros por litro</li>
+            <li><strong>L/100 km</strong> = consumo, litros cada 100 kilómetros</li>
+            <li><strong>Precio por litro</strong> = en su moneda local (pesos, soles, euros…); el resultado sale en la misma moneda</li>
+        </ul>
+
+        <h3>El método del tanque lleno</h3>
+        <p>
+            Es la forma más confiable de medir el rendimiento real, porque no depende de la computadora
+            de a bordo ni del indicador de combustible:
+        </p>
+        <ol>
+            <li>Llene el tanque hasta que la pistola de la bomba corte sola (el primer corte, sin completar a mano).</li>
+            <li>Anote el odómetro o ponga en cero el odómetro parcial (trip).</li>
+            <li>Maneje como siempre. Cuanto más largo el tramo, más precisa la medición: idealmente gaste más de medio tanque.</li>
+            <li>Vuelva a llenar hasta el primer corte, de preferencia en la misma estación y la misma bomba, y anote los litros del ticket y el odómetro.</li>
+            <li>Divida los kilómetros recorridos entre los litros de la segunda carga. Esos litros son exactamente los que gastó en el tramo.</li>
+        </ol>
+        <p>
+            Repita la medición en dos o tres tanques y promedie, sumando todos los kilómetros y todos los
+            litros (no promediando los km/l de cada tanque): así se compensan las diferencias de llenado.
+        </p>
+
+        <h3>Ejemplo resuelto con los valores por defecto</h3>
+        <p>
+            <strong>Rendimiento.</strong> Llenó el tanque con el odómetro en <strong>12.350 km</strong>. Al
+            volver a llenar, el odómetro marca <strong>12.800 km</strong> y entraron <strong>36 L</strong>.
+        </p>
+        <ol>
+            <li>Distancia: 12.800 − 12.350 = <strong>450 km</strong>.</li>
+            <li>Rendimiento: 450 / 36 = <strong>12,5 km/l</strong>.</li>
+            <li>Consumo: 100 × 36 / 450 = <strong>8 L/100 km</strong>, es decir, 0,08 litros por kilómetro.</li>
+            <li>En millas por galón: 12,5 × 3,785411784 / 1,609344 = <strong>29,4 mpg (EE. UU.)</strong> y 12,5 × 4,54609 / 1,609344 = <strong>35,3 mpg (Reino Unido)</strong>.</li>
+        </ol>
+        <p>
+            <strong>Costo de viaje.</strong> Con ese mismo auto (12,5 km/l) va a un destino a
+            <strong>350 km</strong>, de ida y vuelta, con la gasolina a <strong>24</strong> por litro, y
+            comparten el gasto <strong>4 personas</strong>.
+        </p>
+        <ol>
+            <li>Distancia total: 350 × 2 = <strong>700 km</strong>.</li>
+            <li>Gasolina necesaria: 700 / 12,5 = <strong>56 L</strong> (con 8 L/100 km: 700 × 8 / 100 = 56 L, el mismo resultado).</li>
+            <li>Costo: 56 × 24 = <strong>1.344</strong>, es decir, 1.344 / 700 = 1,92 por kilómetro.</li>
+            <li>Por persona: 1.344 / 4 = <strong>336</strong>.</li>
+        </ol>
+
+        <h3>Tabla de equivalencias de rendimiento</h3>
+        <p>
+            Calculada con las definiciones exactas: 1 milla = 1,609344 km, 1 galón de EE. UU. =
+            3,785411784 L y 1 galón imperial (Reino Unido) = 4,54609 L.
+        </p>
+        <div class="overflow-x-auto">
+            <table>
+                <thead>
+                    <tr>
+                        <th>km/l</th>
+                        <th>L/100 km</th>
+                        <th>mpg (EE. UU.)</th>
+                        <th>mpg (Reino Unido)</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td>5</td><td>20,0</td><td>11,8</td><td>14,1</td></tr>
+                    <tr><td>8</td><td>12,5</td><td>18,8</td><td>22,6</td></tr>
+                    <tr><td>10</td><td>10,0</td><td>23,5</td><td>28,2</td></tr>
+                    <tr><td>12</td><td>8,3</td><td>28,2</td><td>33,9</td></tr>
+                    <tr><td>12,5</td><td>8,0</td><td>29,4</td><td>35,3</td></tr>
+                    <tr><td>15</td><td>6,7</td><td>35,3</td><td>42,4</td></tr>
+                    <tr><td>20</td><td>5,0</td><td>47,0</td><td>56,5</td></tr>
+                    <tr><td>25</td><td>4,0</td><td>58,8</td><td>70,6</td></tr>
+                </tbody>
+            </table>
+        </div>
+        <p>
+            Atajo para convertir: km/l = 100 / (L/100 km) y L/100 km = 100 / (km/l). Para pasar de
+            L/100 km a mpg de EE. UU., divida 235,2 entre los L/100 km (282,5 para mpg del Reino Unido).
+        </p>
+
+        <h3>Por qué el consumo real difiere del de la ficha técnica</h3>
+        <p>
+            Las cifras oficiales de los fabricantes salen de ciclos de prueba en laboratorio (WLTP en
+            Europa, los ciclos de la EPA en Estados Unidos) con condiciones fijas de velocidad,
+            temperatura y carga. En la calle, el consumo suele ser mayor y depende de:
+        </p>
+        <ul>
+            <li>El tráfico: en ciudad, con paradas y arranques frecuentes, el auto gasta más que en carretera a velocidad constante.</li>
+            <li>La velocidad en carretera: la resistencia del aire crece con el cuadrado de la velocidad, así que manejar más rápido aumenta el consumo.</li>
+            <li>La carga, el aire acondicionado, las subidas y la altura sobre el nivel del mar.</li>
+            <li>La presión de las llantas (neumáticos), la alineación y el estado del motor (filtro de aire, bujías, sensores).</li>
+        </ul>
+        <p>
+            Por eso, para calcular el costo de un viaje conviene usar el rendimiento medido con el método
+            del tanque lleno en condiciones parecidas (carretera para un viaje por carretera) y dejar un
+            margen.
+        </p>
+
+        <h3>Errores comunes</h3>
+        <ul>
+            <li><strong>Dividir entre los litros de la primera carga</strong>: los litros que cuentan son los de la segunda carga, los que repusieron lo gastado en el tramo.</li>
+            <li><strong>Completar el tanque a mano después del corte</strong>: cada carga queda distinta y el resultado varía de un tanque a otro. Llene siempre hasta el primer corte.</li>
+            <li><strong>Medir un tramo muy corto</strong>: con pocos kilómetros, la diferencia de llenado de unos pocos litros cambia mucho el resultado.</li>
+            <li><strong>Confiar solo en la computadora de a bordo</strong>: es una estimación; compárela con el método del tanque lleno.</li>
+            <li><strong>Mezclar km/l con L/100 km</strong>: 8 km/l y 8 L/100 km son consumos muy distintos (8 L/100 km equivalen a 12,5 km/l). Elija la unidad correcta en el selector.</li>
+            <li><strong>Mezclar galones</strong>: el galón de EE. UU. (3,785 L) y el imperial (4,546 L) no son iguales, por eso las mpg de un auto británico parecen mejores.</li>
+            <li><strong>Olvidar la vuelta</strong>: la distancia de un mapa suele ser solo de ida; marque «ida y vuelta» si regresa.</li>
+        </ul>
+        <p>
+            Los resultados son referenciales: el consumo real cambia con el manejo, el tráfico, la carga y
+            el estado del vehículo, y el costo con el precio del combustible del día. Para datos oficiales
+            de su vehículo, prevalecen el manual y la ficha técnica del fabricante.
+        </p>
+    </div>
+
+    <div slot="faq">
+        <details class="mb-3 p-4 rounded-lg bg-black/[0.02] dark:bg-white/[0.03] border border-black/[0.05] dark:border-white/[0.06]">
+            <summary class="font-semibold cursor-pointer text-[var(--deep-text)] dark:text-white/90">
+                ¿Cómo calculo el consumo de gasolina de mi auto?
+            </summary>
+            <p class="mt-3 text-black/70 dark:text-white/70 leading-relaxed">
+                Con el método del tanque lleno: llene el tanque, anote el odómetro, maneje y vuelva a llenar. Divida los kilómetros recorridos entre los litros de la segunda carga: <strong>km/l = km / L</strong>. Si recorrió 450 km y entraron 36 L, el rendimiento es 12,5 km/l, que equivale a 8 L/100 km.
+            </p>
+        </details>
+
+        <details class="mb-3 p-4 rounded-lg bg-black/[0.02] dark:bg-white/[0.03] border border-black/[0.05] dark:border-white/[0.06]">
+            <summary class="font-semibold cursor-pointer text-[var(--deep-text)] dark:text-white/90">
+                ¿Cómo se calcula el consumo de gasolina por kilómetro?
+            </summary>
+            <p class="mt-3 text-black/70 dark:text-white/70 leading-relaxed">
+                Divida los litros gastados entre los kilómetros: <strong>L/km = L / km</strong>. Con 36 L en 450 km son 0,08 L por kilómetro (8 L cada 100 km). Para el costo por kilómetro, multiplique por el precio del litro: a 24 por litro, 0,08 × 24 = 1,92 por kilómetro.
+            </p>
+        </details>
+
+        <details class="mb-3 p-4 rounded-lg bg-black/[0.02] dark:bg-white/[0.03] border border-black/[0.05] dark:border-white/[0.06]">
+            <summary class="font-semibold cursor-pointer text-[var(--deep-text)] dark:text-white/90">
+                ¿Cómo calculo cuánta gasolina gasto según la distancia?
+            </summary>
+            <p class="mt-3 text-black/70 dark:text-white/70 leading-relaxed">
+                Divida la distancia entre el rendimiento del auto: <strong>litros = km / (km/l)</strong>, o multiplique la distancia por el consumo y divida entre 100 si lo tiene en L/100 km. Un viaje de 700 km con un auto de 12,5 km/l necesita 56 L; multiplicados por el precio del litro dan el costo del viaje. Use el modo «El costo de gasolina de un viaje» de la calculadora.
+            </p>
+        </details>
+
+        <details class="mb-3 p-4 rounded-lg bg-black/[0.02] dark:bg-white/[0.03] border border-black/[0.05] dark:border-white/[0.06]">
+            <summary class="font-semibold cursor-pointer text-[var(--deep-text)] dark:text-white/90">
+                ¿Cómo convierto km/l a litros cada 100 km?
+            </summary>
+            <p class="mt-3 text-black/70 dark:text-white/70 leading-relaxed">
+                Divida 100 entre el valor: <strong>L/100 km = 100 / (km/l)</strong>, y al revés, <strong>km/l = 100 / (L/100 km)</strong>. Por ejemplo, 12,5 km/l son 8 L/100 km y 20 km/l son 5 L/100 km. La tabla de equivalencias de esta página incluye también las millas por galón.
+            </p>
+        </details>
+
+        <details class="mb-3 p-4 rounded-lg bg-black/[0.02] dark:bg-white/[0.03] border border-black/[0.05] dark:border-white/[0.06]">
+            <summary class="font-semibold cursor-pointer text-[var(--deep-text)] dark:text-white/90">
+                ¿Cómo divido el costo de la gasolina de un viaje entre varias personas?
+            </summary>
+            <p class="mt-3 text-black/70 dark:text-white/70 leading-relaxed">
+                Calcule el costo total del combustible (litros por precio del litro), considerando la ida y la vuelta, y divídalo entre el número de personas. Para 700 km a 12,5 km/l con la gasolina a 24 por litro el costo es 1.344, y entre 4 personas, 336 cada una. Los peajes (casetas) se suman aparte.
+            </p>
+        </details>
+
+        <details class="p-4 rounded-lg bg-black/[0.02] dark:bg-white/[0.03] border border-black/[0.05] dark:border-white/[0.06]">
+            <summary class="font-semibold cursor-pointer text-[var(--deep-text)] dark:text-white/90">
+                ¿Por qué mi auto gasta más de lo que dice el fabricante?
+            </summary>
+            <p class="mt-3 text-black/70 dark:text-white/70 leading-relaxed">
+                Porque la cifra oficial sale de un ciclo de laboratorio (WLTP en Europa, EPA en Estados Unidos) con condiciones controladas. El tráfico, la velocidad en carretera, el aire acondicionado, la carga, la presión de las llantas y el estado del motor aumentan el consumo real. Mida el suyo con el método del tanque lleno para tener un dato propio.
+            </p>
+        </details>
+    </div>
+</ToolLayout>
