@@ -276,6 +276,8 @@ En una máquina de 24 V con 4 m de cable de 70 mm² y 500 A de arranque:
 R = 1,72 × 10⁻⁸ × 4 ÷ 0,00007 ≈ 0,98 mΩ y la caída es 500 × 0,00098 ≈
 **0,49 V**, cerca del 2 % de 24 V.
 
+Para circuitos más largos o instalaciones de 127/220 V, la [calculadora de caída de tensión en cables](/herramientas/calculadora-caida-de-tension-cable/) hace la misma cuenta con la resistencia corregida por temperatura, y la [calculadora de calibre de cable](/herramientas/calculadora-calibre-de-cable/) elige la sección que cumple el límite de caída.
+
 ¿Por qué tanta corriente? La práctica del ITM con un motor de corriente
 continua de placa **230 V y 2,5 A** mide **7,8 Ω** en la armadura y **726 Ω**
 en el campo. Detenido, sin fuerza contraelectromotriz, la armadura solo opone

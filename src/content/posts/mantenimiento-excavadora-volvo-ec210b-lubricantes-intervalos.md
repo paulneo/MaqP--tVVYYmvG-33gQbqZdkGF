@@ -352,6 +352,8 @@ calibrada, sin lubricar las roscas a menos que el procedimiento lo pida
 superar el valor nominal). Y las roscas de tapones con aro tórico exigen
 aro nuevo y limpio, no reutilizado.
 
+Para ver cuánto cambia el apriete real de un perno con la lubricación de la rosca, pruebe la [calculadora de torque para pernos](/herramientas/calculadora-de-torque-pernos-motor/); el valor del manual siempre manda.
+
 ## Seguridad antes de intervenir la máquina
 
 Los capítulos de seguridad del manual son el verdadero primer paso del

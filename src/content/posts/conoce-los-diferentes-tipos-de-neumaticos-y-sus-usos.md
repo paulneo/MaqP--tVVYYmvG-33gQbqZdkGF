@@ -116,6 +116,8 @@ fabricación (por ejemplo, 2423 es la semana 24 de 2023); los
 la **presión máxima** figura en el flanco, pero la de uso la fija el
 fabricante del vehículo.
 
+Para obtener el diámetro total y el alto del flanco de su medida, o comparar dos medidas antes de cambiarlas, use la [calculadora de llantas y rines](/herramientas/calculadora-de-llantas-y-rines/).
+
 ## Cómo elegir
 
 1. **Parte de la medida y los índices del manual**; el índice de carga y

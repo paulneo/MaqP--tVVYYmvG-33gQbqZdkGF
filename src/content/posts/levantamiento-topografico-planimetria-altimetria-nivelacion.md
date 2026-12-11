@@ -361,6 +361,8 @@ acumulada, con signo contrario: corrección = +6 mm × (distancia acumulada /
 La esquina A, leída desde la puesta que sale de PL-1, recibe la corrección
 de ese punto y queda en 100,427 m.
 
+Con el desnivel entre dos puntos y su distancia horizontal, la [calculadora de pendiente y rampas](/herramientas/calculadora-de-pendiente-rampa/) da la pendiente en porcentaje, grados y relación 1:n.
+
 ## La libreta de campo
 
 El curso es tajante con el registro de campo, y sus reglas valen igual para

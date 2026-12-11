@@ -309,6 +309,8 @@ se mide igual, con la roja en el borne positivo y la negra en el terminal del
 Las masas de la unidad de control se revisan con el mismo método en
 [circuitos de alimentación y tierra](/posts/circuitos-alimentacion-tierra-control-electronico-motor/).
 
+Para estimar cuánta caída es normal según la sección y el largo del cable, use la [calculadora de caída de tensión en cables](/herramientas/calculadora-caida-de-tension-cable/) en modo corriente continua.
+
 ## Cómo medir el consumo parásito
 
 Si la batería amanece descargada, algo consume con el carro apagado.

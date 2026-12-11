@@ -59,12 +59,25 @@ const SLUG_RULES: { keywords: RegExp; toolSlug: string }[] = [
   { keywords: /tkph|neumaticos-otr|neumatico-otr|llantas-otr/, toolSlug: 'tkph-neumaticos-otr' },
   { keywords: /cargador-frontal|cargadores-frontales/, toolSlug: 'produccion-cargador-frontal' },
   { keywords: /bomba-hidraulica|bombas-hidraulicas|bombas-motores-hidraulicos/, toolSlug: 'caudal-potencia-bomba-hidraulica' },
+
+  // Automotriz
+  { keywords: /consumo-de-gasolina|consumo-gasolina|km-por-litro|rendimiento-de-combustible|ahorr[a-z]*-(gasolina|combustible)/, toolSlug: 'calculadora-consumo-de-gasolina' },
+  { keywords: /torque|par-de-apriete|perno|tornill|torquimetro|llave-dinamometrica/, toolSlug: 'calculadora-de-torque-pernos-motor' },
+  { keywords: /cilindrada|relacion-de-compresion|motor-deutz-912|motor-2-0l-de-volkswagen/, toolSlug: 'calculadora-de-cilindrada-motor' },
+  { keywords: /tipos-de-neumaticos|uniformidad-de-los-neumaticos|equilibrio-y-desgaste-de-neumaticos|neumaticos-componentes-esenciales|banda-de-rodadura|medida-de-llanta|llantas-y-rines/, toolSlug: 'calculadora-de-llantas-y-rines' },
+
+  // Topografía / pendientes
+  { keywords: /pendiente|rampa|talud|levantamiento-topografico|nivelacion-topografica|desnivel/, toolSlug: 'calculadora-de-pendiente-rampa' },
+
+  // Conductores eléctricos
+  { keywords: /caida-de-tension|ley-de-ohm|cable-electrico/, toolSlug: 'calculadora-caida-de-tension-cable' },
+  { keywords: /calibre-de-cable|seccion-de-conductor|ampacidad|awg/, toolSlug: 'calculadora-calibre-de-cable' },
 ]
 
 // Fallback por categoría — si ningún slug matchea, sugerir según la categoría del post.
 const CATEGORY_FALLBACK: Record<string, string> = {
   'maquinaria-pesada': 'costo-hora-operacion-excavadora',
-  'mecanica-automotriz': 'consumo-combustible-maquinaria',
+  'mecanica-automotriz': 'calculadora-consumo-de-gasolina',
   'construccion': 'cubicaje-de-hormigon',
   'arquitectura': 'calculo-de-escaleras',
   'ingenieria-basica': 'consumo-electrico-kwh-costo',

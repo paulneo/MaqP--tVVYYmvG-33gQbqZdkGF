@@ -431,6 +431,8 @@ un cilindro de la serie 912 es π/4 × (10 cm)² × 12 cm ≈ 942 cm³, y
 multiplicada por 3, 4, 5 y 6 cilindros da 2.827, 3.770, 4.712 y 5.655 cc,
 exactamente los valores del curso.
 
+Puede repetir esta cuenta con cualquier motor, de auto o de moto, en la [calculadora de cilindrada del motor](/herramientas/calculadora-de-cilindrada-motor/).
+
 La pérdida de compresión con la altitud tiene consecuencias directas
 para quien opera en los Andes: a 3.000 msnm el motor arranca con
 sensiblemente menos presión al final de la compresión que a nivel del
