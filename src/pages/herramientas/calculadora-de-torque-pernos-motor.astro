@@ -1,0 +1,289 @@
+---
+import ToolLayout from '../../layouts/ToolLayout.astro'
+import TorquePernosMotor from '../../components/tools/TorquePernosMotor.svelte'
+---
+
+<ToolLayout slug="calculadora-de-torque-pernos-motor">
+    <TorquePernosMotor slot="calculator" client:visible />
+
+    <div slot="explanation">
+        <h2>Cómo se calcula el torque de apriete de un perno</h2>
+        <p>
+            Apretar un perno (tornillo) no busca un torque en sí mismo: busca estirarlo lo justo para que
+            sujete las piezas con una fuerza determinada, la <strong>precarga</strong> o fuerza de apriete.
+            El torque es solo la forma práctica de llegar a esa precarga con una llave dinamométrica
+            (torquímetro). La relación entre ambos es la ecuación corta del torque, que se usa en los
+            textos de diseño de máquinas como el de Shigley:
+        </p>
+        <p class="text-center text-lg font-mono bg-black/[0.03] dark:bg-white/[0.05] p-3 rounded-lg">
+            T = K × F × d &nbsp;·&nbsp; F = f × As × Sp
+        </p>
+        <p>
+            La precarga F se fija como una fracción f de la <strong>carga de prueba</strong> del perno,
+            que es el área resistente de la rosca (As) por el esfuerzo de prueba de su clase o grado (Sp).
+            Como regla práctica habitual se usa <strong>75 %</strong> de la carga de prueba en uniones que
+            se desarman y se vuelven a armar, y <strong>90 %</strong> en uniones permanentes. El área
+            resistente sale de la geometría de la rosca:
+        </p>
+        <ul>
+            <li>Rosca métrica ISO (ISO 898-1): <code>As = π/4 × (d − 0,9382 × P)²</code>, con d y P en mm.</li>
+            <li>Rosca unificada en pulgadas (UNC/UNF, SAE J429): <code>As = 0,7854 × (D − 0,9743 / n)²</code>, con D en pulgadas y n en hilos por pulgada.</li>
+        </ul>
+
+        <h3>Variables</h3>
+        <ul>
+            <li><strong>T</strong> = torque de apriete (N·m; la calculadora también lo da en lb·ft y kgf·m)</li>
+            <li><strong>K</strong> = factor de tuerca o coeficiente de torque (adimensional): resume la fricción en la rosca y bajo la cabeza</li>
+            <li><strong>F</strong> = precarga o fuerza de apriete (N o kN)</li>
+            <li><strong>d</strong> = diámetro nominal del perno (m para obtener N·m)</li>
+            <li><strong>P</strong> = paso de la rosca métrica (mm) y <strong>n</strong> = hilos por pulgada de la rosca en pulgadas</li>
+            <li><strong>As</strong> = área resistente a tracción de la rosca (mm² o in²)</li>
+            <li><strong>Sp</strong> = esfuerzo de prueba de la clase o grado (MPa o psi)</li>
+            <li><strong>f</strong> = fracción de la carga de prueba elegida como precarga (0,75 o 0,90 como regla práctica)</li>
+        </ul>
+
+        <h3>Esfuerzo de prueba según la clase o el grado</h3>
+        <p>
+            La clase métrica va grabada en la cabeza del perno (8.8, 10.9, 12.9) y el grado SAE se
+            reconoce por las rayas radiales: cabeza lisa es grado 2, tres rayas grado 5 y seis rayas
+            grado 8. Los esfuerzos de prueba que usa la calculadora son los de las normas:
+        </p>
+        <table>
+            <thead>
+                <tr>
+                    <th>Norma</th>
+                    <th>Clase o grado</th>
+                    <th>Diámetro</th>
+                    <th>Esfuerzo de prueba Sp</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr><td>ISO 898-1</td><td>4.6</td><td>todos</td><td>225 MPa</td></tr>
+                <tr><td>ISO 898-1</td><td>5.8</td><td>todos</td><td>380 MPa</td></tr>
+                <tr><td>ISO 898-1</td><td>8.8</td><td>hasta 16 mm</td><td>580 MPa</td></tr>
+                <tr><td>ISO 898-1</td><td>8.8</td><td>más de 16 mm</td><td>600 MPa</td></tr>
+                <tr><td>ISO 898-1</td><td>10.9</td><td>todos</td><td>830 MPa</td></tr>
+                <tr><td>ISO 898-1</td><td>12.9</td><td>todos</td><td>970 MPa</td></tr>
+                <tr><td>SAE J429</td><td>Grado 2</td><td>1/4" a 3/4"</td><td>55.000 psi</td></tr>
+                <tr><td>SAE J429</td><td>Grado 2</td><td>más de 3/4" a 1-1/2"</td><td>33.000 psi</td></tr>
+                <tr><td>SAE J429</td><td>Grado 5</td><td>1/4" a 1"</td><td>85.000 psi</td></tr>
+                <tr><td>SAE J429</td><td>Grado 5</td><td>más de 1" a 1-1/2"</td><td>74.000 psi</td></tr>
+                <tr><td>SAE J429</td><td>Grado 8</td><td>1/4" a 1-1/2"</td><td>120.000 psi</td></tr>
+            </tbody>
+        </table>
+
+        <h3>Factor de tuerca K según la lubricación</h3>
+        <p>
+            K es el dato más incierto del cálculo: depende del acabado, del lubricante, del estado de la
+            rosca y de la arandela. Los valores siguientes son <strong>típicos publicados</strong> (tabla
+            de factores de torque del texto de Shigley, según Blake y Kurtz); cuando no se conoce el
+            acabado se suele usar K = 0,20.
+        </p>
+        <table>
+            <thead>
+                <tr>
+                    <th>Condición del perno</th>
+                    <th>K típico</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr><td>Acero en seco, sin lubricar (valor genérico)</td><td>0,20</td></tr>
+                <tr><td>Zincado (galvanizado electrolítico), en seco</td><td>0,20</td></tr>
+                <tr><td>Lubricado con aceite</td><td>0,18 (se citan valores de 0,15 a 0,18)</td></tr>
+                <tr><td>Cadmiado</td><td>0,16</td></tr>
+                <tr><td>Pasta antiagarrotante (antiseize)</td><td>0,12</td></tr>
+            </tbody>
+        </table>
+        <p>
+            Si el fabricante del perno o del lubricante publica su propio K, ingréselo con la opción
+            «Otro valor de K».
+        </p>
+
+        <h3>Ejemplo resuelto con los valores por defecto</h3>
+        <p>
+            Un perno <strong>M10 × 1,5</strong> de clase <strong>8.8</strong>, en seco
+            (<strong>K = 0,20</strong>), apretado al <strong>75 %</strong> de la carga de prueba:
+        </p>
+        <ol>
+            <li>Área resistente: As = π/4 × (10 − 0,9382 × 1,5)² = π/4 × 8,593² = <strong>58,0 mm²</strong>.</li>
+            <li>Carga de prueba: Fp = 58,0 mm² × 580 MPa = 33.634 N = <strong>33,6 kN</strong> (la clase 8.8 usa 580 MPa porque el diámetro no pasa de 16 mm).</li>
+            <li>Precarga: F = 0,75 × 33,6 kN = <strong>25,2 kN</strong> (unas 5.671 lbf).</li>
+            <li>Torque: T = 0,20 × 25.225 N × 0,010 m = <strong>50,5 N·m</strong>, es decir 37,2 lb·ft o 5,14 kgf·m.</li>
+        </ol>
+        <p>
+            El mismo cálculo en pulgadas, para un perno <strong>1/2"-13 UNC grado 5</strong> en seco al
+            75 %: As = 0,7854 × (0,5 − 0,9743 / 13)² = 0,1419 in²; F = 0,75 × 0,1419 × 85.000 = 9.046
+            lbf; T = 0,20 × 9.046 × 0,5 = 904,6 lb·in = <strong>75,4 lb·ft</strong> (102,2 N·m).
+        </p>
+
+        <h3>Tabla de torque de referencia para pernos métricos</h3>
+        <p>
+            Calculada con la misma fórmula, rosca de paso grueso, K = 0,20 (en seco) y precarga del 75 %
+            de la carga de prueba. Con lubricante el torque correcto es menor: multiplique por K
+            real / 0,20.
+        </p>
+        <table>
+            <thead>
+                <tr>
+                    <th>Medida</th>
+                    <th>Clase 8.8 (N·m)</th>
+                    <th>Clase 10.9 (N·m)</th>
+                    <th>Clase 12.9 (N·m)</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr><td>M6 × 1</td><td>10,5</td><td>15,0</td><td>17,6</td></tr>
+                <tr><td>M8 × 1,25</td><td>25,5</td><td>36,5</td><td>42,6</td></tr>
+                <tr><td>M10 × 1,5</td><td>50,5</td><td>72,2</td><td>84,4</td></tr>
+                <tr><td>M12 × 1,75</td><td>88</td><td>126</td><td>147</td></tr>
+                <tr><td>M14 × 2</td><td>141</td><td>201</td><td>235</td></tr>
+                <tr><td>M16 × 2</td><td>218</td><td>312</td><td>365</td></tr>
+                <tr><td>M20 × 2,5</td><td>441</td><td>610</td><td>712</td></tr>
+                <tr><td>M24 × 3</td><td>761</td><td>1.053</td><td>1.231</td></tr>
+            </tbody>
+        </table>
+
+        <h3>Tabla de torque de referencia para pernos en pulgadas (UNC)</h3>
+        <p>Mismas condiciones: K = 0,20 y 75 % de la carga de prueba. Valores en lb·ft (N·m entre paréntesis).</p>
+        <table>
+            <thead>
+                <tr>
+                    <th>Medida</th>
+                    <th>Grado 2</th>
+                    <th>Grado 5</th>
+                    <th>Grado 8</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr><td>1/4"-20</td><td>5,5 (7)</td><td>8,5 (11)</td><td>11,9 (16)</td></tr>
+                <tr><td>5/16"-18</td><td>11,3 (15)</td><td>17,4 (24)</td><td>24,6 (33)</td></tr>
+                <tr><td>3/8"-16</td><td>20,0 (27)</td><td>30,9 (42)</td><td>43,6 (59)</td></tr>
+                <tr><td>7/16"-14</td><td>32,0 (43)</td><td>49,4 (67)</td><td>69,8 (95)</td></tr>
+                <tr><td>1/2"-13</td><td>48,8 (66)</td><td>75,4 (102)</td><td>106 (144)</td></tr>
+                <tr><td>5/8"-11</td><td>97,1 (132)</td><td>150 (203)</td><td>212 (287)</td></tr>
+                <tr><td>3/4"-10</td><td>172 (234)</td><td>267 (361)</td><td>376 (510)</td></tr>
+                <tr><td>1"-8</td><td>250 (339)</td><td>644 (873)</td><td>909 (1.232)</td></tr>
+            </tbody>
+        </table>
+
+        <h3>Cuándo manda el manual y no la fórmula</h3>
+        <p>
+            <strong>El torque especificado por el fabricante del vehículo o del equipo siempre
+            prevalece</strong> sobre cualquier cálculo o tabla genérica. El fabricante conoce el
+            material de las piezas, la junta, el lubricante y la precarga que necesita la unión. En
+            particular, no use esta calculadora para:
+        </p>
+        <ul>
+            <li>Pernos de culata, de bielas, de bancada y otros que se aprietan por <strong>torque más ángulo</strong> (por ejemplo, 30 N·m + 90° + 90°): siga el procedimiento, el orden y las etapas del manual, y respete si el perno es de un solo uso.</li>
+            <li>Tuercas de rueda (birlos), pernos de la transmisión, de suspensión o de frenos: use el valor del manual.</li>
+            <li>Pernos roscados en aluminio, fundición o roscas cortas: la rosca de la pieza puede fallar antes que el perno.</li>
+            <li>Uniones con empaquetadura blanda o piezas que no son de acero: la precarga admisible la fija la junta, no el perno.</li>
+        </ul>
+
+        <h2>Torque y potencia del motor</h2>
+        <p>
+            La potencia es el torque multiplicado por la velocidad angular: P = T × ω, con ω = 2π × rpm / 60.
+            Con las unidades habituales queda:
+        </p>
+        <p class="text-center text-lg font-mono bg-black/[0.03] dark:bg-white/[0.05] p-3 rounded-lg">
+            P (kW) = T (N·m) × rpm / 9549 &nbsp;·&nbsp; HP = T (lb·ft) × rpm / 5252
+        </p>
+        <p>
+            El 9549 es 60.000 / 2π y el 5252 es 33.000 / 2π (33.000 lb·ft por minuto es la definición del
+            caballo de fuerza mecánico). Despejando se obtiene el torque a partir de la potencia:
+            <code>T (N·m) = 9549 × P (kW) / rpm</code>. Por eso las curvas de HP y lb·ft de un motor se
+            cruzan siempre a 5252 rpm.
+        </p>
+        <p>
+            Sobre las unidades de potencia: <strong>1 HP</strong> (caballo de fuerza mecánico, el de las
+            fichas estadounidenses) = 745,7 W, y <strong>1 CV</strong> (caballo de vapor métrico, también
+            escrito PS) = 735,5 W. Un motor de 100 kW tiene 134,1 HP o 136,0 CV.
+        </p>
+
+        <h3>Ejemplo resuelto: del torque a la potencia</h3>
+        <p>
+            Un motor que entrega <strong>350 N·m</strong> a <strong>3.000 rpm</strong> (valores por defecto
+            del modo motor):
+        </p>
+        <ol>
+            <li>Potencia: P = 350 × 3.000 / 9549 = <strong>109,96 kW</strong>.</li>
+            <li>En HP: 109.956 W / 745,7 = <strong>147,5 HP</strong>; en CV: 109.956 W / 735,5 = <strong>149,5 CV</strong>.</li>
+            <li>Comprobación imperial: 350 N·m = 258,1 lb·ft, y 258,1 × 3.000 / 5252 = 147,5 HP.</li>
+        </ol>
+        <p>
+            En sentido inverso, un motor de <strong>100 kW a 4.000 rpm</strong> entrega en ese punto
+            T = 9549 × 100 / 4.000 = <strong>238,7 N·m</strong>.
+        </p>
+
+        <h3>Errores comunes</h3>
+        <ul>
+            <li><strong>Usar el torque en seco con el perno lubricado</strong>: con pasta antiagarrotante (K = 0,12), los 50,5 N·m del ejemplo M10 darían una precarga de 50,5 / (0,12 × 0,010) = 42.000 N, un 125 % de la carga de prueba: el perno queda deformado de forma permanente o se rompe.</li>
+            <li><strong>Confundir el grado del perno</strong>: un perno 8.8 apretado con el valor de un 12.9 recibe un 67 % más de torque del que corresponde.</li>
+            <li><strong>Mezclar N·m, lb·ft y kgf·m</strong>: 1 lb·ft = 1,356 N·m y 1 kgf·m = 9,807 N·m. Un torquímetro en lb·ft ajustado con el número en N·m aprieta un 36 % de más.</li>
+            <li><strong>Combinar el torque máximo con la potencia máxima</strong>: ocurren a rpm distintas. La fórmula del motor vale para un mismo punto de la curva (mismo torque y mismas rpm).</li>
+            <li><strong>Confundir HP con CV</strong>: difieren en 1,4 %. Las fichas europeas suelen dar CV (PS) y las estadounidenses HP.</li>
+        </ul>
+        <p>
+            Los resultados son <strong>valores de referencia</strong> calculados con fórmulas y datos de
+            normas (ISO 898-1, SAE J429) y factores de fricción típicos. No reemplazan el manual de
+            servicio del vehículo o del equipo ni la especificación del fabricante del perno, que
+            siempre prevalecen.
+        </p>
+    </div>
+
+    <div slot="faq">
+        <details class="mb-3 p-4 rounded-lg bg-black/[0.02] dark:bg-white/[0.03] border border-black/[0.05] dark:border-white/[0.06]">
+            <summary class="font-semibold cursor-pointer text-[var(--deep-text)] dark:text-white/90">
+                ¿Cómo se calcula el torque de un perno?
+            </summary>
+            <p class="mt-3 text-black/70 dark:text-white/70 leading-relaxed">
+                Con <strong>T = K × F × d</strong>: el factor de tuerca K (0,20 en seco), por la precarga F y por el diámetro nominal d. La precarga suele fijarse en el 75 % de la carga de prueba, que es el área resistente de la rosca por el esfuerzo de prueba de la clase. Para un M10 de clase 8.8 en seco resulta 0,20 × 25.225 N × 0,010 m = 50,5 N·m.
+            </p>
+        </details>
+
+        <details class="mb-3 p-4 rounded-lg bg-black/[0.02] dark:bg-white/[0.03] border border-black/[0.05] dark:border-white/[0.06]">
+            <summary class="font-semibold cursor-pointer text-[var(--deep-text)] dark:text-white/90">
+                ¿Qué torque lleva un tornillo M8, M10 o M12?
+            </summary>
+            <p class="mt-3 text-black/70 dark:text-white/70 leading-relaxed">
+                Como referencia, en clase 8.8, en seco (K = 0,20) y al 75 % de la carga de prueba: M8, 25,5 N·m; M10, 50,5 N·m; M12, 88 N·m. En clase 10.9 son 36,5, 72,2 y 126 N·m. Si la rosca va lubricada el torque correcto es menor, y si el fabricante del equipo da un valor, manda ese.
+            </p>
+        </details>
+
+        <details class="mb-3 p-4 rounded-lg bg-black/[0.02] dark:bg-white/[0.03] border border-black/[0.05] dark:border-white/[0.06]">
+            <summary class="font-semibold cursor-pointer text-[var(--deep-text)] dark:text-white/90">
+                ¿Cómo calculo el torque de un motor con la potencia y las rpm?
+            </summary>
+            <p class="mt-3 text-black/70 dark:text-white/70 leading-relaxed">
+                Con <strong>T (N·m) = 9549 × P (kW) / rpm</strong>, o en unidades imperiales <strong>lb·ft = 5252 × HP / rpm</strong>. Un motor de 100 kW a 4.000 rpm entrega 238,7 N·m en ese punto. Use la potencia y las rpm de un mismo punto de la curva: la potencia máxima no ocurre a las rpm del torque máximo.
+            </p>
+        </details>
+
+        <details class="mb-3 p-4 rounded-lg bg-black/[0.02] dark:bg-white/[0.03] border border-black/[0.05] dark:border-white/[0.06]">
+            <summary class="font-semibold cursor-pointer text-[var(--deep-text)] dark:text-white/90">
+                ¿Por qué el aceite cambia el torque de apriete?
+            </summary>
+            <p class="mt-3 text-black/70 dark:text-white/70 leading-relaxed">
+                Porque la mayor parte del torque se gasta en vencer la fricción de la rosca y de la cabeza, no en estirar el perno. Con lubricante K baja (0,18 con aceite, 0,12 con pasta antiagarrotante) y el mismo torque produce mucha más precarga. Si el manual da un torque en seco y usted lubrica, puede sobrecargar el perno.
+            </p>
+        </details>
+
+        <details class="mb-3 p-4 rounded-lg bg-black/[0.02] dark:bg-white/[0.03] border border-black/[0.05] dark:border-white/[0.06]">
+            <summary class="font-semibold cursor-pointer text-[var(--deep-text)] dark:text-white/90">
+                ¿Sirve para los pernos de culata?
+            </summary>
+            <p class="mt-3 text-black/70 dark:text-white/70 leading-relaxed">
+                No. Los pernos de culata y muchos de bielas y bancada se aprietan por torque más ángulo, en varias etapas y en un orden definido, y a menudo son de un solo uso. Siga exactamente el procedimiento del manual del motor; esta calculadora da un valor de referencia para pernos de uso general.
+            </p>
+        </details>
+
+        <details class="p-4 rounded-lg bg-black/[0.02] dark:bg-white/[0.03] border border-black/[0.05] dark:border-white/[0.06]">
+            <summary class="font-semibold cursor-pointer text-[var(--deep-text)] dark:text-white/90">
+                ¿Cuál es la diferencia entre HP y CV?
+            </summary>
+            <p class="mt-3 text-black/70 dark:text-white/70 leading-relaxed">
+                El HP (caballo de fuerza mecánico) equivale a 745,7 W y el CV (caballo de vapor métrico) a 735,5 W, así que 1 HP = 1,014 CV. Un motor de 100 kW tiene 134,1 HP o 136,0 CV. La calculadora muestra los tres valores.
+            </p>
+        </details>
+    </div>
+</ToolLayout>
