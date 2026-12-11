@@ -1,0 +1,260 @@
+---
+import ToolLayout from '../../layouts/ToolLayout.astro'
+import CaidaTensionCable from '../../components/tools/CaidaTensionCable.svelte'
+import { AWG_SIZES, METRIC_SIZES, resistancePerKm } from '../../lib/calculators/electrical-conductors'
+
+const fmt = (n: number, decimals: number) =>
+    n.toLocaleString('es-AR', { maximumFractionDigits: decimals, minimumFractionDigits: decimals })
+
+// Resistance table rendered from the same module the calculator uses.
+const awgRows = AWG_SIZES.filter((s) => !['3', '1', '300', '350', '400', '500'].includes(s.id)).map((s) => ({
+    label: s.label,
+    area: fmt(s.areaMm2, 2),
+    cu20: fmt(resistancePerKm('copper', s.areaMm2, 20), 3),
+    cu75: fmt(resistancePerKm('copper', s.areaMm2, 75), 3),
+    al75: s.id === '14' ? '—' : fmt(resistancePerKm('aluminum', s.areaMm2, 75), 3),
+}))
+const metricRows = METRIC_SIZES.filter((s) => s.areaMm2 <= 120).map((s) => ({
+    label: s.label,
+    cu20: fmt(resistancePerKm('copper', s.areaMm2, 20), 3),
+    cu70: fmt(resistancePerKm('copper', s.areaMm2, 70), 3),
+    al70: s.areaMm2 < 16 ? '—' : fmt(resistancePerKm('aluminum', s.areaMm2, 70), 3),
+}))
+---
+
+<ToolLayout slug="calculadora-caida-de-tension-cable">
+    <CaidaTensionCable slot="calculator" client:visible />
+
+    <div slot="explanation">
+        <h2>Cómo se calcula la caída de tensión en un cable</h2>
+        <p>
+            Todo conductor tiene resistencia. Cuando circula corriente, parte de la tensión de la fuente
+            se pierde en el cable y a la carga llega menos de la que sale del tablero: esa diferencia es
+            la <strong>caída de tensión</strong>. Crece con la corriente y con la distancia, y baja al
+            aumentar la sección del conductor. Una caída excesiva hace que los motores arranquen con
+            dificultad y se calienten, que la iluminación pierda flujo y que se desperdicie energía en
+            forma de calor en el propio cable.
+        </p>
+        <p>
+            La calculadora usa las <strong>fórmulas simplificadas resistivas</strong>, las mismas de los
+            manuales de instalaciones, con la distancia de ida L en metros y la resistencia R en Ω/km:
+        </p>
+        <p class="text-center text-lg font-mono bg-black/[0.03] dark:bg-white/[0.05] p-3 rounded-lg">
+            CC: ΔV = 2 × L × I × R / 1000 &nbsp;·&nbsp; Monofásico: ΔV = 2 × L × I × R × cos φ / 1000 &nbsp;·&nbsp; Trifásico: ΔV = √3 × L × I × R × cos φ / 1000
+        </p>
+        <p>
+            El 2 de los circuitos de corriente continua y monofásicos cuenta la ida y la vuelta de la
+            corriente. En trifásico equilibrado el neutro no lleva corriente y el factor √3 da la caída
+            sobre la tensión entre fases. El porcentaje se calcula sobre la tensión de la fuente:
+            <code>ΔV % = ΔV / V × 100</code>, y la tensión en la carga es <code>V − ΔV</code>.
+        </p>
+        <p>
+            La resistencia del conductor sale de su resistividad y su sección, corregida por temperatura:
+            <code>R (Ω/km) = ρT / S × 1000</code>, con <code>ρT = ρ20 × (1 + α × (T − 20))</code>. La
+            calculadora usa para el <strong>cobre ρ20 = 0,017241 Ω·mm²/m</strong> y
+            <strong>α = 0,00393 /°C</strong>, y para el <strong>aluminio ρ20 = 0,0282 Ω·mm²/m</strong> y
+            <strong>α = 0,00403 /°C</strong>. A plena carga un cable THW trabaja cerca de 75 °C y su
+            resistencia es un 22 % mayor que en frío.
+        </p>
+        <p>
+            <strong>Se desprecia la reactancia del cable.</strong> Es una aproximación válida para
+            secciones pequeñas y medianas, donde la resistencia domina. Desde unos 50 mm² (1/0 AWG) en
+            corriente alterna la reactancia ya pesa y conviene la fórmula completa,
+            <code>ΔV = k × L × I × (R cos φ + X sen φ) / 1000</code>, con la reactancia X del fabricante o de
+            la Tabla 9 del capítulo 9 del NEC; la calculadora le avisa cuando elige esas secciones.
+        </p>
+
+        <h3>Variables</h3>
+        <ul>
+            <li><strong>ΔV</strong> = caída de tensión (V)</li>
+            <li><strong>L</strong> = longitud del circuito, solo de ida, desde la fuente hasta la carga (m)</li>
+            <li><strong>I</strong> = corriente de la carga (A); en trifásico, la corriente de línea</li>
+            <li><strong>R</strong> = resistencia de un conductor a su temperatura de trabajo (Ω/km)</li>
+            <li><strong>cos φ</strong> = factor de potencia de la carga (1 en cargas resistivas y en corriente continua)</li>
+            <li><strong>V</strong> = tensión de la fuente: entre los dos conductores en monofásico y CC, entre fases en trifásico (V)</li>
+            <li><strong>S</strong> = sección del conductor (mm²); para calibres AWG se calcula con la fórmula de la norma ASTM B258</li>
+        </ul>
+        <p>
+            Si conoce la potencia en lugar de la corriente, la calculadora obtiene la corriente con
+            <code>I = P / V</code> en CC, <code>I = P / (V × cos φ)</code> en monofásico e
+            <code>I = P / (√3 × V × cos φ)</code> en trifásico, con P en vatios.
+        </p>
+
+        <h3>Resistencia de los conductores</h3>
+        <p>
+            Valores calculados con la resistividad y la sección nominal, por conductor y por kilómetro. Los
+            catálogos de los fabricantes y la Tabla 8 del capítulo 9 del NEC dan valores algo mayores en
+            cables de varios hilos, porque el cableado alarga el recorrido de cada hilo: deje un pequeño
+            margen cuando quede cerca del límite.
+        </p>
+        <div class="overflow-x-auto">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Calibre</th>
+                        <th>Sección (mm²)</th>
+                        <th>Cobre 20 °C (Ω/km)</th>
+                        <th>Cobre 75 °C (Ω/km)</th>
+                        <th>Aluminio 75 °C (Ω/km)</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {awgRows.map((r) => (
+                        <tr>
+                            <td>{r.label}</td>
+                            <td>{r.area}</td>
+                            <td>{r.cu20}</td>
+                            <td>{r.cu75}</td>
+                            <td>{r.al75}</td>
+                        </tr>
+                    ))}
+                </tbody>
+            </table>
+        </div>
+        <div class="overflow-x-auto">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Sección</th>
+                        <th>Cobre 20 °C (Ω/km)</th>
+                        <th>Cobre 70 °C (Ω/km)</th>
+                        <th>Aluminio 70 °C (Ω/km)</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {metricRows.map((r) => (
+                        <tr>
+                            <td>{r.label}</td>
+                            <td>{r.cu20}</td>
+                            <td>{r.cu70}</td>
+                            <td>{r.al70}</td>
+                        </tr>
+                    ))}
+                </tbody>
+            </table>
+        </div>
+
+        <h3>Ejemplo resuelto con los valores por defecto</h3>
+        <p>
+            Un circuito monofásico de <strong>127 V</strong> alimenta una carga resistiva de
+            <strong>15 A</strong> (cos φ = 1) a <strong>25 m</strong> del tablero con cable de cobre
+            <strong>12 AWG</strong> (3,31 mm²) a 75 °C.
+        </p>
+        <ol>
+            <li>Resistividad a 75 °C: ρ = 0,017241 × (1 + 0,00393 × 55) = <strong>0,020968 Ω·mm²/m</strong>.</li>
+            <li>Resistencia: R = 0,020968 / 3,309 × 1000 = <strong>6,337 Ω/km</strong>.</li>
+            <li>Caída: ΔV = 2 × 25 × 15 × 6,337 / 1000 = <strong>4,75 V</strong>.</li>
+            <li>Porcentaje: 4,75 / 127 × 100 = <strong>3,74 %</strong>; a la carga llegan 127 − 4,75 = <strong>122,25 V</strong>.</li>
+            <li>Pérdida en el cable: 2 × 15² × 6,337 × 25 / 1000 = <strong>71,3 W</strong>.</li>
+        </ol>
+        <p>
+            El 3,74 % supera el 3 % recomendado para un circuito derivado. Con <strong>10 AWG</strong>
+            (5,26 mm², 3,985 Ω/km a 75 °C) la caída baja a 2 × 25 × 15 × 3,985 / 1000 = <strong>2,99 V</strong>,
+            es decir <strong>2,35 %</strong>.
+        </p>
+        <p>
+            <strong>Ejemplo trifásico.</strong> Un motor toma <strong>40 A</strong> con cos φ = 0,85 de una
+            red de <strong>220 V</strong> entre fases, a <strong>50 m</strong>, con cobre
+            <strong>8 AWG</strong> (8,37 mm², 2,506 Ω/km a 75 °C): ΔV = √3 × 50 × 40 × 2,506 × 0,85 / 1000 =
+            <strong>7,38 V</strong>, que es el <strong>3,35 %</strong> de 220 V.
+        </p>
+
+        <h3>Qué caída de tensión se acepta</h3>
+        <p>
+            Una nota informativa (no obligatoria) de la sección 210.19 del NEC recomienda no pasar del
+            <strong>3 %</strong> en el circuito derivado hasta la salida más lejana y del
+            <strong>5 %</strong> en total, sumando alimentador y circuito derivado; es la referencia más
+            usada en la práctica. Los reglamentos de cada país pueden fijar otros límites o hacerlos
+            obligatorios: revise el que aplica a su instalación. La calculadora marca en verde hasta 3 %,
+            en ámbar entre 3 % y 5 % (aceptable solo si el alimentador cae poco) y en rojo por encima del
+            5 %.
+        </p>
+
+        <h3>¿Y el sistema bifásico?</h3>
+        <p>
+            En México se llama <strong>bifásico</strong> al servicio de dos fases y neutro (2F-3H) tomado de
+            una red 220Y/127 V. Si la carga va conectada <strong>entre las dos fases</strong> (equipos de
+            220 V), el circuito es de dos hilos: calcúlelo como monofásico con 220 V. Lo mismo vale para una
+            carga de 240 V en el sistema de fase partida 120/240 V. Si hay cargas de 127 V de cada fase al
+            neutro, el neutro lleva corriente de las dos fases y las fórmulas simplificadas no aplican
+            exactamente; con cargas equilibradas, calcular cada fase como monofásico de 127 V con
+            cos φ = 1 da un resultado del lado seguro.
+        </p>
+
+        <h3>Errores comunes al calcular</h3>
+        <ul>
+            <li><strong>Poner la longitud de ida y vuelta</strong>: las fórmulas ya multiplican por 2 (o por √3). Si ingresa 50 m para un tablero que está a 25 m, la caída sale el doble.</li>
+            <li><strong>Usar la tensión fase-neutro en la fórmula trifásica</strong>: con √3 la tensión de referencia es la de entre fases (220 V, no 127 V).</li>
+            <li><strong>Calcular con el cable frío</strong>: a 20 °C la resistencia es un 18 % menor que a 75 °C y el resultado queda optimista.</li>
+            <li><strong>Olvidar el alimentador</strong>: el 5 % es la suma de toda la ruta desde el transformador o el medidor. Si el alimentador ya cae 2 %, al circuito derivado le queda 3 %.</li>
+            <li><strong>Despreciar la reactancia en cables gruesos</strong>: en secciones de 50 mm² o más en corriente alterna el cálculo simplificado puede quedar corto.</li>
+            <li><strong>Calcular el motor con la corriente nominal y no mirar el arranque</strong>: al arrancar, un motor toma varias veces su corriente nominal y la caída transitoria es proporcional.</li>
+        </ul>
+
+        <h3>Alcance de la calculadora</h3>
+        <p>
+            La caída de tensión es solo uno de los criterios para elegir un cable: el conductor también
+            debe soportar la corriente sin calentarse de más (ampacidad) y quedar protegido por su
+            interruptor. Para elegir el calibre con los dos criterios use la calculadora de calibre de
+            cable por amperaje y distancia. Los resultados son referenciales y no reemplazan el cálculo de
+            un proyectista: el código eléctrico de su país (NOM-001-SEDE, NEC, CNE, REBT u otro) y los datos
+            del fabricante del cable prevalecen.
+        </p>
+    </div>
+
+    <div slot="faq">
+        <details class="mb-3 p-4 rounded-lg bg-black/[0.02] dark:bg-white/[0.03] border border-black/[0.05] dark:border-white/[0.06]">
+            <summary class="font-semibold cursor-pointer text-[var(--deep-text)] dark:text-white/90">
+                ¿Cómo se calcula la caída de tensión en un cable?
+            </summary>
+            <p class="mt-3 text-black/70 dark:text-white/70 leading-relaxed">
+                En un circuito monofásico multiplique 2 × longitud de ida (m) × corriente (A) × resistencia del cable (Ω/km) × cos φ y divida por 1000: <strong>ΔV = 2 × L × I × R × cos φ / 1000</strong>. Para 15 A a 25 m con cobre 12 AWG a 75 °C (6,337 Ω/km) y cos φ = 1, la caída es 4,75 V, el 3,74 % de 127 V.
+            </p>
+        </details>
+
+        <details class="mb-3 p-4 rounded-lg bg-black/[0.02] dark:bg-white/[0.03] border border-black/[0.05] dark:border-white/[0.06]">
+            <summary class="font-semibold cursor-pointer text-[var(--deep-text)] dark:text-white/90">
+                ¿Cómo se calcula la caída de tensión trifásica?
+            </summary>
+            <p class="mt-3 text-black/70 dark:text-white/70 leading-relaxed">
+                Con <strong>ΔV = √3 × L × I × R × cos φ / 1000</strong>, donde I es la corriente de línea y el resultado se compara con la tensión entre fases. Un motor de 40 A con cos φ = 0,85 a 50 m con cobre 8 AWG (2,506 Ω/km a 75 °C) tiene una caída de 7,38 V, el 3,35 % de 220 V.
+            </p>
+        </details>
+
+        <details class="mb-3 p-4 rounded-lg bg-black/[0.02] dark:bg-white/[0.03] border border-black/[0.05] dark:border-white/[0.06]">
+            <summary class="font-semibold cursor-pointer text-[var(--deep-text)] dark:text-white/90">
+                ¿Cómo calculo la caída de tensión en un sistema bifásico?
+            </summary>
+            <p class="mt-3 text-black/70 dark:text-white/70 leading-relaxed">
+                Si la carga va conectada entre las dos fases (220 V o 240 V), es un circuito de dos hilos: use la opción monofásica con la tensión entre fases. Si en un servicio 2F-3H hay cargas de fase a neutro (127 V), el neutro comparte la corriente de las dos fases; con cargas equilibradas, calcular cada fase como monofásica de 127 V con cos φ = 1 da un resultado del lado seguro.
+            </p>
+        </details>
+
+        <details class="mb-3 p-4 rounded-lg bg-black/[0.02] dark:bg-white/[0.03] border border-black/[0.05] dark:border-white/[0.06]">
+            <summary class="font-semibold cursor-pointer text-[var(--deep-text)] dark:text-white/90">
+                ¿Cuál es la caída de tensión máxima permitida?
+            </summary>
+            <p class="mt-3 text-black/70 dark:text-white/70 leading-relaxed">
+                La recomendación más usada, de una nota informativa del NEC (sección 210.19), es <strong>3 % en el circuito derivado y 5 % en total</strong> sumando el alimentador. No es obligatoria en el NEC, pero muchos proyectos y reglamentos nacionales la adoptan o fijan sus propios límites, así que revise el código que aplica en su país.
+            </p>
+        </details>
+
+        <details class="mb-3 p-4 rounded-lg bg-black/[0.02] dark:bg-white/[0.03] border border-black/[0.05] dark:border-white/[0.06]">
+            <summary class="font-semibold cursor-pointer text-[var(--deep-text)] dark:text-white/90">
+                ¿La longitud del cable es de ida o de ida y vuelta?
+            </summary>
+            <p class="mt-3 text-black/70 dark:text-white/70 leading-relaxed">
+                De ida: la distancia por el recorrido real del cable desde el tablero hasta la carga. El factor 2 de la fórmula monofásica y de corriente continua ya incluye el regreso, y el √3 de la trifásica ya considera las tres fases. Ingresar ida y vuelta duplica el resultado.
+            </p>
+        </details>
+
+        <details class="p-4 rounded-lg bg-black/[0.02] dark:bg-white/[0.03] border border-black/[0.05] dark:border-white/[0.06]">
+            <summary class="font-semibold cursor-pointer text-[var(--deep-text)] dark:text-white/90">
+                ¿Por qué importa la temperatura del conductor?
+            </summary>
+            <p class="mt-3 text-black/70 dark:text-white/70 leading-relaxed">
+                Porque la resistencia del cobre sube alrededor de 0,39 % por cada grado: <strong>ρT = ρ20 × (1 + 0,00393 × (T − 20))</strong>. Un cable THW a plena carga trabaja cerca de 75 °C y tiene un 22 % más de resistencia que a 20 °C, así que la caída real es mayor que la calculada con valores en frío.
+            </p>
+        </details>
+    </div>
+</ToolLayout>

@@ -1,0 +1,243 @@
+---
+import ToolLayout from '../../layouts/ToolLayout.astro'
+import CalibreCable from '../../components/tools/CalibreCable.svelte'
+import { AWG_SIZES, NEC_AMPACITY, SMALL_CONDUCTOR_LIMIT, awgEquivalenceTable } from '../../lib/calculators/electrical-conductors'
+
+const fmt = (n: number, decimals: number) =>
+    n.toLocaleString('es-AR', { maximumFractionDigits: decimals, minimumFractionDigits: decimals })
+const fmtSection = (n: number | null) => (n === null ? '—' : n.toLocaleString('es-AR'))
+
+// Tables rendered from the same module the calculator uses.
+const ampacityRows = AWG_SIZES.map((s) => {
+    const row = NEC_AMPACITY[s.id]
+    const cuLimit = SMALL_CONDUCTOR_LIMIT.copper[s.id]
+    const alLimit = SMALL_CONDUCTOR_LIMIT.aluminum[s.id]
+    return {
+        label: s.label,
+        cu: row.copper.join(' / '),
+        al: row.aluminum ? row.aluminum.join(' / ') : '—',
+        limit: [cuLimit ? `Cu ${cuLimit} A` : '', alLimit ? `Al ${alLimit} A` : ''].filter(Boolean).join(' · ') || '—',
+    }
+})
+const equivalenceRows = awgEquivalenceTable().map((r) => ({
+    label: r.label,
+    diameter: r.diameterMm === null ? '—' : fmt(r.diameterMm, 2),
+    area: fmt(r.areaMm2, 2),
+    nearest: fmtSection(r.nearestMetric),
+    atLeast: fmtSection(r.metricAtLeast),
+}))
+---
+
+<ToolLayout slug="calculadora-calibre-de-cable">
+    <CalibreCable slot="calculator" client:visible />
+
+    <div slot="explanation">
+        <h2>Cómo elegir el calibre de cable por amperaje y por distancia</h2>
+        <p>
+            Un cable bien elegido cumple <strong>dos condiciones a la vez</strong>. La primera es la
+            <strong>capacidad de conducción de corriente</strong> (ampacidad): el conductor debe llevar la
+            corriente sin que su aislamiento pase la temperatura máxima. La segunda es la
+            <strong>caída de tensión</strong>: en recorridos largos, aunque el cable no se caliente, la
+            tensión que llega a la carga puede quedar demasiado baja. La calculadora busca el calibre más
+            pequeño que cumple cada criterio por separado y se queda con el mayor de los dos, indicando
+            cuál mandó. En circuitos cortos suele mandar la ampacidad; en circuitos largos, la distancia.
+        </p>
+
+        <h3>Criterio 1: ampacidad (calibres AWG)</h3>
+        <p>
+            Para calibres AWG y kcmil la calculadora usa la <strong>Tabla 310.16 del NEC</strong> (numerada
+            310.15(B)(16) en las ediciones 2014 y 2017), que en México corresponde a la
+            <strong>Tabla 310-15(b)(16) de la NOM-001-SEDE-2012</strong>. Sus valores valen para no más de
+            tres conductores portadores de corriente en una canalización, cable o directamente enterrados,
+            con 30 °C de temperatura ambiente. Con más conductores o más calor deben aplicarse los factores
+            de ajuste y corrección de la sección 310.15, que reducen la corriente admisible.
+        </p>
+        <div class="overflow-x-auto">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Calibre</th>
+                        <th>Cobre 60 / 75 / 90 °C (A)</th>
+                        <th>Aluminio 60 / 75 / 90 °C (A)</th>
+                        <th>Protección máxima 240.4(D)</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {ampacityRows.map((r) => (
+                        <tr>
+                            <td>{r.label}</td>
+                            <td>{r.cu}</td>
+                            <td>{r.al}</td>
+                            <td>{r.limit}</td>
+                        </tr>
+                    ))}
+                </tbody>
+            </table>
+        </div>
+        <p>Tres reglas del NEC cambian el resultado y la calculadora aplica las dos primeras:</p>
+        <ul>
+            <li><strong>Conductores pequeños (240.4(D))</strong>: aunque la tabla dé 25 A al 12 AWG de cobre a 75 °C, su protección contra sobrecorriente no puede pasar de 20 A; para el 14 AWG el límite es 15 A y para el 10 AWG, 30 A. Por eso, para 20 A se usa 12 AWG y para 30 A, 10 AWG.</li>
+            <li><strong>Temperatura de los bornes (110.14(C))</strong>: la columna que puede usar la limita la temperatura nominal más baja entre el cable y los bornes del interruptor y del equipo. En circuitos de 100 A o menos, o calibres de 14 a 1 AWG, se usa la columna de 60 °C salvo que el equipo esté listado para 75 °C. La columna de 90 °C sirve sobre todo como punto de partida para aplicar factores de ajuste.</li>
+            <li><strong>Cargas continuas</strong>: si la carga funciona 3 horas o más seguidas, el conductor y la protección se dimensionan para el 125 % de la corriente. Ingrese la corriente ya multiplicada por 1,25.</li>
+        </ul>
+
+        <h3>Criterio 2: caída de tensión (cualquier calibre)</h3>
+        <p>
+            Para cada calibre la calculadora obtiene la resistencia a la temperatura del aislamiento y la
+            caída con las fórmulas simplificadas, que desprecian la reactancia del cable:
+        </p>
+        <p class="text-center text-lg font-mono bg-black/[0.03] dark:bg-white/[0.05] p-3 rounded-lg">
+            ΔV = k × L × I × R × cos φ / 1000 &nbsp;·&nbsp; R = ρT / S × 1000 &nbsp;·&nbsp; ρT = ρ20 × (1 + α × (T − 20))
+        </p>
+        <p>
+            Con k = 2 en monofásico y en corriente continua (donde cos φ = 1) y k = √3 en trifásico, L la
+            longitud de ida en metros, I la corriente en amperios, R la resistencia de un conductor en
+            Ω/km y S la sección en mm². La resistividad a 20 °C es <strong>0,017241 Ω·mm²/m para el
+            cobre</strong> (α = 0,00393 /°C) y <strong>0,0282 Ω·mm²/m para el aluminio</strong>
+            (α = 0,00403 /°C). Despejando, la sección mínima por caída es
+            <code>S = k × L × I × ρT × cos φ / ΔVmáx</code>, con ΔVmáx en voltios. Si desconoce el factor
+            de potencia, dejarlo en 1 da un resultado del lado seguro en secciones pequeñas; desde unos
+            50 mm² (1/0 AWG) la reactancia ya pesa y conviene verificar con la fórmula completa.
+        </p>
+
+        <h3>Secciones en mm² (Perú, Chile, Argentina, España)</h3>
+        <p>
+            En los países que usan secciones métricas, la capacidad de conducción depende del método de
+            instalación (tubo empotrado, bandeja, enterrado, al aire) según tablas basadas en la
+            <strong>IEC 60364-5-52</strong> o en la norma nacional. Como esas tablas varían con cada
+            método, esta calculadora <strong>elige las secciones en mm² solo por caída de tensión</strong>:
+            verifique siempre la corriente admisible de la sección resultante en la tabla de su código
+            (CNE en Perú, RIC en Chile, AEA en Argentina, REBT en España) y respete la
+            sección mínima que fije para cada tipo de circuito.
+        </p>
+
+        <h3>Tabla de equivalencias AWG a mm²</h3>
+        <p>
+            Áreas calculadas con la definición del calibre AWG (norma ASTM B258): diámetro
+            <code>d = 0,127 × 92^((36 − n) / 39)</code> mm, con n = 0, −1, −2 y −3 para 1/0, 2/0, 3/0 y
+            4/0, y área <code>π × d² / 4</code>; 1 kcmil = 0,5067 mm². El diámetro es el de un alambre
+            sólido; en un cable de varios hilos el diámetro exterior es algo mayor. Como el 12 AWG
+            (3,31 mm²) no coincide con ninguna sección métrica, para reemplazarlo use la
+            <strong>sección igual o mayor</strong> (4 mm²), no la más cercana si esta es menor.
+        </p>
+        <div class="overflow-x-auto">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Calibre</th>
+                        <th>Diámetro (mm)</th>
+                        <th>Área (mm²)</th>
+                        <th>Sección métrica más cercana (mm²)</th>
+                        <th>Sección métrica igual o mayor (mm²)</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {equivalenceRows.map((r) => (
+                        <tr>
+                            <td>{r.label}</td>
+                            <td>{r.diameter}</td>
+                            <td>{r.area}</td>
+                            <td>{r.nearest}</td>
+                            <td>{r.atLeast}</td>
+                        </tr>
+                    ))}
+                </tbody>
+            </table>
+        </div>
+
+        <h3>Ejemplo resuelto con los valores por defecto</h3>
+        <p>
+            Una carga monofásica de <strong>20 A</strong> a <strong>127 V</strong> (cos φ = 1) está a
+            <strong>30 m</strong> del tablero. Cable de cobre, columna de <strong>75 °C</strong> y caída
+            admisible de <strong>3 %</strong>, es decir 3,81 V.
+        </p>
+        <ol>
+            <li>Por ampacidad: el 12 AWG admite 25 A en la tabla, limitado a 20 A por la regla 240.4(D). Alcanza para 20 A.</li>
+            <li>Caída con 12 AWG (6,337 Ω/km a 75 °C): ΔV = 2 × 30 × 20 × 6,337 / 1000 = 7,60 V = <strong>5,99 %</strong>. No cumple.</li>
+            <li>Con 10 AWG (3,985 Ω/km): ΔV = 4,78 V = <strong>3,77 %</strong>. No cumple.</li>
+            <li>Con 8 AWG (2,506 Ω/km): ΔV = 2 × 30 × 20 × 2,506 / 1000 = 3,01 V = <strong>2,37 %</strong>. Cumple.</li>
+        </ol>
+        <p>
+            Resultado: <strong>8 AWG</strong>, y <strong>manda la caída de tensión</strong>, porque por
+            corriente bastaba el 12 AWG. Su equivalente métrico igual o mayor es 10 mm². Si el proyecto
+            aceptara 5 % en ese circuito (porque el alimentador casi no tiene caída), bastaría
+            <strong>10 AWG</strong>.
+        </p>
+
+        <h3>Errores comunes al elegir el calibre</h3>
+        <ul>
+            <li><strong>Mirar solo la tabla de ampacidad</strong>: en recorridos largos el cable no se calienta pero la caída de tensión deja a la carga con poca tensión.</li>
+            <li><strong>Ingresar la longitud de ida y vuelta</strong>: la fórmula ya cuenta el regreso; con el doble de longitud el calibre sale sobredimensionado.</li>
+            <li><strong>Usar la columna de 90 °C con bornes de 60 o 75 °C</strong>: el borne del interruptor limita la temperatura y, con ella, la corriente.</li>
+            <li><strong>Olvidar los factores de ajuste</strong>: con más de tres conductores portadores de corriente en el mismo tubo o con ambiente por encima de 30 °C, la corriente admisible baja.</li>
+            <li><strong>Reemplazar un AWG por la sección métrica más cercana cuando es menor</strong>: el 1 AWG (42,4 mm²) se reemplaza por 50 mm², no por 35 mm².</li>
+            <li><strong>Confundir el calibre del cable con el del interruptor</strong>: el interruptor protege al cable; nunca se aumenta el interruptor sin aumentar el cable.</li>
+        </ul>
+
+        <h3>Alcance de la calculadora</h3>
+        <p>
+            La calculadora no considera los factores de ajuste por agrupamiento o temperatura, la
+            corriente de cortocircuito, la coordinación de protecciones ni la caída en el arranque de
+            motores. Es una herramienta de verificación y de anteproyecto: los resultados son
+            referenciales, y el código eléctrico de su país (NOM-001-SEDE, NEC, CNE, RIC, REBT u otro), los
+            datos del fabricante del cable y el criterio de un electricista o ingeniero habilitado
+            prevalecen.
+        </p>
+    </div>
+
+    <div slot="faq">
+        <details class="mb-3 p-4 rounded-lg bg-black/[0.02] dark:bg-white/[0.03] border border-black/[0.05] dark:border-white/[0.06]">
+            <summary class="font-semibold cursor-pointer text-[var(--deep-text)] dark:text-white/90">
+                ¿Qué calibre de cable necesito según el amperaje?
+            </summary>
+            <p class="mt-3 text-black/70 dark:text-white/70 leading-relaxed">
+                En cobre, con la regla 240.4(D) del NEC: <strong>14 AWG hasta 15 A, 12 AWG hasta 20 A y 10 AWG hasta 30 A</strong>. Por encima, según la Tabla 310.16 a 75 °C: 8 AWG 50 A, 6 AWG 65 A, 4 AWG 85 A, 2 AWG 115 A y 1/0 AWG 150 A. Esos valores suponen hasta tres conductores en el tubo y 30 °C de ambiente, y luego hay que comprobar la caída de tensión por la distancia.
+            </p>
+        </details>
+
+        <details class="mb-3 p-4 rounded-lg bg-black/[0.02] dark:bg-white/[0.03] border border-black/[0.05] dark:border-white/[0.06]">
+            <summary class="font-semibold cursor-pointer text-[var(--deep-text)] dark:text-white/90">
+                ¿Cómo calculo el calibre de cable por distancia?
+            </summary>
+            <p class="mt-3 text-black/70 dark:text-white/70 leading-relaxed">
+                Calcule la caída de cada calibre con <strong>ΔV = 2 × L × I × R / 1000</strong> en monofásico (√3 en lugar de 2 en trifásico) y elija el primero que quede bajo el límite, normalmente 3 %. Para 20 A a 30 m en 127 V, el 12 AWG cae 5,99 %, el 10 AWG 3,77 % y el 8 AWG 2,37 %: se necesita 8 AWG aunque por corriente bastaba el 12 AWG.
+            </p>
+        </details>
+
+        <details class="mb-3 p-4 rounded-lg bg-black/[0.02] dark:bg-white/[0.03] border border-black/[0.05] dark:border-white/[0.06]">
+            <summary class="font-semibold cursor-pointer text-[var(--deep-text)] dark:text-white/90">
+                ¿Cuántos mm² tiene un cable calibre 12 o 10 AWG?
+            </summary>
+            <p class="mt-3 text-black/70 dark:text-white/70 leading-relaxed">
+                El <strong>12 AWG tiene 3,31 mm²</strong> y el <strong>10 AWG, 5,26 mm²</strong>; el 14 AWG tiene 2,08 mm² y el 8 AWG, 8,37 mm². Para reemplazarlos por secciones métricas use la igual o mayor: 4 mm² para el 12 AWG, 6 mm² para el 10 AWG, 2,5 mm² para el 14 AWG y 10 mm² para el 8 AWG.
+            </p>
+        </details>
+
+        <details class="mb-3 p-4 rounded-lg bg-black/[0.02] dark:bg-white/[0.03] border border-black/[0.05] dark:border-white/[0.06]">
+            <summary class="font-semibold cursor-pointer text-[var(--deep-text)] dark:text-white/90">
+                ¿Por qué la calculadora no da la ampacidad de las secciones en mm²?
+            </summary>
+            <p class="mt-3 text-black/70 dark:text-white/70 leading-relaxed">
+                Porque en las normas basadas en la IEC 60364-5-52 la corriente admisible cambia con el método de instalación (empotrado, en bandeja, enterrado, al aire), el aislamiento y el número de circuitos agrupados. Para secciones métricas la calculadora elige solo por caída de tensión; verifique la corriente admisible en la tabla del código de su país.
+            </p>
+        </details>
+
+        <details class="mb-3 p-4 rounded-lg bg-black/[0.02] dark:bg-white/[0.03] border border-black/[0.05] dark:border-white/[0.06]">
+            <summary class="font-semibold cursor-pointer text-[var(--deep-text)] dark:text-white/90">
+                ¿Qué temperatura de aislamiento debo elegir?
+            </summary>
+            <p class="mt-3 text-black/70 dark:text-white/70 leading-relaxed">
+                La más baja entre la del cable y la de los bornes del interruptor y del equipo (NEC 110.14(C)). Un cable THHN de 90 °C conectado a un interruptor con bornes de 75 °C se calcula con la columna de 75 °C. En circuitos de 100 A o menos, si no sabe la temperatura de los bornes, use la de 60 °C.
+            </p>
+        </details>
+
+        <details class="p-4 rounded-lg bg-black/[0.02] dark:bg-white/[0.03] border border-black/[0.05] dark:border-white/[0.06]">
+            <summary class="font-semibold cursor-pointer text-[var(--deep-text)] dark:text-white/90">
+                ¿Puedo usar cable de aluminio en lugar de cobre?
+            </summary>
+            <p class="mt-3 text-black/70 dark:text-white/70 leading-relaxed">
+                Sí, si el código y los bornes lo permiten (deben estar marcados para aluminio, como AL/CU), pero el aluminio conduce peor: su resistividad es 0,0282 frente a 0,017241 Ω·mm²/m del cobre, así que suele necesitar uno o dos calibres AWG más para la misma corriente. Por ejemplo, para 180 A a 75 °C sirve 4/0 AWG de aluminio o 3/0 AWG de cobre (200 A).
+            </p>
+        </details>
+    </div>
+</ToolLayout>
