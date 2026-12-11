@@ -1,0 +1,259 @@
+---
+import ToolLayout from '../../layouts/ToolLayout.astro'
+import PendienteRampa from '../../components/tools/PendienteRampa.svelte'
+---
+
+<ToolLayout slug="calculadora-de-pendiente-rampa">
+    <PendienteRampa slot="calculator" client:visible />
+
+    <div slot="explanation">
+        <h2>Cómo se calcula la pendiente</h2>
+        <p>
+            La pendiente mide cuánto sube (o baja) un terreno, una rampa o una tubería por cada unidad
+            de distancia <strong>horizontal</strong>. Se puede expresar de tres maneras que dicen lo
+            mismo: en <strong>porcentaje</strong> (centímetros de desnivel por cada metro horizontal),
+            en <strong>grados</strong> (el ángulo respecto de la horizontal) o como
+            <strong>relación 1:n</strong> (1 de altura por n de largo horizontal). La calculadora pasa
+            de una a otra y resuelve los casos de obra más comunes.
+        </p>
+        <p class="text-center text-lg font-mono bg-black/[0.03] dark:bg-white/[0.05] p-3 rounded-lg">
+            % = h / d × 100 &nbsp;·&nbsp; θ = arctan(h / d) &nbsp;·&nbsp; n = d / h &nbsp;·&nbsp; L = √(h² + d²)
+        </p>
+        <p>
+            Si solo conoce el largo medido sobre la pendiente (L), primero obtenga la distancia
+            horizontal con Pitágoras: <code>d = √(L² − h²)</code>, y después aplique las fórmulas
+            anteriores. Para pasar de grados a porcentaje se usa la tangente:
+            <code>% = tan(θ) × 100</code>.
+        </p>
+
+        <h3>Variables</h3>
+        <ul>
+            <li><strong>h</strong> = desnivel o altura a salvar (m)</li>
+            <li><strong>d</strong> = distancia horizontal, medida en planta o a nivel (m)</li>
+            <li><strong>L</strong> = largo inclinado, medido sobre la pendiente (m)</li>
+            <li><strong>θ</strong> = ángulo de la pendiente respecto de la horizontal (°)</li>
+            <li><strong>n</strong> = metros horizontales por cada metro de altura en la relación 1:n</li>
+        </ul>
+        <p>
+            Desnivel y distancia deben estar en la misma unidad: el porcentaje, los grados y la
+            relación no dependen de la unidad elegida. La caída en mm/m equivale a la pendiente
+            <strong>por mil</strong> (‰), la forma en que a veces se indica en drenajes y
+            alcantarillado; 5 ‰ es 0,5 %.
+        </p>
+
+        <h3>Distancia horizontal o inclinada: el error más común</h3>
+        <p>
+            La pendiente se calcula con la distancia horizontal. Dividir el desnivel por el largo
+            medido sobre la pendiente (con una cinta apoyada en el terreno o en la rampa) da el seno del
+            ángulo, no la tangente, y el resultado siempre sale menor que la pendiente real. En
+            pendientes suaves la diferencia es mínima, pero en las fuertes es grande:
+        </p>
+        <div class="overflow-x-auto">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Pendiente real</th>
+                        <th>Ángulo</th>
+                        <th>Desnivel ÷ largo inclinado</th>
+                        <th>Largo inclinado por cada 10 m horizontales</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td>2 %</td><td>1,15°</td><td>2,00 %</td><td>10,002 m</td></tr>
+                    <tr><td>5 %</td><td>2,86°</td><td>4,99 %</td><td>10,012 m</td></tr>
+                    <tr><td>8,33 % (1:12)</td><td>4,76°</td><td>8,30 %</td><td>10,035 m</td></tr>
+                    <tr><td>10 %</td><td>5,71°</td><td>9,95 %</td><td>10,050 m</td></tr>
+                    <tr><td>25 %</td><td>14,04°</td><td>24,25 %</td><td>10,308 m</td></tr>
+                    <tr><td>50 %</td><td>26,57°</td><td>44,72 %</td><td>11,180 m</td></tr>
+                    <tr><td>100 %</td><td>45°</td><td>70,71 %</td><td>14,142 m</td></tr>
+                </tbody>
+            </table>
+        </div>
+        <p>
+            En una rampa al 8 % o en un terreno al 5 % el error es menor que medio por ciento del
+            valor. En un talud al 50 % el resultado baja a 44,7 %, y al 100 % (45°) a 70,7 %. Por eso
+            la calculadora pregunta cómo midió la distancia y, si es inclinada, calcula primero la
+            horizontal.
+        </p>
+
+        <h3>Tabla de equivalencias: porcentaje, grados y relación 1:n</h3>
+        <div class="overflow-x-auto">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Porcentaje</th>
+                        <th>Grados</th>
+                        <th>Relación 1:n</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td>1 %</td><td>0,57°</td><td>1:100</td></tr>
+                    <tr><td>2 %</td><td>1,15°</td><td>1:50</td></tr>
+                    <tr><td>5 %</td><td>2,86°</td><td>1:20</td></tr>
+                    <tr><td>8,33 %</td><td>4,76°</td><td>1:12</td></tr>
+                    <tr><td>10 %</td><td>5,71°</td><td>1:10</td></tr>
+                    <tr><td>15 %</td><td>8,53°</td><td>1:6,67</td></tr>
+                    <tr><td>20 %</td><td>11,31°</td><td>1:5</td></tr>
+                    <tr><td>25 %</td><td>14,04°</td><td>1:4</td></tr>
+                    <tr><td>50 %</td><td>26,57°</td><td>1:2</td></tr>
+                    <tr><td>57,74 %</td><td>30°</td><td>1:1,73</td></tr>
+                    <tr><td>100 %</td><td>45°</td><td>1:1</td></tr>
+                    <tr><td>173,21 %</td><td>60°</td><td>1:0,58</td></tr>
+                </tbody>
+            </table>
+        </div>
+        <p>
+            La relación entre porcentaje y grados no es lineal: <strong>100 % son 45°, no 90°</strong>.
+            Al 100 % se sube un metro por cada metro horizontal; una pared vertical (90°) tendría una
+            pendiente infinita.
+        </p>
+
+        <h3>Ejemplo resuelto con los valores por defecto</h3>
+        <p>
+            <strong>Pendiente desde desnivel y distancia.</strong> Entre dos puntos de un terreno hay
+            <strong>1,5 m</strong> de desnivel y <strong>20 m</strong> de distancia horizontal.
+        </p>
+        <ol>
+            <li>Pendiente: 1,5 / 20 × 100 = <strong>7,5 %</strong> (7,5 cm por metro, 75 mm/m).</li>
+            <li>Ángulo: arctan(0,075) = <strong>4,29°</strong>.</li>
+            <li>Relación: 20 / 1,5 = 13,33, es decir <strong>1:13,33</strong>.</li>
+            <li>Largo inclinado: √(20² + 1,5²) = √402,25 = <strong>20,056 m</strong>.</li>
+            <li>Si los 20 m se hubieran medido sobre la pendiente, la horizontal sería √(20² − 1,5²) = 19,944 m y la pendiente 1,5 / 19,944 = <strong>7,52 %</strong>. Dividir 1,5 entre 20 daría 7,50 %: a esta pendiente la diferencia es pequeña.</li>
+        </ol>
+        <p>
+            <strong>Conversión.</strong> Una pendiente de <strong>10 %</strong> equivale a
+            arctan(0,10) = <strong>5,71°</strong> y a <strong>1:10</strong> (100 / 10).
+        </p>
+        <p>
+            <strong>Rampa.</strong> Para salvar <strong>0,60 m</strong> con una pendiente de
+            <strong>8 %</strong>: largo horizontal = 0,60 / 0,08 = <strong>7,50 m</strong>; largo
+            inclinado = √(7,50² + 0,60²) = <strong>7,52 m</strong>; ángulo 4,57° y relación 1:12,5. Con
+            el máximo de 1:12 (8,33 %) haría falta 0,60 × 12 = 7,20 m horizontales. En el cálculo
+            inverso, con <strong>6 m</strong> horizontales disponibles al 8 % se salva como máximo
+            6 × 0,08 = <strong>0,48 m</strong>.
+        </p>
+        <p>
+            <strong>Tubería.</strong> Un tramo de <strong>10 m</strong> con <strong>2 %</strong> de
+            pendiente baja 10 × 0,02 = 0,20 m, es decir <strong>20 cm</strong> en total, 20 mm por
+            metro (relación 1:50).
+        </p>
+
+        <h3>Pendiente máxima de una rampa: referencia ADA</h3>
+        <p>
+            La norma de accesibilidad de Estados Unidos, <strong>2010 ADA Standards for Accessible
+            Design</strong>, fija estos requisitos para rampas de rutas accesibles:
+        </p>
+        <div class="overflow-x-auto">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Requisito</th>
+                        <th>Valor</th>
+                        <th>Sección</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td>Pendiente longitudinal máxima</td><td>1:12 (8,33 %)</td><td>§405.2</td></tr>
+                    <tr><td>Pendiente transversal máxima</td><td>1:48 (2,08 %)</td><td>§405.3</td></tr>
+                    <tr><td>Ancho libre mínimo</td><td>36 in (915 mm)</td><td>§405.5</td></tr>
+                    <tr><td>Altura máxima de cada tramo</td><td>30 in (760 mm)</td><td>§405.6</td></tr>
+                    <tr><td>Largo mínimo de los descansos</td><td>60 in (1525 mm)</td><td>§405.7</td></tr>
+                    <tr><td>Pasamanos</td><td>Si el tramo sube más de 6 in (150 mm)</td><td>§405.8</td></tr>
+                </tbody>
+            </table>
+        </div>
+        <p>
+            Con 1:12 y 760 mm de altura, un tramo tiene como máximo 9,12 m horizontales; para más
+            altura se necesitan varios tramos con descansos intermedios, y el largo de los descansos se
+            suma al de la rampa. La calculadora indica cuántos tramos harían falta con ese criterio.
+        </p>
+        <p>
+            En México y en otros países de América Latina las rampas se rigen por el reglamento de
+            construcciones local y por las normas nacionales de accesibilidad, que pueden fijar
+            pendientes distintas según la longitud o la altura de la rampa.
+            <strong>Consulte la norma de su país</strong> antes de definir el diseño: la referencia ADA
+            sirve como comparación, no reemplaza la norma aplicable a su obra.
+        </p>
+
+        <h3>Pendiente de tuberías y drenajes</h3>
+        <p>
+            En una tubería de desagüe la pendiente se expresa casi siempre como caída por metro: 2 %
+            son 2 cm por metro y 1 % es 1 cm por metro. Multiplicando por la longitud del tramo se
+            obtiene cuánto más abajo debe quedar el extremo final. La expresión estadounidense
+            «1/4 de pulgada por pie» equivale a 0,25 / 12 = 2,08 %. La pendiente mínima y máxima según
+            el diámetro y el tipo de instalación la fija el reglamento de instalaciones sanitarias de
+            cada país.
+        </p>
+
+        <h3>Errores comunes</h3>
+        <ul>
+            <li><strong>Dividir el desnivel por el largo inclinado</strong>: da una pendiente menor que la real, con un error que crece con la inclinación (vea la primera tabla).</li>
+            <li><strong>Creer que 100 % es vertical</strong>: 100 % son 45°. Una pendiente puede pasar de 100 %, por ejemplo un talud de 60° tiene 173 %.</li>
+            <li><strong>Confundir 1:12 con 12 %</strong>: 1:12 es 1 / 12 = 8,33 %; 12 % equivale a 1:8,33, bastante más empinado.</li>
+            <li><strong>Leer al revés una relación de talud</strong>: en movimiento de tierras es común indicar el talud como horizontal:vertical (por ejemplo, 1,5:1 = 1,5 m horizontales por cada metro vertical, que es 66,7 %). Esta calculadora usa vertical:horizontal (1:n). Verifique siempre cuál de los dos números es el vertical.</li>
+            <li><strong>Mezclar unidades</strong>: desnivel en centímetros y distancia en metros da un resultado 100 veces mayor. Use la misma unidad para los dos.</li>
+            <li><strong>Olvidar los descansos de la rampa</strong>: el largo calculado es solo el de la superficie inclinada; los descansos de arriba, de abajo e intermedios se suman.</li>
+        </ul>
+        <p>
+            Los resultados son referenciales y sirven para planear y verificar. El diseño final de
+            rampas, drenajes y taludes debe cumplir el reglamento de construcción y las normas
+            aplicables en su localidad, que siempre prevalecen.
+        </p>
+    </div>
+
+    <div slot="faq">
+        <details class="mb-3 p-4 rounded-lg bg-black/[0.02] dark:bg-white/[0.03] border border-black/[0.05] dark:border-white/[0.06]">
+            <summary class="font-semibold cursor-pointer text-[var(--deep-text)] dark:text-white/90">
+                ¿Cómo se calcula la pendiente en porcentaje?
+            </summary>
+            <p class="mt-3 text-black/70 dark:text-white/70 leading-relaxed">
+                Divida el desnivel entre la distancia horizontal y multiplique por 100: <strong>% = desnivel / distancia horizontal × 100</strong>. Con 1,5 m de desnivel en 20 m horizontales la pendiente es 7,5 %, es decir 7,5 cm de subida por cada metro. Si midió la distancia sobre la pendiente, primero obtenga la horizontal con √(L² − h²).
+            </p>
+        </details>
+
+        <details class="mb-3 p-4 rounded-lg bg-black/[0.02] dark:bg-white/[0.03] border border-black/[0.05] dark:border-white/[0.06]">
+            <summary class="font-semibold cursor-pointer text-[var(--deep-text)] dark:text-white/90">
+                ¿Cómo se calcula el largo de una rampa?
+            </summary>
+            <p class="mt-3 text-black/70 dark:text-white/70 leading-relaxed">
+                Divida la altura a salvar entre la pendiente expresada como fracción: <strong>largo horizontal = altura / (pendiente % / 100)</strong>. Para 0,60 m al 8 % son 0,60 / 0,08 = 7,50 m horizontales y 7,52 m medidos sobre la rampa. A ese largo hay que sumarle los descansos.
+            </p>
+        </details>
+
+        <details class="mb-3 p-4 rounded-lg bg-black/[0.02] dark:bg-white/[0.03] border border-black/[0.05] dark:border-white/[0.06]">
+            <summary class="font-semibold cursor-pointer text-[var(--deep-text)] dark:text-white/90">
+                ¿Cuántos grados son 100 % de pendiente?
+            </summary>
+            <p class="mt-3 text-black/70 dark:text-white/70 leading-relaxed">
+                <strong>45°</strong>, no 90°. Al 100 % se sube un metro por cada metro horizontal, y el ángulo cuya tangente es 1 es 45°. Para convertir use <strong>grados = arctan(% / 100)</strong> y, al revés, <strong>% = tan(grados) × 100</strong>: 10 % son 5,71° y 30° son 57,74 %.
+            </p>
+        </details>
+
+        <details class="mb-3 p-4 rounded-lg bg-black/[0.02] dark:bg-white/[0.03] border border-black/[0.05] dark:border-white/[0.06]">
+            <summary class="font-semibold cursor-pointer text-[var(--deep-text)] dark:text-white/90">
+                ¿Qué pendiente máxima debe tener una rampa para silla de ruedas?
+            </summary>
+            <p class="mt-3 text-black/70 dark:text-white/70 leading-relaxed">
+                La norma ADA 2010 de Estados Unidos (§405.2) fija un máximo de <strong>1:12, es decir 8,33 %</strong>, con tramos de hasta 760 mm de altura (§405.6) y descansos entre ellos. Cada país tiene su propia norma de accesibilidad y su reglamento de construcciones, que pueden exigir valores distintos: consulte la norma de su país antes de diseñar.
+            </p>
+        </details>
+
+        <details class="mb-3 p-4 rounded-lg bg-black/[0.02] dark:bg-white/[0.03] border border-black/[0.05] dark:border-white/[0.06]">
+            <summary class="font-semibold cursor-pointer text-[var(--deep-text)] dark:text-white/90">
+                ¿Qué significa una pendiente 1:12?
+            </summary>
+            <p class="mt-3 text-black/70 dark:text-white/70 leading-relaxed">
+                Que por cada unidad de altura la rampa avanza 12 unidades horizontales: para subir 1 m se necesitan 12 m horizontales. En porcentaje es 1 / 12 × 100 = <strong>8,33 %</strong> y en grados, 4,76°. No es lo mismo que 12 %, que corresponde a 1:8,33.
+            </p>
+        </details>
+
+        <details class="p-4 rounded-lg bg-black/[0.02] dark:bg-white/[0.03] border border-black/[0.05] dark:border-white/[0.06]">
+            <summary class="font-semibold cursor-pointer text-[var(--deep-text)] dark:text-white/90">
+                ¿Cómo calculo la caída de una tubería de desagüe?
+            </summary>
+            <p class="mt-3 text-black/70 dark:text-white/70 leading-relaxed">
+                Multiplique la longitud del tramo por la pendiente: <strong>caída = longitud × pendiente % / 100</strong>. Un tramo de 10 m al 2 % baja 20 cm (2 cm por metro). La pendiente mínima según el diámetro la indica el reglamento de instalaciones sanitarias de su país.
+            </p>
+        </details>
+    </div>
+</ToolLayout>
