@@ -1,0 +1,244 @@
+---
+import ToolLayout from '../../layouts/ToolLayout.astro'
+import CilindradaMotor from '../../components/tools/CilindradaMotor.svelte'
+---
+
+<ToolLayout slug="calculadora-de-cilindrada-motor">
+    <CilindradaMotor slot="calculator" client:visible />
+
+    <div slot="explanation">
+        <h2>Cómo se calcula la cilindrada de un motor</h2>
+        <p>
+            La <strong>cilindrada</strong> es el volumen que barre el pistón al ir del punto muerto
+            superior (PMS) al punto muerto inferior (PMI), sumado en todos los cilindros. Cada cilindro
+            es, geométricamente, un cilindro de diámetro igual al <strong>diámetro del cilindro</strong>
+            (calibre o «bore») y de altura igual a la <strong>carrera</strong> del pistón («stroke»). Su
+            volumen es el área del círculo por la altura; multiplicado por el número de cilindros da la
+            cilindrada total.
+        </p>
+        <p class="text-center text-lg font-mono bg-black/[0.03] dark:bg-white/[0.05] p-3 rounded-lg">
+            Vd = π / 4 × D² × S &nbsp;·&nbsp; Vt = Vd × z
+        </p>
+        <p>
+            Con D y S en milímetros el resultado sale en mm³; se divide por 1000 para pasarlo a
+            cm³, que es lo mismo que <strong>cc</strong>. Otras 1000 veces menos son
+            <strong>litros</strong>. Con D y S en pulgadas el resultado sale en
+            <strong>pulgadas cúbicas</strong> (in³), la unidad de los motores estadounidenses:
+            1 in = 25,4 mm exactos y, por lo tanto, <strong>1 in³ = 16,387064 cm³</strong>.
+        </p>
+        <p>
+            La fórmula es puramente geométrica, así que vale igual para un motor de auto, de moto, de
+            camión o de maquinaria, y para motores de <strong>2 tiempos y de 4 tiempos</strong>: lo
+            que cambia entre ellos es cada cuántas vueltas se produce la combustión, no el volumen
+            barrido.
+        </p>
+
+        <h3>Variables</h3>
+        <ul>
+            <li><strong>D</strong> = diámetro del cilindro (mm o in)</li>
+            <li><strong>S</strong> = carrera del pistón, distancia entre el PMS y el PMI (mm o in)</li>
+            <li><strong>z</strong> = número de cilindros (de 1 a 16 en la calculadora)</li>
+            <li><strong>Vd</strong> = cilindrada unitaria, la de un cilindro (cc)</li>
+            <li><strong>Vt</strong> = cilindrada total del motor (cc, litros o in³)</li>
+            <li><strong>Vc</strong> = volumen total de compresión: el que queda sobre el pistón en el PMS (cc)</li>
+            <li><strong>RC</strong> = relación de compresión (se escribe 10,5:1)</li>
+        </ul>
+
+        <h3>Ejemplo resuelto con los valores por defecto</h3>
+        <p>
+            El motor Toyota 1NZ-FE, el «1.5» de cuatro cilindros de modelos como el Yaris, tiene un
+            diámetro de <strong>75,0 mm</strong> y una carrera de <strong>84,7 mm</strong>.
+        </p>
+        <ol>
+            <li>Área del pistón: π / 4 × 75² = 0,7854 × 5.625 = <strong>4.417,9 mm²</strong>.</li>
+            <li>Cilindrada unitaria: 4.417,9 × 84,7 = 374.193 mm³ = <strong>374,2 cc</strong>.</li>
+            <li>Cilindrada total: 374,2 × 4 = <strong>1.496,8 cc</strong> = 1,497 L ≈ 91,3 in³.</li>
+            <li>Relación diámetro/carrera: 75 / 84,7 = <strong>0,885</strong>: es un motor alargado o de carrera larga.</li>
+        </ol>
+        <p>
+            El fabricante lo publica como 1.497 cc y se vende como «1.5». Las cifras comerciales
+            siempre van redondeadas: un motor «2.0» puede tener 1.998 cc y un «350» estadounidense
+            tiene 349,8 in³. Por eso la cilindrada calculada con las medidas reales casi nunca da el
+            número redondo del catálogo.
+        </p>
+
+        <h3>Más ejemplos con medidas publicadas</h3>
+        <div class="overflow-x-auto">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Motor</th>
+                        <th>Diámetro × carrera</th>
+                        <th>Cilindros</th>
+                        <th>Cilindrada calculada</th>
+                        <th>D/S</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Honda CG125 (moto)</td>
+                        <td>56,5 × 49,5 mm</td>
+                        <td>1</td>
+                        <td>124,1 cc (vendida como 125)</td>
+                        <td>1,141 · supercuadrado</td>
+                    </tr>
+                    <tr>
+                        <td>Toyota 1NZ-FE «1.5»</td>
+                        <td>75,0 × 84,7 mm</td>
+                        <td>4</td>
+                        <td>1.496,8 cc</td>
+                        <td>0,885 · alargado</td>
+                    </tr>
+                    <tr>
+                        <td>Subaru / Toyota FA20 «2.0»</td>
+                        <td>86,0 × 86,0 mm</td>
+                        <td>4</td>
+                        <td>1.998,2 cc</td>
+                        <td>1,000 · cuadrado</td>
+                    </tr>
+                    <tr>
+                        <td>Chevrolet V8 «350» (small block)</td>
+                        <td>4,00 × 3,48 in</td>
+                        <td>8</td>
+                        <td>349,8 in³ = 5.733 cc («5.7 L»)</td>
+                        <td>1,149 · supercuadrado</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <h3>Relación diámetro/carrera: supercuadrado, cuadrado y alargado</h3>
+        <p>
+            Comparar el diámetro con la carrera da una idea del carácter del motor. La calculadora usa
+            esta convención: si D/S está entre <strong>0,99 y 1,01</strong> (±1 %) lo llama
+            <strong>cuadrado</strong>. No es una norma: otras fuentes usan una banda algo más ancha.
+        </p>
+        <ul>
+            <li><strong>Supercuadrado</strong> (D/S mayor que 1,01): pistón ancho y carrera corta. A igual régimen, el pistón recorre menos distancia, lo que permite girar a más rpm; es común en motos y motores deportivos.</li>
+            <li><strong>Cuadrado</strong> (D/S entre 0,99 y 1,01): diámetro y carrera prácticamente iguales.</li>
+            <li><strong>Alargado o de carrera larga</strong> (D/S menor que 0,99): carrera mayor que el diámetro. Es habitual en motores de auto pensados para torque a bajas rpm y en motores diésel.</li>
+        </ul>
+
+        <h2>Cómo se calcula la relación de compresión</h2>
+        <p>
+            La relación de compresión compara el volumen del cilindro con el pistón abajo (PMI) con el
+            volumen que queda cuando el pistón sube al PMS. Se calcula por cilindro:
+        </p>
+        <p class="text-center text-lg font-mono bg-black/[0.03] dark:bg-white/[0.05] p-3 rounded-lg">
+            RC = (Vd + Vc) / Vc &nbsp;·&nbsp; inversa: Vc = Vd / (RC − 1)
+        </p>
+        <p>
+            El volumen total de compresión <strong>Vc</strong> no es solo la cámara de la culata. Si
+            quiere precisión, la calculadora suma por separado, con estos signos:
+        </p>
+        <ul>
+            <li><strong>Cámara de la culata</strong> (cc): se mide con bureta y una placa de acrílico; siempre positiva.</li>
+            <li><strong>Junta de culata</strong> (empaque de cabeza): π / 4 × diámetro interior² × espesor comprimido. Siempre suma.</li>
+            <li><strong>Altura de deck</strong>: el volumen entre la cabeza del pistón en el PMS y el plano del bloque, π / 4 × D² × altura. <strong>Positiva</strong> si el pistón queda por debajo del bloque; <strong>negativa</strong> si sobresale.</li>
+            <li><strong>Pistón</strong>: una cabeza cóncava o los rebajes para las válvulas agregan volumen (<strong>positivo</strong>); un domo ocupa volumen de la cámara (<strong>negativo</strong>).</li>
+        </ul>
+        <p>
+            Si no conoce esos datos, deje los campos opcionales en 0 e ingrese el volumen total de
+            compresión en el campo de la cámara. El volumen de deck se aproxima con el diámetro del
+            cilindro e ignora el pequeño espacio entre el pistón y la pared por encima del primer aro.
+        </p>
+
+        <h3>Ejemplo de relación de compresión</h3>
+        <p>
+            Con los valores por defecto se toma un volumen total de compresión de
+            <strong>40 cc</strong>, un valor ilustrativo (no es el dato de fábrica del 1NZ-FE):
+            RC = (374,2 + 40) / 40 = <strong>10,35:1</strong>. En el modo inverso, para lograr
+            <strong>10,5:1</strong> con esa cilindrada se necesita Vc = 374,2 / (10,5 − 1) =
+            <strong>39,39 cc</strong>.
+        </p>
+        <p>
+            Ejemplo con todos los volúmenes (números genéricos): cilindro de 80 × 80 mm (402,1 cc),
+            cámara de 38 cc, junta de 81 mm de diámetro y 1,0 mm de espesor (5,15 cc), pistón 0,5 mm
+            bajo el bloque (2,51 cc) y pistón con domo de 3 cc (−3 cc). El volumen total es
+            38 + 5,15 + 2,51 − 3 = <strong>42,67 cc</strong> y RC = (402,1 + 42,67) / 42,67 =
+            <strong>10,42:1</strong>. Si el mismo pistón fuera cóncavo, con 4 cc (+4), la relación
+            bajaría a 9,10:1.
+        </p>
+
+        <h3>Errores comunes al calcular</h3>
+        <ul>
+            <li><strong>Mezclar radio y diámetro</strong>: π / 4 × D² usa el diámetro y π × r² usa el radio (la mitad del diámetro); dan lo mismo. Pero π × D² da una cilindrada cuatro veces mayor, y escribir el radio en el campo del diámetro, cuatro veces menor.</li>
+            <li><strong>Mezclar unidades</strong>: ingresar milímetros con la unidad en pulgadas da un resultado absurdo. Al cambiar la unidad, la calculadora convierte las medidas ya ingresadas.</li>
+            <li><strong>Esperar el número redondo</strong>: un «125» de moto tiene 124 cc y un «1.6» puede tener 1.598 cc. El nombre comercial es un redondeo.</li>
+            <li><strong>Olvidar la sobremedida</strong>: después de rectificar, el diámetro del cilindro es mayor (por ejemplo, +0,50 mm) y la cilindrada y la relación de compresión suben un poco. Ingrese el diámetro real.</li>
+            <li><strong>Confundir los volúmenes de compresión</strong>: la cámara de la culata sola no es Vc. Si omite la junta y el deck, la relación calculada sale más alta que la real.</li>
+            <li><strong>Equivocar el signo del pistón</strong>: domo negativo, cavidad positiva. Con el signo cambiado el error en la relación de compresión es grande.</li>
+            <li><strong>Comparar con la relación «corregida» de un 2 tiempos</strong>: la calculadora da la relación geométrica; algunos fabricantes de motores de 2 tiempos publican una relación medida desde el cierre de la lumbrera de escape, que es menor.</li>
+        </ul>
+
+        <h3>Herramientas relacionadas</h3>
+        <p>
+            Para la fuerza de giro del motor use la calculadora de torque de pernos y del motor, y para
+            el rendimiento del auto, la calculadora de consumo de gasolina.
+        </p>
+
+        <p>
+            <em>
+                Los resultados son referenciales y se basan en las medidas que usted ingresa. Para
+                datos de un motor concreto (cilindrada homologada, relación de compresión, medidas de
+                rectificado y espesores de junta) prevalece el manual del fabricante.
+            </em>
+        </p>
+    </div>
+
+    <div slot="faq">
+        <details class="mb-3 p-4 rounded-lg bg-black/[0.02] dark:bg-white/[0.03] border border-black/[0.05] dark:border-white/[0.06]">
+            <summary class="font-semibold cursor-pointer text-[var(--deep-text)] dark:text-white/90">
+                ¿Cómo se calcula la cilindrada de un motor?
+            </summary>
+            <p class="mt-3 text-black/70 dark:text-white/70 leading-relaxed">
+                Multiplique el área del pistón por la carrera y por el número de cilindros: <strong>Vt = π / 4 × D² × S × z</strong>. Con D y S en milímetros, divida por 1000 para obtener cc. Un motor de 75 mm de diámetro, 84,7 mm de carrera y 4 cilindros tiene 374,2 cc por cilindro y 1.496,8 cc en total, es decir, 1,5 litros.
+            </p>
+        </details>
+
+        <details class="mb-3 p-4 rounded-lg bg-black/[0.02] dark:bg-white/[0.03] border border-black/[0.05] dark:border-white/[0.06]">
+            <summary class="font-semibold cursor-pointer text-[var(--deep-text)] dark:text-white/90">
+                ¿Cómo calculo la cilindrada de una moto?
+            </summary>
+            <p class="mt-3 text-black/70 dark:text-white/70 leading-relaxed">
+                Igual que la de un auto, con la cantidad de cilindros de la moto (1 en la mayoría de las motos de trabajo). Una Honda CG125, de 56,5 mm de diámetro y 49,5 mm de carrera, da π / 4 × 56,5² × 49,5 / 1000 = <strong>124,1 cc</strong>, que se vende como «125». Si le rectificaron el cilindro, use el diámetro nuevo.
+            </p>
+        </details>
+
+        <details class="mb-3 p-4 rounded-lg bg-black/[0.02] dark:bg-white/[0.03] border border-black/[0.05] dark:border-white/[0.06]">
+            <summary class="font-semibold cursor-pointer text-[var(--deep-text)] dark:text-white/90">
+                ¿Por qué un motor 1.5 no tiene exactamente 1.500 cc?
+            </summary>
+            <p class="mt-3 text-black/70 dark:text-white/70 leading-relaxed">
+                Porque el diámetro y la carrera se eligen por razones de diseño y la cilindrada que resulta se redondea para el nombre comercial. El Toyota 1NZ-FE «1.5» tiene 1.497 cc; un V8 «350» tiene 349,8 pulgadas cúbicas (5.733 cc, vendido como 5.7 L).
+            </p>
+        </details>
+
+        <details class="mb-3 p-4 rounded-lg bg-black/[0.02] dark:bg-white/[0.03] border border-black/[0.05] dark:border-white/[0.06]">
+            <summary class="font-semibold cursor-pointer text-[var(--deep-text)] dark:text-white/90">
+                ¿Cómo paso de cc a litros y a pulgadas cúbicas?
+            </summary>
+            <p class="mt-3 text-black/70 dark:text-white/70 leading-relaxed">
+                1 cc es 1 cm³, y 1000 cc son 1 litro: 1.497 cc = 1,497 L. Para pulgadas cúbicas divida los cc por <strong>16,387064</strong>: 5.733 cc / 16,387 = 349,8 in³. La calculadora muestra las tres unidades a la vez.
+            </p>
+        </details>
+
+        <details class="mb-3 p-4 rounded-lg bg-black/[0.02] dark:bg-white/[0.03] border border-black/[0.05] dark:border-white/[0.06]">
+            <summary class="font-semibold cursor-pointer text-[var(--deep-text)] dark:text-white/90">
+                ¿Cómo se calcula la relación de compresión?
+            </summary>
+            <p class="mt-3 text-black/70 dark:text-white/70 leading-relaxed">
+                Por cilindro: <strong>RC = (Vd + Vc) / Vc</strong>, donde Vd es la cilindrada unitaria y Vc el volumen que queda sobre el pistón en el PMS (cámara, junta, deck y pistón). Con 374,2 cc por cilindro y 40 cc de volumen de compresión, RC = 414,2 / 40 = 10,35:1. Para una relación objetivo, despeje Vc = Vd / (RC − 1).
+            </p>
+        </details>
+
+        <details class="p-4 rounded-lg bg-black/[0.02] dark:bg-white/[0.03] border border-black/[0.05] dark:border-white/[0.06]">
+            <summary class="font-semibold cursor-pointer text-[var(--deep-text)] dark:text-white/90">
+                ¿La fórmula cambia en un motor de 2 tiempos?
+            </summary>
+            <p class="mt-3 text-black/70 dark:text-white/70 leading-relaxed">
+                La cilindrada no: es el mismo volumen geométrico, π / 4 × D² × S por cilindro. Lo que puede cambiar es la relación de compresión publicada, porque algunos fabricantes de motores de 2 tiempos la miden desde el cierre de la lumbrera de escape y no desde el PMI; esa relación «corregida» es menor que la geométrica que da la calculadora.
+            </p>
+        </details>
+    </div>
+</ToolLayout>
