@@ -1,0 +1,318 @@
+---
+import ToolLayout from '../../layouts/ToolLayout.astro'
+import CalculadoraAmperaje from '../../components/tools/CalculadoraAmperaje.svelte'
+---
+
+<ToolLayout slug="calculadora-de-amperaje">
+    <CalculadoraAmperaje slot="calculator" client:visible />
+
+    <div slot="explanation">
+        <h2>Cómo se calcula el amperaje a partir de la potencia y el voltaje</h2>
+        <p>
+            La corriente (amperaje) que toma un equipo depende de su potencia, de la tensión a la que se
+            conecta, del <strong>factor de potencia</strong> y del tipo de sistema: monofásico, bifásico
+            o trifásico. La calculadora convierte watts a amperes, amperes a watts, kVA a amperes y
+            amperes a kVA, y acepta la potencia de un motor en HP o CV junto con su eficiencia. Debajo
+            del resultado muestra la fórmula usada con sus números.
+        </p>
+        <p class="text-center text-lg font-mono bg-black/[0.03] dark:bg-white/[0.05] p-3 rounded-lg">
+            Monofásico y bifásico: I = P / (V × FP) &nbsp;·&nbsp; Trifásico: I = P / (√3 × V × FP)
+        </p>
+        <p class="text-center text-lg font-mono bg-black/[0.03] dark:bg-white/[0.05] p-3 rounded-lg">
+            Desde kVA: I = S × 1000 / V (mono) &nbsp;·&nbsp; I = S × 1000 / (√3 × V) (trifásico)
+        </p>
+        <p>
+            Para el cálculo inverso se despeja la potencia: <code>S = V × I</code> o
+            <code>S = √3 × V × I</code> en volt-amperes, y <code>P = S × FP</code> en watts. La potencia
+            reactiva es <code>Q = √(S² − P²)</code>, en VAR.
+        </p>
+
+        <h3>Variables</h3>
+        <ul>
+            <li><strong>I</strong> = corriente por cada conductor de fase (A)</li>
+            <li><strong>P</strong> = potencia activa, la que mide el medidor de energía (W; 1 kW = 1000 W)</li>
+            <li><strong>S</strong> = potencia aparente (VA o kVA), la que figura en la placa de transformadores, generadores y UPS</li>
+            <li><strong>V</strong> = tensión: entre fase y neutro en monofásico; entre fases en bifásico y trifásico (V)</li>
+            <li><strong>FP</strong> = factor de potencia o cos φ, entre 0 y 1 (P = S × FP)</li>
+            <li><strong>√3</strong> = 1,732, factor de los sistemas trifásicos equilibrados</li>
+            <li><strong>η</strong> = eficiencia del motor, la fracción de la potencia eléctrica que sale como potencia mecánica en el eje</li>
+        </ul>
+
+        <h3>Monofásico, bifásico y trifásico: qué tensión usar</h3>
+        <p>
+            <strong>Monofásico</strong> es una fase y el neutro, como un contacto (tomacorriente) de
+            casa. <strong>Bifásico</strong>, «2F» o «220 V a dos fases» es una carga conectada entre dos
+            fases, sin neutro, como un minisplit o una bomba de 220 V en México; se calcula como
+            monofásica con la tensión entre esas dos fases, y la misma corriente circula por cada una.
+            En EE. UU. el equivalente es el sistema de fase partida de 120/240 V (<em>split-phase</em>).
+            <strong>Trifásico</strong> son tres fases, en motores, tableros industriales y equipos
+            grandes; la fórmula supone una carga equilibrada y usa la tensión entre fases.
+        </p>
+        <div class="overflow-x-auto">
+            <table>
+                <thead>
+                    <tr>
+                        <th>País</th>
+                        <th>Monofásico (fase-neutro)</th>
+                        <th>Entre fases</th>
+                        <th>Frecuencia</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td>México</td><td>127 V</td><td>220 V (sistema 220/127 V); 440 o 480 V en industria</td><td>60 Hz</td></tr>
+                    <tr><td>EE. UU.</td><td>120 V</td><td>240 V (fase partida), 208 V o 480 V (trifásico)</td><td>60 Hz</td></tr>
+                    <tr><td>Colombia</td><td>120 V</td><td>208 o 240 V</td><td>60 Hz</td></tr>
+                    <tr><td>Perú</td><td>220 V</td><td>220 V (trifásico sin neutro) o 380 V (sistema 380/220 V)</td><td>60 Hz</td></tr>
+                    <tr><td>Chile</td><td>220 V</td><td>380 V</td><td>50 Hz</td></tr>
+                    <tr><td>España</td><td>230 V</td><td>400 V (IEC 60038)</td><td>50 Hz</td></tr>
+                </tbody>
+            </table>
+        </div>
+        <p>
+            Son las tensiones nominales habituales de baja tensión; la tensión real varía unos puntos
+            porcentuales según la red. Si tiene dudas, mida con un multímetro o consulte a su compañía
+            distribuidora. En Perú, un equipo trifásico de 220 V entre fases sin neutro se calcula con
+            220 V y la fórmula trifásica.
+        </p>
+
+        <h3>Ejemplos resueltos</h3>
+        <p>
+            <strong>Watts a amperes, monofásico.</strong> Una parrilla eléctrica de <strong>1500 W</strong>
+            conectada a <strong>127 V</strong> (resistiva, FP = 1):
+            I = 1500 / (127 × 1) = <strong>11,81 A</strong>. La misma parrilla en 220 V tomaría
+            1500 / 220 = 6,82 A.
+        </p>
+        <p>
+            <strong>Watts a amperes, trifásico.</strong> Una carga de <strong>10 kW</strong> en
+            <strong>220 V trifásico</strong> con FP <strong>0,9</strong>:
+        </p>
+        <ol>
+            <li>√3 × 220 × 0,9 = 1,732 × 220 × 0,9 = 342,95</li>
+            <li>I = 10 000 / 342,95 = <strong>29,16 A</strong> por fase</li>
+            <li>Potencia aparente: S = 10 000 / 0,9 = 11 111 VA = 11,11 kVA</li>
+        </ol>
+        <p>
+            <strong>Amperes a kVA, trifásico.</strong> Un tablero que toma <strong>30 A</strong> por
+            fase en <strong>480 V</strong>: S = √3 × 480 × 30 = 24 941,5 VA =
+            <strong>24,94 kVA</strong>. Si el FP es 0,9, la potencia activa es 24,94 × 0,9 = 22,45 kW.
+        </p>
+        <p>
+            <strong>kVA a amperes.</strong> Un transformador trifásico de <strong>45 kVA</strong> a
+            <strong>220 V</strong> entrega como máximo 45 000 / (1,732 × 220) = <strong>118,09 A</strong>
+            por fase en el secundario. El factor de potencia no cambia esta corriente: solo indica
+            cuántos de esos kVA serán kW útiles.
+        </p>
+        <p>
+            <strong>Motor en HP.</strong> Un motor trifásico de <strong>5 HP</strong> a
+            <strong>220 V</strong>, FP 0,85 y eficiencia 88 %: potencia en el eje 5 × 745,7 = 3728,5 W;
+            potencia eléctrica 3728,5 / 0,88 = 4236,9 W; I = 4236,9 / (1,732 × 220 × 0,85) =
+            <strong>13,08 A</strong>.
+        </p>
+
+        <h3>Tabla de amperes por watts en monofásico (FP = 1)</h3>
+        <div class="overflow-x-auto">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Potencia</th>
+                        <th>127 V</th>
+                        <th>220 V</th>
+                        <th>240 V</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td>100 W</td><td>0,79 A</td><td>0,45 A</td><td>0,42 A</td></tr>
+                    <tr><td>500 W</td><td>3,94 A</td><td>2,27 A</td><td>2,08 A</td></tr>
+                    <tr><td>1000 W</td><td>7,87 A</td><td>4,55 A</td><td>4,17 A</td></tr>
+                    <tr><td>1500 W</td><td>11,81 A</td><td>6,82 A</td><td>6,25 A</td></tr>
+                    <tr><td>2000 W</td><td>15,75 A</td><td>9,09 A</td><td>8,33 A</td></tr>
+                    <tr><td>3000 W</td><td>23,62 A</td><td>13,64 A</td><td>12,50 A</td></tr>
+                    <tr><td>5000 W</td><td>39,37 A</td><td>22,73 A</td><td>20,83 A</td></tr>
+                </tbody>
+            </table>
+        </div>
+        <p>
+            La columna de 220 V sirve tanto para monofásico de 220 V (Perú, Chile) como para una carga
+            bifásica de 220 V entre fases (México). Con un FP menor que 1 la corriente sube: divida el
+            valor de la tabla entre el FP.
+        </p>
+
+        <h3>Tabla de amperes en trifásico</h3>
+        <p>Por kW de potencia activa, con FP = 0,9:</p>
+        <div class="overflow-x-auto">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Potencia</th>
+                        <th>220 V</th>
+                        <th>380 V</th>
+                        <th>440 V</th>
+                        <th>480 V</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td>1 kW</td><td>2,92 A</td><td>1,69 A</td><td>1,46 A</td><td>1,34 A</td></tr>
+                    <tr><td>5 kW</td><td>14,58 A</td><td>8,44 A</td><td>7,29 A</td><td>6,68 A</td></tr>
+                    <tr><td>10 kW</td><td>29,16 A</td><td>16,88 A</td><td>14,58 A</td><td>13,36 A</td></tr>
+                    <tr><td>20 kW</td><td>58,32 A</td><td>33,76 A</td><td>29,16 A</td><td>26,73 A</td></tr>
+                    <tr><td>50 kW</td><td>145,80 A</td><td>84,41 A</td><td>72,90 A</td><td>66,82 A</td></tr>
+                    <tr><td>100 kW</td><td>291,59 A</td><td>168,82 A</td><td>145,80 A</td><td>133,65 A</td></tr>
+                </tbody>
+            </table>
+        </div>
+        <p>
+            Por kVA, sin factor de potencia, para capacidades habituales de transformadores trifásicos
+            (serie de IEEE C57.12.00):
+        </p>
+        <div class="overflow-x-auto">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Potencia</th>
+                        <th>220 V</th>
+                        <th>380 V</th>
+                        <th>440 V</th>
+                        <th>480 V</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td>15 kVA</td><td>39,36 A</td><td>22,79 A</td><td>19,68 A</td><td>18,04 A</td></tr>
+                    <tr><td>30 kVA</td><td>78,73 A</td><td>45,58 A</td><td>39,36 A</td><td>36,08 A</td></tr>
+                    <tr><td>45 kVA</td><td>118,09 A</td><td>68,37 A</td><td>59,05 A</td><td>54,13 A</td></tr>
+                    <tr><td>75 kVA</td><td>196,82 A</td><td>113,95 A</td><td>98,41 A</td><td>90,21 A</td></tr>
+                    <tr><td>112,5 kVA</td><td>295,24 A</td><td>170,93 A</td><td>147,62 A</td><td>135,32 A</td></tr>
+                    <tr><td>150 kVA</td><td>393,65 A</td><td>227,90 A</td><td>196,82 A</td><td>180,42 A</td></tr>
+                    <tr><td>225 kVA</td><td>590,47 A</td><td>341,85 A</td><td>295,24 A</td><td>270,63 A</td></tr>
+                    <tr><td>300 kVA</td><td>787,30 A</td><td>455,80 A</td><td>393,65 A</td><td>360,84 A</td></tr>
+                </tbody>
+            </table>
+        </div>
+        <p>
+            Regla rápida: en trifásico, 1 kVA son 2,62 A a 220 V y 1,20 A a 480 V; en monofásico, 1 kVA
+            son 7,87 A a 127 V y 4,55 A a 220 V.
+        </p>
+
+        <h3>Factor de potencia</h3>
+        <p>
+            El factor de potencia indica qué parte de la potencia aparente se convierte en trabajo útil.
+            En cargas resistivas (calentadores, parrillas, regaderas eléctricas, focos incandescentes) es
+            1 y los watts coinciden con los volt-amperes. Los motores a plena carga suelen estar entre
+            0,8 y 0,9, y menos cuando trabajan con poca carga. Los equipos electrónicos (fuentes,
+            variadores, luminarias LED) varían mucho: use el valor de la placa o la hoja técnica. Con el
+            mismo número de watts, un FP menor exige más amperes: 10 kW trifásicos a 220 V son 26,24 A
+            con FP 1 y 29,16 A con FP 0,9.
+        </p>
+
+        <h3>Motores: HP, CV y eficiencia</h3>
+        <p>
+            Los HP o CV de la placa de un motor son la potencia mecánica en el eje, no la que toma de la
+            red. Para obtener la potencia eléctrica se divide entre la eficiencia:
+            <code>P = HP × 745,7 / η</code>. Se usa 1 HP = 745,7 W (el valor exacto es 745,69987 W, NIST
+            SP 811) y 1 CV = 735,49875 W (75 kgf·m/s). Si la placa no indica la eficiencia («EFF» o «η»),
+            85 % es un valor razonable para un motor pequeño.
+        </p>
+        <p>
+            Importante: para elegir los conductores y las protecciones contra cortocircuito de un motor,
+            el NEC (artículo 430.6(A)(1)) y la NOM-001-SEDE-2012 (artículo 430-6) piden usar la
+            corriente de sus tablas de motores (430.247 a 430.250), no la de placa ni la calculada; la de
+            placa se usa para la protección contra sobrecarga. El valor de esta calculadora sirve para
+            estimar y comparar.
+        </p>
+
+        <h3>Errores comunes</h3>
+        <ul>
+            <li><strong>Usar 127 V en un cálculo trifásico</strong>: la fórmula con √3 usa la tensión entre fases (220 V en un sistema 220/127 V), no la de fase a neutro.</li>
+            <li><strong>Olvidar el √3</strong> o, al revés, multiplicar por 3: con la tensión entre fases el factor es √3 = 1,732.</li>
+            <li><strong>Confundir kW con kVA</strong>: un generador de 10 kVA con FP 0,8 entrega 8 kW. Los kVA fijan la corriente; los kW, la energía que se paga.</li>
+            <li><strong>Tomar los HP del motor como potencia eléctrica</strong>: falta dividir entre la eficiencia y el factor de potencia, y la corriente real sale más alta.</li>
+            <li><strong>Sumar las corrientes de las dos fases en bifásico</strong>: la corriente calculada circula por cada fase; no se duplica.</li>
+        </ul>
+
+        <h3>Supuestos y límites</h3>
+        <p>
+            El cálculo supone tensión senoidal, cargas trifásicas equilibradas y valores en régimen
+            permanente: no incluye la corriente de arranque de un motor (varias veces la nominal) ni la
+            distorsión armónica de cargas electrónicas. En corriente continua (baterías, paneles solares)
+            use monofásico con FP = 1, que equivale a I = P / V. Para elegir el cable que soporte la
+            corriente obtenida use la
+            <a href="/herramientas/calculadora-calibre-de-cable/">calculadora de calibre de cable</a>.
+            Los resultados son referenciales; el diseño de una instalación debe cumplir el código
+            eléctrico de su país (NOM-001-SEDE en México, Código Nacional de Electricidad en Perú, RETIE
+            en Colombia) y quedar a cargo de un profesional.
+        </p>
+    </div>
+
+    <div slot="faq">
+        <details class="mb-3 p-4 rounded-lg bg-black/[0.02] dark:bg-white/[0.03] border border-black/[0.05] dark:border-white/[0.06]">
+            <summary class="font-semibold cursor-pointer text-[var(--deep-text)] dark:text-white/90">
+                ¿Cómo calculo el amperaje con la potencia y el voltaje?
+            </summary>
+            <p class="mt-3 text-black/70 dark:text-white/70 leading-relaxed">
+                Divida los watts entre los volts y el factor de potencia: <strong>I = P / (V × FP)</strong> en monofásico y <strong>I = P / (√3 × V × FP)</strong> en trifásico. Es la relación entre watts, amperes y volts (W = V × A en cargas resistivas). Por ejemplo, 1500 W a 127 V con FP 1 son 11,81 A.
+            </p>
+        </details>
+
+        <details class="mb-3 p-4 rounded-lg bg-black/[0.02] dark:bg-white/[0.03] border border-black/[0.05] dark:border-white/[0.06]">
+            <summary class="font-semibold cursor-pointer text-[var(--deep-text)] dark:text-white/90">
+                ¿Cómo se calcula el amperaje trifásico?
+            </summary>
+            <p class="mt-3 text-black/70 dark:text-white/70 leading-relaxed">
+                Con <strong>I = P / (1,732 × V × FP)</strong>, usando la tensión entre fases. Una carga de 10 kW en 220 V trifásico con FP 0,9 toma 10 000 / (1,732 × 220 × 0,9) = 29,16 A por fase. La fórmula supone que la carga está equilibrada entre las tres fases.
+            </p>
+        </details>
+
+        <details class="mb-3 p-4 rounded-lg bg-black/[0.02] dark:bg-white/[0.03] border border-black/[0.05] dark:border-white/[0.06]">
+            <summary class="font-semibold cursor-pointer text-[var(--deep-text)] dark:text-white/90">
+                ¿Cómo se calcula el amperaje monofásico?
+            </summary>
+            <p class="mt-3 text-black/70 dark:text-white/70 leading-relaxed">
+                Con <strong>I = P / (V × FP)</strong>, usando la tensión entre fase y neutro: 127 V en México, 120 V en Colombia, 220 V en Perú y Chile. Un equipo de 2000 W resistivo toma 15,75 A a 127 V y 9,09 A a 220 V.
+            </p>
+        </details>
+
+        <details class="mb-3 p-4 rounded-lg bg-black/[0.02] dark:bg-white/[0.03] border border-black/[0.05] dark:border-white/[0.06]">
+            <summary class="font-semibold cursor-pointer text-[var(--deep-text)] dark:text-white/90">
+                ¿Cómo convierto amperes a kVA?
+            </summary>
+            <p class="mt-3 text-black/70 dark:text-white/70 leading-relaxed">
+                Multiplique la tensión por la corriente (y por 1,732 en trifásico) y divida entre 1000: <strong>kVA = √3 × V × I / 1000</strong>. Con 30 A en 480 V trifásico: 1,732 × 480 × 30 / 1000 = 24,94 kVA. En monofásico, 20 A a 127 V son 127 × 20 / 1000 = 2,54 kVA.
+            </p>
+        </details>
+
+        <details class="mb-3 p-4 rounded-lg bg-black/[0.02] dark:bg-white/[0.03] border border-black/[0.05] dark:border-white/[0.06]">
+            <summary class="font-semibold cursor-pointer text-[var(--deep-text)] dark:text-white/90">
+                ¿Cuántos amperes es un kVA?
+            </summary>
+            <p class="mt-3 text-black/70 dark:text-white/70 leading-relaxed">
+                Depende de la tensión: <strong>I = kVA × 1000 / V</strong> en monofásico y <strong>I = kVA × 1000 / (1,732 × V)</strong> en trifásico. 1 kVA son 7,87 A a 127 V, 4,55 A a 220 V monofásico, 2,62 A a 220 V trifásico y 1,20 A a 480 V trifásico. El factor de potencia no interviene porque los kVA ya son potencia aparente.
+            </p>
+        </details>
+
+        <details class="mb-3 p-4 rounded-lg bg-black/[0.02] dark:bg-white/[0.03] border border-black/[0.05] dark:border-white/[0.06]">
+            <summary class="font-semibold cursor-pointer text-[var(--deep-text)] dark:text-white/90">
+                ¿Cuántos amperes consume un motor según sus HP?
+            </summary>
+            <p class="mt-3 text-black/70 dark:text-white/70 leading-relaxed">
+                Pase los HP a watts (× 745,7), divida entre la eficiencia y aplique la fórmula con el factor de potencia del motor. Un motor trifásico de 5 HP a 220 V con FP 0,85 y eficiencia 88 % toma unos 13,08 A. Para elegir cable y protecciones, el NEC y la NOM-001-SEDE piden usar la corriente de sus tablas de motores.
+            </p>
+        </details>
+
+        <details class="mb-3 p-4 rounded-lg bg-black/[0.02] dark:bg-white/[0.03] border border-black/[0.05] dark:border-white/[0.06]">
+            <summary class="font-semibold cursor-pointer text-[var(--deep-text)] dark:text-white/90">
+                ¿Cómo se calcula una carga bifásica de 220 V?
+            </summary>
+            <p class="mt-3 text-black/70 dark:text-white/70 leading-relaxed">
+                Como monofásica, pero con la tensión entre las dos fases: <strong>I = P / (220 × FP)</strong>. Un equipo de 3500 W conectado a dos fases de 220 V con FP 1 toma 15,91 A, y esa corriente circula por cada una de las dos fases.
+            </p>
+        </details>
+
+        <details class="p-4 rounded-lg bg-black/[0.02] dark:bg-white/[0.03] border border-black/[0.05] dark:border-white/[0.06]">
+            <summary class="font-semibold cursor-pointer text-[var(--deep-text)] dark:text-white/90">
+                ¿Sirve para corriente continua?
+            </summary>
+            <p class="mt-3 text-black/70 dark:text-white/70 leading-relaxed">
+                Sí: elija monofásico y deje el factor de potencia en 1, así la calculadora aplica <strong>I = P / V</strong>. Por ejemplo, un inversor que toma 1200 W de una batería de 12 V consume 100 A del lado de corriente continua.
+            </p>
+        </details>
+    </div>
+</ToolLayout>
