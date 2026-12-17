@@ -1,0 +1,347 @@
+---
+import ToolLayout from '../../layouts/ToolLayout.astro'
+import PesoAcero from '../../components/tools/PesoAcero.svelte'
+---
+
+<ToolLayout slug="calculadora-peso-de-acero">
+    <PesoAcero slot="calculator" client:visible />
+
+    <div slot="explanation">
+        <h2>Cómo se calcula el peso del acero</h2>
+        <p>
+            El peso de cualquier pieza de acero es su <strong>volumen multiplicado por la
+            densidad</strong> del material. En planchas el volumen es largo × ancho × espesor; en
+            barras, tubos y perfiles es el <strong>área de la sección transversal</strong> por el
+            largo. Por eso la calculadora primero obtiene el área de la sección en mm² y la convierte
+            en kilos por metro:
+        </p>
+        <p class="text-center text-lg font-mono bg-black/[0.03] dark:bg-white/[0.05] p-3 rounded-lg">
+            kg/m = A (mm²) × ρ / 1 000 000 &nbsp;·&nbsp; kg/m² = e (mm) × ρ / 1000
+        </p>
+        <p>
+            Con acero al carbono (ρ = 7850 kg/m³) las dos fórmulas quedan en
+            <code>kg/m = A × 0,00785</code> y <code>kg/m² = e × 7,85</code>. El peso de una pieza es
+            el peso por metro por su largo, y el total es el peso de una pieza por el número de
+            piezas. Si escribe el precio por kilo, la calculadora multiplica el peso total por ese
+            precio para estimar el costo.
+        </p>
+
+        <h3>Variables</h3>
+        <ul>
+            <li><strong>A</strong> = área de la sección transversal (mm²)</li>
+            <li><strong>ρ</strong> = densidad del material (kg/m³)</li>
+            <li><strong>e</strong> = espesor de la plancha (mm)</li>
+            <li><strong>d</strong> = diámetro de una barra redonda (mm)</li>
+            <li><strong>D</strong> = diámetro exterior de un tubo (mm); <strong>t</strong> = espesor de pared (mm)</li>
+            <li><strong>B, H</strong> = lados de un tubo rectangular; <strong>a, b</strong> = alas de un ángulo (mm)</li>
+        </ul>
+        <p>
+            Las medidas de la sección se pueden escribir en milímetros o en pulgadas. En pulgadas se
+            aceptan fracciones como <code>1/4</code>, <code>3/8</code> o <code>1 1/2</code>
+            (1 pulgada = 25,4 mm).
+        </p>
+
+        <h3>Área de la sección según la forma</h3>
+        <div class="overflow-x-auto">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Forma</th>
+                        <th>Área A (mm²)</th>
+                        <th>Ejemplo en acero al carbono</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td>Redondo Ø d</td><td>π × d² / 4</td><td>Ø 25,4 mm (1"): 506,7 mm² → 3,98 kg/m</td></tr>
+                    <tr><td>Cuadrado de lado a</td><td>a²</td><td>25 mm: 625 mm² → 4,91 kg/m</td></tr>
+                    <tr><td>Hexagonal, s entre caras</td><td>(√3 / 2) × s² = 0,866 × s²</td><td>24 mm: 498,8 mm² → 3,92 kg/m</td></tr>
+                    <tr><td>Solera o pletina b × t</td><td>b × t</td><td>2" × 1/4" (50,8 × 6,35 mm): 322,6 mm² → 2,53 kg/m</td></tr>
+                    <tr><td>Tubo redondo D × t</td><td>π × (D − t) × t</td><td>50,8 × 3 mm: 450,5 mm² → 3,54 kg/m</td></tr>
+                    <tr><td>Tubo rectangular o PTR B × H × t</td><td>2t × (B + H − 2t)</td><td>100 × 50 × 3 mm: 864 mm² → 6,78 kg/m</td></tr>
+                    <tr><td>Ángulo a × b × t</td><td>t × (a + b − t)</td><td>50 × 50 × 6 mm: 564 mm² → 4,43 kg/m</td></tr>
+                </tbody>
+            </table>
+        </div>
+        <p>
+            Para la <strong>solera</strong> (en Perú, Chile y España se dice pletina o platina) y el
+            <strong>PTR</strong> (perfil tubular rectangular, en otros países «tubo estructural» o
+            «perfil tubular») se usan las mismas fórmulas; para un PTR cuadrado escriba el mismo valor
+            en los dos lados.
+        </p>
+        <p>
+            <strong>PTR y ángulos con esquinas en ángulo recto.</strong> La calculadora trata las
+            esquinas del tubo rectangular y del ángulo como si fueran vivas (a 90°). El PTR real tiene
+            esquinas redondeadas y pesa algo menos que el valor calculado; el ángulo real tiene un
+            radio en la raíz y en las puntas de las alas, y su peso de catálogo difiere poco. Para
+            comprar o cotizar, use el peso nominal de la tabla del fabricante.
+        </p>
+
+        <h3>Densidad de cada material</h3>
+        <div class="overflow-x-auto">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Material</th>
+                        <th>Densidad</th>
+                        <th>Fuente</th>
+                        <th>Peso frente al acero al carbono</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td>Acero al carbono (A36 y aceros estructurales)</td><td>7850 kg/m³</td><td>EN 1993-1-1 (Eurocódigo 3), §3.2.6; el AISC usa 490 lb/ft³, equivalente</td><td>—</td></tr>
+                    <tr><td>Acero inoxidable 304</td><td>7930 kg/m³</td><td>Valor de las tablas comerciales de inoxidable; la norma EN 10088-1 indica 7,9 g/cm³ para el 1.4301 (304)</td><td>≈ 1 % más pesado</td></tr>
+                    <tr><td>Aluminio</td><td>2700 kg/m³</td><td>Aluminio puro y aleación 6061 (Aluminum Association)</td><td>≈ 34 % del peso del acero</td></tr>
+                </tbody>
+            </table>
+        </div>
+        <p>
+            Si su material tiene otra densidad (otra aleación de aluminio, inoxidable 316, latón),
+            elija «Otra densidad» y escriba el valor de la ficha técnica.
+        </p>
+
+        <h3>Peso de plancha de acero por espesor</h3>
+        <p>
+            La plancha (también llamada placa, lámina gruesa o chapa) se vende por hojas. El peso por
+            metro cuadrado es el espesor en milímetros por 7,85. La tabla usa hojas de
+            1220 × 2440 mm (4 × 8 pies) y 1524 × 3048 mm (5 × 10 pies), acero al carbono y espesor
+            nominal:
+        </p>
+        <div class="overflow-x-auto">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Espesor</th>
+                        <th>kg/m²</th>
+                        <th>Hoja 1220 × 2440 mm</th>
+                        <th>Hoja 1524 × 3048 mm</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td>3 mm</td><td>23,55</td><td>70,1 kg</td><td>109,4 kg</td></tr>
+                    <tr><td>3/16" (4,76 mm)</td><td>37,39</td><td>111,3 kg</td><td>173,7 kg</td></tr>
+                    <tr><td>6 mm</td><td>47,10</td><td>140,2 kg</td><td>218,8 kg</td></tr>
+                    <tr><td>1/4" (6,35 mm)</td><td>49,85</td><td>148,4 kg</td><td>231,5 kg</td></tr>
+                    <tr><td>5/16" (7,94 mm)</td><td>62,31</td><td>185,5 kg</td><td>289,4 kg</td></tr>
+                    <tr><td>3/8" (9,53 mm)</td><td>74,77</td><td>222,6 kg</td><td>347,3 kg</td></tr>
+                    <tr><td>1/2" (12,7 mm)</td><td>99,69</td><td>296,8 kg</td><td>463,1 kg</td></tr>
+                    <tr><td>5/8" (15,88 mm)</td><td>124,62</td><td>371,0 kg</td><td>578,9 kg</td></tr>
+                    <tr><td>3/4" (19,05 mm)</td><td>149,54</td><td>445,2 kg</td><td>694,6 kg</td></tr>
+                    <tr><td>1" (25,4 mm)</td><td>199,39</td><td>593,5 kg</td><td>926,2 kg</td></tr>
+                </tbody>
+            </table>
+        </div>
+        <p>
+            Una <strong>plancha de acero de 6 mm</strong> pesa 47,1 kg/m², es decir 140,2 kg la hoja de
+            1220 × 2440 mm. La de 1/4" (6,35 mm) no es igual: pesa 49,85 kg/m² y 148,4 kg la hoja. La
+            lámina delgada se pide por calibre; la calculadora no incluye la tabla de calibres, así
+            que escriba el espesor en milímetros que indique su proveedor.
+        </p>
+
+        <h3>Peso de acero redondo, cuadrado y hexagonal</h3>
+        <p>
+            Para la barra redonda de acero al carbono la fórmula se simplifica a
+            <code>kg/m = d² × 0,006165</code> con d en milímetros (lo mismo que d² / 162).
+        </p>
+        <div class="overflow-x-auto">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Medida</th>
+                        <th>mm</th>
+                        <th>Redondo (kg/m)</th>
+                        <th>Cuadrado (kg/m)</th>
+                        <th>Hexagonal entre caras (kg/m)</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td>1/4"</td><td>6,35</td><td>0,249</td><td>0,317</td><td>0,274</td></tr>
+                    <tr><td>3/8"</td><td>9,53</td><td>0,559</td><td>0,712</td><td>0,617</td></tr>
+                    <tr><td>1/2"</td><td>12,7</td><td>0,994</td><td>1,266</td><td>1,096</td></tr>
+                    <tr><td>5/8"</td><td>15,88</td><td>1,554</td><td>1,978</td><td>1,713</td></tr>
+                    <tr><td>3/4"</td><td>19,05</td><td>2,237</td><td>2,849</td><td>2,467</td></tr>
+                    <tr><td>1"</td><td>25,4</td><td>3,978</td><td>5,065</td><td>4,386</td></tr>
+                    <tr><td>1 1/4"</td><td>31,75</td><td>6,215</td><td>7,913</td><td>6,853</td></tr>
+                    <tr><td>1 1/2"</td><td>38,1</td><td>8,950</td><td>11,395</td><td>9,868</td></tr>
+                    <tr><td>2"</td><td>50,8</td><td>15,911</td><td>20,258</td><td>17,544</td></tr>
+                </tbody>
+            </table>
+        </div>
+        <p>
+            Esta tabla es para barra lisa de acero al carbono. Para la <strong>varilla corrugada</strong>
+            de refuerzo (la de las losas, castillos y columnas) use la
+            <a href="/herramientas/kilos-de-acero-por-varilla/">calculadora de kilos de acero por varilla</a>,
+            que trabaja con los diámetros comerciales de varilla.
+        </p>
+
+        <h3>Peso de tubo de acero al carbón cédula 40 y 80</h3>
+        <p>
+            La tubería de conducción (para agua, vapor, gas o aire) se designa por su diámetro
+            nominal NPS y su cédula. El diámetro exterior es fijo para cada NPS y la cédula define el
+            espesor de pared. Las medidas son las de la norma <strong>ASME B36.10M</strong> (tubería
+            de acero forjado, con y sin costura) y el peso por metro es el de extremos planos, con la
+            fórmula de la propia norma: <code>W = 0,0246615 × (D − t) × t</code> (kg/m, D y t en mm),
+            que es la misma que π × (D − t) × t × 7850 / 1 000 000.
+        </p>
+        <div class="overflow-x-auto">
+            <table>
+                <thead>
+                    <tr>
+                        <th>NPS</th>
+                        <th>DN</th>
+                        <th>Diámetro exterior (mm)</th>
+                        <th>Pared céd. 40 (mm)</th>
+                        <th>kg/m céd. 40</th>
+                        <th>Pared céd. 80 (mm)</th>
+                        <th>kg/m céd. 80</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td>1/2"</td><td>15</td><td>21,3</td><td>2,77</td><td>1,27</td><td>3,73</td><td>1,62</td></tr>
+                    <tr><td>3/4"</td><td>20</td><td>26,7</td><td>2,87</td><td>1,69</td><td>3,91</td><td>2,20</td></tr>
+                    <tr><td>1"</td><td>25</td><td>33,4</td><td>3,38</td><td>2,50</td><td>4,55</td><td>3,24</td></tr>
+                    <tr><td>1 1/4"</td><td>32</td><td>42,2</td><td>3,56</td><td>3,39</td><td>4,85</td><td>4,47</td></tr>
+                    <tr><td>1 1/2"</td><td>40</td><td>48,3</td><td>3,68</td><td>4,05</td><td>5,08</td><td>5,41</td></tr>
+                    <tr><td>2"</td><td>50</td><td>60,3</td><td>3,91</td><td>5,44</td><td>5,54</td><td>7,48</td></tr>
+                    <tr><td>2 1/2"</td><td>65</td><td>73,0</td><td>5,16</td><td>8,63</td><td>7,01</td><td>11,41</td></tr>
+                    <tr><td>3"</td><td>80</td><td>88,9</td><td>5,49</td><td>11,29</td><td>7,62</td><td>15,27</td></tr>
+                    <tr><td>3 1/2"</td><td>90</td><td>101,6</td><td>5,74</td><td>13,57</td><td>8,08</td><td>18,64</td></tr>
+                    <tr><td>4"</td><td>100</td><td>114,3</td><td>6,02</td><td>16,08</td><td>8,56</td><td>22,32</td></tr>
+                    <tr><td>5"</td><td>125</td><td>141,3</td><td>6,55</td><td>21,77</td><td>9,53</td><td>30,97</td></tr>
+                    <tr><td>6"</td><td>150</td><td>168,3</td><td>7,11</td><td>28,26</td><td>10,97</td><td>42,56</td></tr>
+                    <tr><td>8"</td><td>200</td><td>219,1</td><td>8,18</td><td>42,55</td><td>12,70</td><td>64,64</td></tr>
+                </tbody>
+            </table>
+        </div>
+        <p>
+            Los pesos están calculados con la fórmula de la norma y pueden diferir en ±0,01 kg/m del
+            valor impreso en algunas tablas por redondeo. La calculadora incluye de 1/2" a 8"; para
+            10" y mayores, y para otras cédulas (10, 160, XXS), consulte ASME B36.10M o la tabla del
+            fabricante. El <strong>tubo de acero</strong> estructural o mecánico que se especifica por
+            diámetro exterior y espesor (no por cédula) se calcula con la forma «Tubo redondo».
+        </p>
+
+        <h3>Ejemplos resueltos</h3>
+        <p>
+            <strong>Plancha (valores por defecto).</strong> Una plancha de acero al carbono de
+            <strong>2440 × 1220 × 6 mm</strong>:
+        </p>
+        <ol>
+            <li>Volumen: 2,440 m × 1,220 m × 0,006 m = 0,0178608 m³.</li>
+            <li>Peso: 0,0178608 m³ × 7850 kg/m³ = <strong>140,2 kg</strong>.</li>
+            <li>Por metro cuadrado: 6 × 7,85 = <strong>47,1 kg/m²</strong> (área de la hoja 2,9768 m²).</li>
+        </ol>
+        <p>
+            <strong>Barra redonda.</strong> <strong>10 piezas de 6 m</strong> de redondo de
+            <strong>1" (25,4 mm)</strong>, a $28 por kg:
+        </p>
+        <ol>
+            <li>Área: π × 25,4² / 4 = π × 645,16 / 4 = 506,7 mm².</li>
+            <li>Peso por metro: 506,7 × 0,00785 = <strong>3,98 kg/m</strong> (2,67 lb/ft).</li>
+            <li>Cada pieza: 3,978 × 6 = 23,87 kg; las 10 piezas: <strong>238,66 kg</strong>.</li>
+            <li>Costo: 238,66 × 28 = <strong>$6 682,46</strong>.</li>
+        </ol>
+        <p>
+            <strong>Tubería.</strong> Tubo de acero al carbón <strong>NPS 2" cédula 40</strong>
+            (diámetro exterior 60,3 mm, pared 3,91 mm según ASME B36.10M):
+        </p>
+        <ol>
+            <li>D − t = 60,3 − 3,91 = 56,39 mm.</li>
+            <li>Peso: 0,0246615 × 56,39 × 3,91 = <strong>5,44 kg/m</strong>.</li>
+            <li>Diámetro interior: 60,3 − 2 × 3,91 = 52,48 mm.</li>
+        </ol>
+
+        <h3>Qué no incluye esta calculadora</h3>
+        <ul>
+            <li><strong>Vigas IPR, IPS y W, canales y otros perfiles laminados</strong>: su sección tiene radios y alas inclinadas o de espesor variable, así que el peso por metro se toma de la tabla del fabricante o del Manual de Construcción en Acero del IMCA (Instituto Mexicano de la Construcción en Acero).</li>
+            <li><strong>Varilla corrugada</strong>: use la <a href="/herramientas/kilos-de-acero-por-varilla/">calculadora de kilos de acero por varilla</a>.</li>
+            <li><strong>Calibres de lámina</strong> y tubería de más de 8" o de otras cédulas: escriba el espesor en milímetros o consulte la norma.</li>
+        </ul>
+
+        <h3>Errores comunes</h3>
+        <ul>
+            <li><strong>Confundir 6 mm con 1/4"</strong>: 1/4" son 6,35 mm; en una hoja de 4 × 8 pies la diferencia es de unos 8 kg.</li>
+            <li><strong>Usar el diámetro interior del tubo como exterior</strong>: en tubería por cédula el número NPS no es el diámetro exterior (NPS 2" mide 60,3 mm por fuera).</li>
+            <li><strong>Medir el hexagonal entre esquinas</strong>: la medida del hexagonal es entre caras planas, la que coincide con la llave.</li>
+            <li><strong>Mezclar unidades</strong>: el largo de la pieza va en metros (o pies) y las medidas de la sección en milímetros (o pulgadas); la calculadora hace la conversión.</li>
+            <li><strong>Comprar con el peso teórico exacto</strong>: las tolerancias de laminación y de espesor hacen que el peso real difiera un poco; deje un margen al cotizar.</li>
+        </ul>
+        <p>
+            Los resultados son pesos teóricos con medidas nominales. Sirven para estimar cargas,
+            fletes y costos; el peso de facturación lo da la báscula o la tabla del proveedor.
+        </p>
+    </div>
+
+    <div slot="faq">
+        <details class="mb-3 p-4 rounded-lg bg-black/[0.02] dark:bg-white/[0.03] border border-black/[0.05] dark:border-white/[0.06]">
+            <summary class="font-semibold cursor-pointer text-[var(--deep-text)] dark:text-white/90">
+                ¿Cómo se calcula el peso del acero?
+            </summary>
+            <p class="mt-3 text-black/70 dark:text-white/70 leading-relaxed">
+                Multiplique el volumen de la pieza por la densidad: <strong>peso = volumen × 7850 kg/m³</strong> para acero al carbono. En barras y tubos, calcule el área de la sección en mm² y multiplíquela por 0,00785 para obtener kg/m; después multiplique por el largo. Una barra redonda de 1" tiene 506,7 mm² y pesa 3,98 kg/m.
+            </p>
+        </details>
+
+        <details class="mb-3 p-4 rounded-lg bg-black/[0.02] dark:bg-white/[0.03] border border-black/[0.05] dark:border-white/[0.06]">
+            <summary class="font-semibold cursor-pointer text-[var(--deep-text)] dark:text-white/90">
+                ¿Cómo calculo el peso del acero inoxidable?
+            </summary>
+            <p class="mt-3 text-black/70 dark:text-white/70 leading-relaxed">
+                Con las mismas fórmulas, pero con la densidad del inoxidable: para el <strong>304 se usa ≈ 7930 kg/m³</strong> (EN 10088-1 indica 7,9 g/cm³), alrededor de 1 % más que el acero al carbono. Una plancha de inoxidable 304 de 2440 × 1220 × 3 mm pesa 0,0089304 m³ × 7930 = 70,8 kg. Elija «Acero inoxidable 304» en la calculadora.
+            </p>
+        </details>
+
+        <details class="mb-3 p-4 rounded-lg bg-black/[0.02] dark:bg-white/[0.03] border border-black/[0.05] dark:border-white/[0.06]">
+            <summary class="font-semibold cursor-pointer text-[var(--deep-text)] dark:text-white/90">
+                ¿Cuánto pesa el acero redondo por metro?
+            </summary>
+            <p class="mt-3 text-black/70 dark:text-white/70 leading-relaxed">
+                Use <strong>kg/m = d² × 0,006165</strong>, con el diámetro d en milímetros (acero al carbono). El redondo de 1/2" (12,7 mm) pesa 0,994 kg/m, el de 1" (25,4 mm) 3,98 kg/m y el de 2" (50,8 mm) 15,91 kg/m. Para la varilla corrugada use la calculadora de kilos de acero por varilla.
+            </p>
+        </details>
+
+        <details class="mb-3 p-4 rounded-lg bg-black/[0.02] dark:bg-white/[0.03] border border-black/[0.05] dark:border-white/[0.06]">
+            <summary class="font-semibold cursor-pointer text-[var(--deep-text)] dark:text-white/90">
+                ¿Cómo se calcula el peso de una plancha de acero?
+            </summary>
+            <p class="mt-3 text-black/70 dark:text-white/70 leading-relaxed">
+                Multiplique largo × ancho × espesor (en metros) por 7850. Más rápido: <strong>kg/m² = espesor en mm × 7,85</strong>, y multiplique por el área de la hoja. Una hoja de 1220 × 2440 mm tiene 2,977 m²; con 3/8" (9,53 mm) pesa 74,77 × 2,977 = 222,6 kg.
+            </p>
+        </details>
+
+        <details class="mb-3 p-4 rounded-lg bg-black/[0.02] dark:bg-white/[0.03] border border-black/[0.05] dark:border-white/[0.06]">
+            <summary class="font-semibold cursor-pointer text-[var(--deep-text)] dark:text-white/90">
+                ¿Cuánto pesa una plancha de acero de 6 mm?
+            </summary>
+            <p class="mt-3 text-black/70 dark:text-white/70 leading-relaxed">
+                <strong>47,1 kg por metro cuadrado</strong> (6 × 7,85). La hoja de 1220 × 2440 mm (4 × 8 pies) pesa <strong>140,2 kg</strong> y la de 1524 × 3048 mm (5 × 10 pies), 218,8 kg. Si la plancha es de 1/4" (6,35 mm), pesa 49,85 kg/m² y 148,4 kg la hoja de 4 × 8.
+            </p>
+        </details>
+
+        <details class="mb-3 p-4 rounded-lg bg-black/[0.02] dark:bg-white/[0.03] border border-black/[0.05] dark:border-white/[0.06]">
+            <summary class="font-semibold cursor-pointer text-[var(--deep-text)] dark:text-white/90">
+                ¿Cuánto pesa el tubo de acero al carbón cédula 40?
+            </summary>
+            <p class="mt-3 text-black/70 dark:text-white/70 leading-relaxed">
+                Depende del diámetro nominal. Según las medidas de ASME B36.10M: NPS 1/2" pesa 1,27 kg/m, 1" 2,50 kg/m, <strong>2" 5,44 kg/m</strong>, 4" 16,08 kg/m y 6" 28,26 kg/m. Multiplique por el largo del tramo para el peso de la pieza. La tabla completa de 1/2" a 8", con cédula 80, está en la explicación.
+            </p>
+        </details>
+
+        <details class="mb-3 p-4 rounded-lg bg-black/[0.02] dark:bg-white/[0.03] border border-black/[0.05] dark:border-white/[0.06]">
+            <summary class="font-semibold cursor-pointer text-[var(--deep-text)] dark:text-white/90">
+                ¿Cómo se calcula el peso de un tubo de acero?
+            </summary>
+            <p class="mt-3 text-black/70 dark:text-white/70 leading-relaxed">
+                Con el diámetro exterior D y el espesor de pared t en milímetros: <strong>kg/m = 0,0246615 × (D − t) × t</strong> para acero al carbono. Un tubo de 50,8 mm de diámetro exterior y 3 mm de pared pesa 0,0246615 × 47,8 × 3 = 3,54 kg/m. Para tubo cuadrado o PTR use 2t × (B + H − 2t) × 0,00785.
+            </p>
+        </details>
+
+        <details class="p-4 rounded-lg bg-black/[0.02] dark:bg-white/[0.03] border border-black/[0.05] dark:border-white/[0.06]">
+            <summary class="font-semibold cursor-pointer text-[var(--deep-text)] dark:text-white/90">
+                ¿Por qué el peso del PTR o del ángulo no coincide exactamente con el catálogo?
+            </summary>
+            <p class="mt-3 text-black/70 dark:text-white/70 leading-relaxed">
+                Porque la calculadora usa esquinas en ángulo recto. El PTR real tiene esquinas redondeadas (pesa algo menos) y el ángulo laminado tiene radios en la raíz y en las puntas de las alas. La diferencia es pequeña para estimar, pero para comprar o calcular la estructura use la tabla del fabricante. Las vigas IPR no están incluidas: su peso viene en la tabla del fabricante o del IMCA.
+            </p>
+        </details>
+    </div>
+</ToolLayout>
