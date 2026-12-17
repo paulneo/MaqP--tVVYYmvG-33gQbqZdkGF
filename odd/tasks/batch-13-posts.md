@@ -10,19 +10,19 @@ Branch: main (direct deploys, repo convention). Delivery: commit per day once th
 
 ## Tasks
 
-- T1 S2,S3 delegated W1 — CKP crankshaft position sensor (ma948 + ma1441 + ma1174 + ma1090, 16/12, inyeccion-electronica) — pending
-- T2 S2,S3 delegated W2 — ignition coil (ma1882 + ma1906 + ma1935 + ma1100, 16/12, electricidad-automotriz) — pending
-- T3 S2,S3 delegated W3 — bulldozer parts and functions (mp1553 + mp1329 + mp2238, 16/12, maquinaria) — pending
-- T4 S2,S3 delegated W4 — MAF sensor (ma950 + ma126, 17/12, inyeccion-electronica) — pending
-- T5 S2,S3 delegated W5 — check engine light and OBD2 codes (ma1223 + ma1644 + ma1173 + ma1712, 17/12, inyeccion-electronica) — pending
-- T6 S2,S3 delegated W6 — automatic transmission failures and ATF (ma1245 + ma1070, 17/12, transmision) — pending
-- T7 S2,S3 delegated W7 — ECT coolant temperature sensor (ma951 + ma4091, 18/12, inyeccion-electronica) — pending
-- T8 S2,S3 delegated W8 — how to read a tire size (ma1755 + ma1567, 18/12, neumaticos) — pending
-- T9 S2,S3 delegated W9 — low engine oil pressure (mp1017 + mp1119 + mp2453, 18/12, motores) — pending
-- T10 S2,S3 delegated W10 — engine compression test (ma697 + ma706 + ma728, 19/12, motores) — pending
-- T11 S2,S3 delegated W11 — hydraulic excavator maintenance intervals (mp1386 + mp2045 + mp1023, 19/12, maquinaria) — pending
-- T12 S2,S3 delegated W12 — cutting edges and end bits for dozers and graders (mp948 + mp2860, 19/12, maquinaria) — pending
-- T13 S4 inline — SVG render check, build, Gemini covers, upload, commit, push per day — pending
+- T1 S2,S3 delegated W1 — CKP crankshaft position sensor (ma948 + ma1441 + ma1174 + ma1090, 16/12, inyeccion-electronica) — done
+- T2 S2,S3 delegated W2 — ignition coil (ma1882 + ma1906 + ma1935 + ma1100, 16/12, electricidad-automotriz) — done
+- T3 S2,S3 delegated W3 — bulldozer parts and functions (mp1553 + mp1329 + mp2238, 16/12, maquinaria) — done
+- T4 S2,S3 delegated W4 — MAF sensor (ma950 + ma126, 17/12, inyeccion-electronica) — done
+- T5 S2,S3 delegated W5 — check engine light and OBD2 codes (ma1223 + ma1644 + ma1173 + ma1712, 17/12, inyeccion-electronica) — done
+- T6 S2,S3 delegated W6 — automatic transmission failures and ATF (ma1245 + ma1070, 17/12, transmision) — done
+- T7 S2,S3 delegated W7 — ECT coolant temperature sensor (ma951 + ma4091, 18/12, inyeccion-electronica) — done
+- T8 S2,S3 delegated W8 — how to read a tire size (ma1755 + ma1567, 18/12, neumaticos) — done
+- T9 S2,S3 delegated W9 — low engine oil pressure (mp1017 + mp1119 + mp2453, 18/12, motores) — done
+- T10 S2,S3 delegated W10 — engine compression test (ma697 + ma706 + ma728, 19/12, motores) — done
+- T11 S2,S3 delegated W11 — hydraulic excavator maintenance intervals (mp1386 + mp2045 + mp1023, 19/12, maquinaria) — done
+- T12 S2,S3 delegated W12 — cutting edges and end bits for dozers and graders (mp948 + mp2860, 19/12, maquinaria) — done
+- T13 S4 inline — SVG render check, build, Gemini covers, upload, commit, push per day — done
 
 Route evidence: independent posts with disjoint files, ~2,500 words each, launched together (Writer trigger a).
 
@@ -32,3 +32,6 @@ Route evidence: independent posts with disjoint files, ~2,500 words each, launch
 - L2 (2026-12-16) User: "si podrias entrar tu a mi navegador y crear las imagenes con nano banan pro?  publicarlas y la spusheas luego que descargas las eliminas que dices".
 - L3 Scratch tooling (dl2.sh, cld-upload.sh, brief.md, all.txt 4,452 URLs) restored from the batch-12 transcript into scratchpad/lote13. GA MCP token expired (invalid_grant), so demand comes from Google autocomplete (hl=es, gl=mx) only; lists in scratchpad lote13/ac.txt. All 12 main queries return full suggestion lists (10) except "como leer la medida de una llanta" (5; "medidas de llantas" 10) and "cuchillas para bulldozer" (2; "cuchilla motoniveladora" 10).
 - L4 Dropped as already covered by existing posts: hydraulic cylinders (2 posts), idle valve ISCV (3), undercarriage wear (1), OTR tires (1). Dropped for missing manuals: concrete mix design 210, CMP sensor. Failed downloads: ma1777, ma1780 (videos), mp117, mp239, mp389, mp778, mp797 (no file link); replaced by mp1386, mp2045, mp948.
+- L5 All 12 writers done (YAML valid, SVGs rendered by writers, 7–17 manual data points each). Source errors flagged in posts: ma1755 load index 77, mp2238 remaining-hours arithmetic, mp1119 pump clearance sign, ma951 °F label, ma1906 kΩ typo; mp1017 has no pressure values, mp948 has no spec tables, ma1245 lacks the ATF change pages (posts say so).
+- L6 Covers: 12 images made in Gemini (Imágenes, 16:9, 2720x1530 JPEG; the UI shows no model name, so "Nano Banana Pro" is not visible in the UI), converted to 1600x900 webp q70 (82–230 KB), uploaded to Cloudinary, all 200; source JPEGs moved out of Downloads and trashed after upload. Gemini tip: pick 16:9 in the aspect menu without pressing Escape afterwards.
+- L7 Seam check: 3 posts per date 16–19/12, titles 62–76 chars, no internal or related link to a missing or later-dated post, all /herramientas/ targets exist; `pnpm build` exit 0 with all 12 files present (6 pages rendered for 16–17/12; 18–19/12 publish on their daily rebuilds). Commits: dd881e3 (16/12), ecfa8c6 (17/12), then 18/12 and 19/12.
