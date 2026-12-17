@@ -1,0 +1,267 @@
+---
+import ToolLayout from '../../layouts/ToolLayout.astro'
+import CodigoColoresResistencias from '../../components/tools/CodigoColoresResistencias.svelte'
+---
+
+<ToolLayout slug="codigo-de-colores-de-resistencias">
+    <CodigoColoresResistencias slot="calculator" client:visible />
+
+    <div slot="explanation">
+        <h2>Cómo se lee el código de colores de una resistencia</h2>
+        <p>
+            Las resistencias de montaje con alambres (de agujero pasante) no llevan el valor impreso: lo
+            indican con anillos de colores definidos por la norma internacional
+            <strong>IEC 60062</strong>. Las primeras bandas son las <strong>cifras significativas</strong>,
+            la siguiente es el <strong>multiplicador</strong> (una potencia de diez), luego viene la
+            <strong>tolerancia</strong> y, en las de 6 bandas, el <strong>coeficiente de temperatura</strong>.
+            Esta calculadora de resistencias por colores hace el cálculo en los dos sentidos, suma
+            resistencias en serie y en paralelo y lee los códigos numéricos de las resistencias SMD.
+        </p>
+        <p class="text-center text-lg font-mono bg-black/[0.03] dark:bg-white/[0.05] p-3 rounded-lg">
+            R = (cifras) × 10<sup>m</sup> ± tolerancia
+        </p>
+        <ul>
+            <li><strong>4 bandas</strong>: cifra 1, cifra 2, multiplicador, tolerancia. Es la más común (±5 % con banda dorada).</li>
+            <li><strong>5 bandas</strong>: cifra 1, cifra 2, cifra 3, multiplicador, tolerancia. Se usa en resistencias de precisión (±1 % o mejor).</li>
+            <li><strong>6 bandas</strong>: igual que la de 5, más una sexta banda con el coeficiente de temperatura en ppm/K.</li>
+        </ul>
+        <p>
+            <strong>Por dónde empezar:</strong> la banda de tolerancia suele ser dorada o plateada y estar
+            un poco más separada de las demás; ponga ese extremo a la derecha y lea de izquierda a derecha.
+            Una resistencia casi nunca empieza con una banda negra, dorada o plateada: si le sale así, la
+            está leyendo al revés.
+        </p>
+
+        <h3>Tabla del código de colores (IEC 60062:2016)</h3>
+        <div class="overflow-x-auto">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Color</th>
+                        <th>Cifra</th>
+                        <th>Multiplicador</th>
+                        <th>Tolerancia</th>
+                        <th>Coef. de temperatura</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td>Negro</td><td>0</td><td>×1</td><td>—</td><td>250 ppm/K</td></tr>
+                    <tr><td>Marrón (café)</td><td>1</td><td>×10</td><td>±1 %</td><td>100 ppm/K</td></tr>
+                    <tr><td>Rojo</td><td>2</td><td>×100</td><td>±2 %</td><td>50 ppm/K</td></tr>
+                    <tr><td>Naranja</td><td>3</td><td>×1 000 (k)</td><td>±0,05 %</td><td>15 ppm/K</td></tr>
+                    <tr><td>Amarillo</td><td>4</td><td>×10 000</td><td>±0,02 %</td><td>25 ppm/K</td></tr>
+                    <tr><td>Verde</td><td>5</td><td>×100 000</td><td>±0,5 %</td><td>20 ppm/K</td></tr>
+                    <tr><td>Azul</td><td>6</td><td>×1 000 000 (M)</td><td>±0,25 %</td><td>10 ppm/K</td></tr>
+                    <tr><td>Violeta (morado)</td><td>7</td><td>×10<sup>7</sup></td><td>±0,1 %</td><td>5 ppm/K</td></tr>
+                    <tr><td>Gris</td><td>8</td><td>×10<sup>8</sup></td><td>±0,01 %</td><td>1 ppm/K</td></tr>
+                    <tr><td>Blanco</td><td>9</td><td>×10<sup>9</sup> (G)</td><td>—</td><td>—</td></tr>
+                    <tr><td>Dorado</td><td>—</td><td>×0,1</td><td>±5 %</td><td>—</td></tr>
+                    <tr><td>Plateado</td><td>—</td><td>×0,01</td><td>±10 %</td><td>—</td></tr>
+                    <tr><td>Rosa</td><td>—</td><td>×0,001</td><td>—</td><td>—</td></tr>
+                </tbody>
+            </table>
+        </div>
+        <p>
+            En México al marrón se le dice <strong>café</strong>, y en varios países al violeta,
+            <strong>morado</strong>. La edición 2016 de IEC 60062 asigna ±0,05 % al naranja, ±0,02 % al
+            amarillo y ±0,01 % al gris. Muchas tablas antiguas y algunos fabricantes usan el gris para
+            ±0,05 %, así que en resistencias de alta precisión confirme la tolerancia en la hoja de datos.
+            Una resistencia de solo 3 bandas no tiene banda de tolerancia: es de ±20 %.
+        </p>
+
+        <h3>Ejemplos resueltos</h3>
+        <p><strong>Resistencia de 4 bandas: marrón, negro, rojo, dorado.</strong></p>
+        <ol>
+            <li>Cifras: marrón = 1, negro = 0 → <strong>10</strong>.</li>
+            <li>Multiplicador: rojo = ×100 → 10 × 100 = <strong>1000 Ω = 1 kΩ</strong>.</li>
+            <li>Tolerancia: dorado = ±5 % → 1000 × 0,05 = 50 Ω.</li>
+            <li>Rango: de <strong>950 Ω a 1050 Ω</strong>. Si el multímetro marca, por ejemplo, 987 Ω, la resistencia está bien.</li>
+        </ol>
+        <p><strong>Resistencia de 5 bandas: amarillo, violeta, negro, rojo, marrón.</strong></p>
+        <ol>
+            <li>Cifras: amarillo = 4, violeta = 7, negro = 0 → <strong>470</strong>.</li>
+            <li>Multiplicador: rojo = ×100 → 470 × 100 = <strong>47 000 Ω = 47 kΩ</strong>.</li>
+            <li>Tolerancia: marrón = ±1 % → de <strong>46,53 kΩ a 47,47 kΩ</strong>.</li>
+        </ol>
+        <p>
+            <strong>Resistencia de 6 bandas: marrón, negro, negro, marrón, violeta, marrón.</strong>
+            Cifras 100, multiplicador ×10 → <strong>1 kΩ</strong>; tolerancia violeta ±0,1 % (999 Ω a
+            1001 Ω); sexta banda marrón = <strong>100 ppm/K</strong>: la resistencia cambia como máximo
+            100 millonésimas de su valor por cada grado, es decir 0,1 Ω por °C en 1 kΩ. Con 30 °C de
+            calentamiento serían hasta 3 Ω.
+        </p>
+        <p>
+            <strong>Valores menores que 10 Ω.</strong> El dorado como multiplicador divide entre 10:
+            amarillo, violeta, dorado, dorado es 47 × 0,1 = <strong>4,7 Ω ±5 %</strong>. El plateado
+            divide entre 100: rojo, rojo, plateado = 0,22 Ω.
+        </p>
+
+        <h3>De valor a colores</h3>
+        <p>
+            Escriba el valor con tantas cifras como permita la resistencia (2 con 4 bandas, 3 con 5 o 6)
+            y cuente cuántos ceros faltan: ese es el multiplicador. Para <strong>4,7 kΩ</strong> con 4
+            bandas: 4700 = 47 × 10² → <strong>amarillo, violeta, rojo</strong> y la tolerancia (dorado para
+            ±5 %). Con 5 bandas: 4700 = 470 × 10¹ → amarillo, violeta, negro, marrón y la tolerancia.
+        </p>
+        <p>
+            Un valor como <strong>4,75 kΩ</strong> tiene tres cifras (475 × 10¹): no se puede escribir con
+            4 bandas, y la calculadora lo indica. Con 5 bandas queda amarillo, violeta, verde, marrón.
+        </p>
+
+        <h3>Valores comerciales: series E12 y E24 (IEC 60063)</h3>
+        <p>
+            Las resistencias no se fabrican en cualquier valor: siguen las series normalizadas de la norma
+            <strong>IEC 60063</strong>. Cada número se repite en todas las décadas (10 Ω, 100 Ω, 1 kΩ,
+            10 kΩ…). La E12 es la típica de ±10 % y la E24, de ±5 %; las de precisión usan E48, E96 y E192.
+        </p>
+        <div class="overflow-x-auto">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Serie</th>
+                        <th>Valores por década</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>E12</td>
+                        <td>10, 12, 15, 18, 22, 27, 33, 39, 47, 56, 68, 82</td>
+                    </tr>
+                    <tr>
+                        <td>E24</td>
+                        <td>10, 11, 12, 13, 15, 16, 18, 20, 22, 24, 27, 30, 33, 36, 39, 43, 47, 51, 56, 62, 68, 75, 82, 91</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+        <p>
+            Si el valor que necesita no está en la serie, la calculadora le muestra el valor normalizado
+            más cercano. Por ejemplo, para 5 kΩ el más cercano en E12 es 4,7 kΩ y en E24, 5,1 kΩ.
+        </p>
+
+        <h3>Resistencias en serie y en paralelo</h3>
+        <p class="text-center text-lg font-mono bg-black/[0.03] dark:bg-white/[0.05] p-3 rounded-lg">
+            Serie: R = R1 + R2 + … + Rn &nbsp;·&nbsp; Paralelo: 1/R = 1/R1 + 1/R2 + … + 1/Rn
+        </p>
+        <p>
+            <strong>Ejemplo con 100 Ω, 220 Ω y 330 Ω.</strong> En serie: 100 + 220 + 330 =
+            <strong>650 Ω</strong>. En paralelo:
+        </p>
+        <ol>
+            <li>1/100 = 0,010000; 1/220 = 0,004545; 1/330 = 0,003030.</li>
+            <li>Suma: 0,017576 S (siemens).</li>
+            <li>R = 1 / 0,017576 = <strong>56,9 Ω</strong>.</li>
+        </ol>
+        <p>
+            En paralelo el resultado siempre es menor que la resistencia más pequeña. Para dos resistencias
+            sirve el atajo <code>R = (R1 × R2) / (R1 + R2)</code>: 4,7 kΩ y 10 kΩ dan 47 / 14,7 =
+            3,2 kΩ. Dos resistencias iguales en paralelo dan la mitad de una. La calculadora acepta hasta 6
+            resistencias y usa los valores nominales, sin tolerancia.
+        </p>
+
+        <h3>Código de resistencias SMD</h3>
+        <p>
+            Las resistencias de montaje superficial (SMD) son demasiado pequeñas para llevar colores y
+            traen un código numérico:
+        </p>
+        <ul>
+            <li><strong>3 dígitos</strong>: dos cifras y el número de ceros. <code>103</code> = 10 × 10³ = 10 kΩ; <code>471</code> = 470 Ω.</li>
+            <li><strong>4 dígitos</strong>: tres cifras y el número de ceros. <code>1002</code> = 100 × 10² = 10 kΩ; <code>4701</code> = 4,7 kΩ.</li>
+            <li><strong>Con R</strong>: la R ocupa el lugar de la coma. <code>4R7</code> = 4,7 Ω; <code>R47</code> = 0,47 Ω.</li>
+            <li><strong>0 o 000</strong>: puente de 0 Ω (jumper).</li>
+        </ul>
+        <p>
+            Hay un tercer sistema, el <strong>EIA-96</strong> (dos números y una letra, como 01C), que usa
+            una tabla propia para resistencias del 1 %. Esta calculadora no lo decodifica: búsquelo en la
+            hoja de datos del fabricante.
+        </p>
+
+        <h3>Errores comunes</h3>
+        <ul>
+            <li><strong>Leer al revés</strong>: empiece por el extremo opuesto a la banda dorada o plateada. Si la primera banda le sale negra, gire la resistencia.</li>
+            <li><strong>Confundir la tercera banda</strong>: en una de 4 bandas la tercera es multiplicador; en una de 5 bandas es la tercera cifra. Cuente las bandas antes de leer.</li>
+            <li><strong>Confundir colores parecidos</strong>: marrón con rojo o naranja, y violeta con azul, sobre todo con poca luz o en resistencias calentadas. Si duda, mida con el multímetro en la escala de ohmios.</li>
+            <li><strong>Medir la resistencia en el circuito</strong>: las demás piezas conectadas en paralelo alteran la lectura. Desuelde al menos una pata y mida sin tensión.</li>
+            <li><strong>Olvidar la potencia</strong>: el código indica ohmios, no watts. El tamaño del cuerpo da la potencia (1/4 W, 1/2 W…); calcúlela con P = I² × R.</li>
+        </ul>
+        <p>
+            El código de colores sigue IEC 60062 y las series E12 y E24, IEC 60063. Los resultados son
+            referenciales: ante una pieza de precisión o con colores dudosos, confirme con el multímetro y
+            con la hoja de datos.
+        </p>
+    </div>
+
+    <div slot="faq">
+        <details class="mb-3 p-4 rounded-lg bg-black/[0.02] dark:bg-white/[0.03] border border-black/[0.05] dark:border-white/[0.06]">
+            <summary class="font-semibold cursor-pointer text-[var(--deep-text)] dark:text-white/90">
+                ¿Cómo se usa la calculadora de resistencias por colores?
+            </summary>
+            <p class="mt-3 text-black/70 dark:text-white/70 leading-relaxed">
+                Elija cuántas bandas tiene la resistencia (4, 5 o 6) y el color de cada una, empezando por el extremo opuesto a la banda dorada o plateada. La calculadora dibuja la resistencia y muestra el valor en Ω, kΩ o MΩ, la tolerancia y el rango mínimo–máximo. En «Valor → colores» hace lo contrario: escribe el valor y obtiene los colores.
+            </p>
+        </details>
+
+        <details class="mb-3 p-4 rounded-lg bg-black/[0.02] dark:bg-white/[0.03] border border-black/[0.05] dark:border-white/[0.06]">
+            <summary class="font-semibold cursor-pointer text-[var(--deep-text)] dark:text-white/90">
+                ¿Cómo se lee el código de colores de resistencias de 4 bandas?
+            </summary>
+            <p class="mt-3 text-black/70 dark:text-white/70 leading-relaxed">
+                Las dos primeras bandas son cifras, la tercera es el multiplicador y la cuarta la tolerancia. Marrón, negro, rojo, dorado: 1 y 0 → 10, × 100 = <strong>1 kΩ ±5 %</strong>, es decir entre 950 Ω y 1050 Ω.
+            </p>
+        </details>
+
+        <details class="mb-3 p-4 rounded-lg bg-black/[0.02] dark:bg-white/[0.03] border border-black/[0.05] dark:border-white/[0.06]">
+            <summary class="font-semibold cursor-pointer text-[var(--deep-text)] dark:text-white/90">
+                ¿Cómo se lee el código de colores de resistencias de 5 bandas?
+            </summary>
+            <p class="mt-3 text-black/70 dark:text-white/70 leading-relaxed">
+                Las tres primeras bandas son cifras, la cuarta el multiplicador y la quinta la tolerancia. Amarillo, violeta, negro, rojo, marrón: 4, 7, 0 → 470, × 100 = <strong>47 kΩ ±1 %</strong>. La diferencia con la de 4 bandas es la tercera cifra, que permite valores de precisión como 4,75 kΩ.
+            </p>
+        </details>
+
+        <details class="mb-3 p-4 rounded-lg bg-black/[0.02] dark:bg-white/[0.03] border border-black/[0.05] dark:border-white/[0.06]">
+            <summary class="font-semibold cursor-pointer text-[var(--deep-text)] dark:text-white/90">
+                ¿Qué indica la sexta banda de una resistencia?
+            </summary>
+            <p class="mt-3 text-black/70 dark:text-white/70 leading-relaxed">
+                El coeficiente de temperatura: cuánto cambia el valor por cada grado de temperatura, en partes por millón por kelvin (ppm/K). Según IEC 60062: negro = 250, marrón = 100, rojo = 50, naranja = 15, amarillo = 25, verde = 20, azul = 10, violeta = 5 y gris = 1 ppm/K. Una de 10 kΩ con 100 ppm/K varía hasta 1 Ω por °C.
+            </p>
+        </details>
+
+        <details class="mb-3 p-4 rounded-lg bg-black/[0.02] dark:bg-white/[0.03] border border-black/[0.05] dark:border-white/[0.06]">
+            <summary class="font-semibold cursor-pointer text-[var(--deep-text)] dark:text-white/90">
+                ¿Cómo se calculan resistencias en paralelo?
+            </summary>
+            <p class="mt-3 text-black/70 dark:text-white/70 leading-relaxed">
+                Sume los inversos y saque el inverso del total: <strong>R = 1 / (1/R1 + 1/R2 + …)</strong>. Para 100 Ω, 220 Ω y 330 Ω: 1 / (0,01 + 0,004545 + 0,00303) = <strong>56,9 Ω</strong>. Con dos resistencias puede usar (R1 × R2) / (R1 + R2). En serie, simplemente se suman: 650 Ω.
+            </p>
+        </details>
+
+        <details class="mb-3 p-4 rounded-lg bg-black/[0.02] dark:bg-white/[0.03] border border-black/[0.05] dark:border-white/[0.06]">
+            <summary class="font-semibold cursor-pointer text-[var(--deep-text)] dark:text-white/90">
+                ¿Cómo se lee una resistencia SMD?
+            </summary>
+            <p class="mt-3 text-black/70 dark:text-white/70 leading-relaxed">
+                Con 3 dígitos, los dos primeros son cifras y el último el número de ceros: 103 = 10 000 Ω = 10 kΩ. Con 4 dígitos, las cifras son tres: 1002 = 10 kΩ. La letra R marca la coma: 4R7 = 4,7 Ω. Un código de dos números y una letra (01C) es EIA-96 y requiere la tabla del fabricante.
+            </p>
+        </details>
+
+        <details class="mb-3 p-4 rounded-lg bg-black/[0.02] dark:bg-white/[0.03] border border-black/[0.05] dark:border-white/[0.06]">
+            <summary class="font-semibold cursor-pointer text-[var(--deep-text)] dark:text-white/90">
+                ¿De qué lado se empieza a leer una resistencia?
+            </summary>
+            <p class="mt-3 text-black/70 dark:text-white/70 leading-relaxed">
+                Del lado contrario a la banda de tolerancia, que suele ser dorada o plateada y estar algo más separada. La primera banda nunca es dorada ni plateada y casi nunca negra. Si no puede decidir, mida con el multímetro y compare con los dos sentidos posibles.
+            </p>
+        </details>
+
+        <details class="p-4 rounded-lg bg-black/[0.02] dark:bg-white/[0.03] border border-black/[0.05] dark:border-white/[0.06]">
+            <summary class="font-semibold cursor-pointer text-[var(--deep-text)] dark:text-white/90">
+                ¿Qué valores de resistencias se venden?
+            </summary>
+            <p class="mt-3 text-black/70 dark:text-white/70 leading-relaxed">
+                Los de las series normalizadas de IEC 60063. En la E12: 10, 12, 15, 18, 22, 27, 33, 39, 47, 56, 68 y 82, en cada década (por ejemplo 4,7 kΩ o 470 Ω). La E24 agrega 11, 13, 16, 20, 24, 30, 36, 43, 51, 62, 75 y 91. Si su valor no está, la calculadora muestra el más cercano.
+            </p>
+        </details>
+    </div>
+</ToolLayout>
