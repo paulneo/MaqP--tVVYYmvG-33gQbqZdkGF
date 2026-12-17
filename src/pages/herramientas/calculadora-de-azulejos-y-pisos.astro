@@ -1,0 +1,281 @@
+---
+import ToolLayout from '../../layouts/ToolLayout.astro'
+import CalculadoraAzulejos from '../../components/tools/CalculadoraAzulejos.svelte'
+---
+
+<ToolLayout slug="calculadora-de-azulejos-y-pisos">
+    <CalculadoraAzulejos slot="calculator" client:visible />
+
+    <div slot="explanation">
+        <h2>Cómo calcular cuántos azulejos y cajas de piso necesita</h2>
+        <p>
+            Para saber cuánto piso cerámico, porcelanato o azulejo comprar se necesitan tres datos: la
+            <strong>superficie</strong> a revestir en m², la <strong>medida de la pieza</strong> y los
+            <strong>m² que trae cada caja</strong>. A la superficie se le suma un porcentaje de
+            <strong>desperdicio</strong> por cortes, roturas y piezas de reserva, y el resultado se divide
+            entre el área de una pieza (piezas) o entre los m² por caja (cajas). La calculadora también
+            estima el adhesivo y la boquilla para juntas.
+        </p>
+        <p class="text-center text-lg font-mono bg-black/[0.03] dark:bg-white/[0.05] p-3 rounded-lg">
+            A' = A × (1 + d / 100) &nbsp;·&nbsp; piezas = A' / (l × w) &nbsp;·&nbsp; cajas = A' / m² por caja
+        </p>
+        <p>
+            Las piezas y las cajas se redondean siempre hacia arriba: no se compran 15,3 cajas, se compran
+            16. Las piezas se cuentan por área, sin restar el ancho de las juntas; como la junta agranda un
+            poco el módulo de cada pieza, contar así deja un margen pequeño a favor.
+        </p>
+
+        <h3>Variables</h3>
+        <ul>
+            <li><strong>A</strong> = superficie neta a revestir (m²)</li>
+            <li><strong>d</strong> = desperdicio (%)</li>
+            <li><strong>A'</strong> = superficie con desperdicio (m²)</li>
+            <li><strong>l, w</strong> = largo y ancho de la pieza (m para las piezas, mm para la boquilla)</li>
+            <li><strong>j</strong> = ancho de la junta (mm)</li>
+            <li><strong>p</strong> = profundidad de la junta, normalmente el espesor de la pieza (mm)</li>
+            <li><strong>ρ</strong> = densidad de la boquilla (kg/dm³)</li>
+        </ul>
+
+        <h3>Cómo saber cuántos m² de piso necesito</h3>
+        <p>
+            Mida el largo y el ancho del cuarto en metros y multiplíquelos: un cuarto de 4 × 5 m tiene
+            <strong>20 m²</strong>. Si el cuarto tiene forma de L o tiene entrantes, divídalo en
+            rectángulos, calcule cada uno y sume. Después agregue el desperdicio. Para muros (azulejo de
+            pared en baños y cocinas), multiplique el perímetro (o la suma de los muros) por la altura a
+            revestir y reste puertas y ventanas: un baño de 2,0 × 1,5 m tiene 7 m de perímetro; con 2,40 m
+            de altura son 16,8 m², y al restar una puerta de 0,70 × 2,00 m (1,40 m²) y una ventana de
+            0,60 × 0,60 m (0,36 m²) quedan <strong>15,04 m²</strong>.
+        </p>
+
+        <h3>Desperdicio según el acomodo</h3>
+        <div class="overflow-x-auto">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Acomodo</th>
+                        <th>Desperdicio típico</th>
+                        <th>Por qué</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td>Recto (junta corrida o trabada)</td><td>10 %</td><td>Solo se cortan las piezas de las orillas</td></tr>
+                    <tr><td>Diagonal (a 45°)</td><td>15 %</td><td>Todas las piezas del perímetro se cortan en triángulo</td></tr>
+                    <tr><td>Espiga o petatillo</td><td>15 %</td><td>Muchos cortes en las orillas y piezas alargadas</td></tr>
+                </tbody>
+            </table>
+        </div>
+        <p>
+            Estos porcentajes son <strong>práctica habitual de obra, no una norma</strong>. Súbalos en
+            cuartos pequeños o con muchos recortes (columnas, escaleras, muebles fijos), con piezas de gran
+            formato o si quiere guardar piezas de repuesto del mismo lote de color para reparaciones
+            futuras, ya que después puede ser difícil conseguir el mismo tono.
+        </p>
+
+        <h3>Cuántos m² tiene una caja de piso</h3>
+        <p>
+            Depende de la medida y del fabricante: el dato viene impreso en la etiqueta de la caja
+            (m² por caja y piezas por caja). Si la caja solo indica el número de piezas, multiplique
+            <strong>piezas × largo × ancho</strong> en metros. Algunos ejemplos de ese cálculo (la cantidad
+            de piezas por caja varía entre marcas; use siempre la de su caja):
+        </p>
+        <div class="overflow-x-auto">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Medida</th>
+                        <th>Área de una pieza</th>
+                        <th>Piezas por m²</th>
+                        <th>Ejemplo de caja</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td>20 × 30 cm</td><td>0,06 m²</td><td>16,67</td><td>25 piezas × 0,06 = 1,50 m²</td></tr>
+                    <tr><td>30 × 30 cm</td><td>0,09 m²</td><td>11,11</td><td>—</td></tr>
+                    <tr><td>33 × 33 cm</td><td>0,1089 m²</td><td>9,18</td><td>—</td></tr>
+                    <tr><td>45 × 45 cm</td><td>0,2025 m²</td><td>4,94</td><td>8 piezas × 0,2025 = 1,62 m²</td></tr>
+                    <tr><td>30 × 60 cm</td><td>0,18 m²</td><td>5,56</td><td>8 piezas × 0,18 = 1,44 m²</td></tr>
+                    <tr><td>60 × 60 cm</td><td>0,36 m²</td><td>2,78</td><td>4 piezas × 0,36 = 1,44 m²</td></tr>
+                    <tr><td>60 × 120 cm</td><td>0,72 m²</td><td>1,39</td><td>2 piezas × 0,72 = 1,44 m²</td></tr>
+                </tbody>
+            </table>
+        </div>
+        <p>
+            La medida comercial es nominal: una pieza «60 × 60» puede medir unos milímetros menos, y
+            solo las rectificadas tienen medidas exactas y uniformes. Por eso conviene usar los m² de la etiqueta y no recalcularlos.
+        </p>
+
+        <h3>Adhesivo (pegazulejo, argamasa)</h3>
+        <p>
+            El adhesivo cementoso para cerámica se llama <strong>pegazulejo</strong> en México (también se
+            busca como argamasa), pegamento para cerámica en Perú, pegante cerámico en Colombia, adhesivo
+            cerámico en Chile y cemento cola en España. Su consumo depende sobre todo del tamaño del diente de la llana, de lo
+            plana que esté la base y del tamaño de la pieza:
+        </p>
+        <p class="text-center text-lg font-mono bg-black/[0.03] dark:bg-white/[0.05] p-3 rounded-lg">
+            kg de adhesivo = A × rendimiento (kg/m²) &nbsp;·&nbsp; sacos = kg / peso del saco
+        </p>
+        <p>
+            Las fichas técnicas de los adhesivos cementosos suelen indicar consumos de entre
+            <strong>3 y 6 kg/m²</strong>: el extremo bajo con llana de diente pequeño y azulejo chico de
+            pared, el alto con llana de diente grande y piezas de piso grandes. En formatos grandes los
+            fabricantes suelen pedir <strong>doble encolado</strong> (adhesivo en la base y en el reverso
+            de la pieza), y entonces el consumo puede pasar de ese rango. La calculadora usa 5 kg/m² por
+            defecto: <strong>reemplácelo por el valor de la ficha técnica de su producto</strong> para la
+            llana que va a usar. El adhesivo se calcula sobre la superficie neta, sin desperdicio.
+        </p>
+        <p>
+            Los adhesivos cementosos se clasifican según la norma <strong>ISO 13007-1</strong> (equivalente
+            a la europea <strong>EN 12004</strong>): C1 es adhesivo normal y C2 mejorado (mayor
+            adherencia); las letras adicionales indican fraguado rápido (F), deslizamiento reducido (T),
+            tiempo abierto ampliado (E) y deformabilidad (S1, S2). Para porcelanato, piezas grandes,
+            fachadas o pisos con calefacción se suele pedir un C2, a menudo deformable.
+        </p>
+
+        <h3>Boquilla o fragüe: la fórmula de los fabricantes</h3>
+        <p>
+            El material para juntas se llama <strong>boquilla</strong> en México y Colombia, fragua en Perú,
+            fragüe en Chile, pastina en Argentina y lechada o mortero de juntas en España. Los fabricantes publican en sus fichas técnicas esta fórmula de consumo:
+        </p>
+        <p class="text-center text-lg font-mono bg-black/[0.03] dark:bg-white/[0.05] p-3 rounded-lg">
+            kg/m² = (l + w) / (l × w) × j × p × ρ
+        </p>
+        <p>
+            Con <strong>l, w, j y p en milímetros</strong> y ρ en kg/dm³ el resultado sale directamente en
+            kg/m². Sale del volumen de junta: cada pieza «se queda» con la mitad de su perímetro, es decir
+            (l + w) de junta; en un m² caben 10⁶ / (l × w) piezas, y 10⁶ mm³ son 1 dm³. La densidad de las
+            boquillas cementosas está entre <strong>1,6 y 1,8 kg/dm³</strong>; la calculadora usa 1,7. Las
+            boquillas se clasifican según <strong>ISO 13007-3</strong> (equivalente a EN 13888): CG1 y CG2
+            las cementosas, RG las de resina reactiva (epóxicas).
+        </p>
+        <div class="overflow-x-auto">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Medida de la pieza</th>
+                        <th>Boquilla con junta de 3 mm, 8 mm de profundidad, ρ = 1,7</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td>20 × 30 cm</td><td>0,340 kg/m²</td></tr>
+                    <tr><td>30 × 30 cm</td><td>0,272 kg/m²</td></tr>
+                    <tr><td>33 × 33 cm</td><td>0,247 kg/m²</td></tr>
+                    <tr><td>45 × 45 cm</td><td>0,181 kg/m²</td></tr>
+                    <tr><td>30 × 60 cm</td><td>0,204 kg/m²</td></tr>
+                    <tr><td>60 × 60 cm</td><td>0,136 kg/m²</td></tr>
+                    <tr><td>60 × 120 cm</td><td>0,102 kg/m²</td></tr>
+                </tbody>
+            </table>
+        </div>
+        <p>
+            Cuanto más chica la pieza, más metros de junta por m² y más boquilla. Duplicar el ancho de la
+            junta duplica el consumo. La fórmula da el volumen teórico de las juntas; agregue un margen
+            por el material que se queda en la llana de hule y en la esponja, o compre la bolsa entera
+            siguiente.
+        </p>
+
+        <h3>Ejemplo resuelto con los valores por defecto</h3>
+        <p>
+            <strong>Piso.</strong> Cuarto de <strong>4 × 5 m</strong>, loseta de <strong>60 × 60 cm</strong>,
+            acomodo recto con <strong>10 %</strong> de desperdicio, caja de <strong>1,44 m²</strong>.
+        </p>
+        <ol>
+            <li>Superficie: 4 × 5 = <strong>20 m²</strong>.</li>
+            <li>Con desperdicio: 20 × 1,10 = <strong>22 m²</strong>.</li>
+            <li>Piezas: 22 / (0,60 × 0,60) = 22 / 0,36 = 61,1 → <strong>62 piezas</strong> (contadas por área, sin restar juntas).</li>
+            <li>Cajas: 22 / 1,44 = 15,3 → <strong>16 cajas</strong>, es decir 16 × 1,44 = 23,04 m² comprados (64 piezas, 4 por caja).</li>
+            <li>Adhesivo: 20 m² × 5 kg/m² = 100 kg → 100 / 20 = <strong>5 sacos de 20 kg</strong>.</li>
+            <li>Boquilla con junta de 3 mm y 10 mm de profundidad: (600 + 600) / (600 × 600) × 3 × 10 × 1,7 = <strong>0,17 kg/m²</strong>; × 20 m² = 3,4 kg → <strong>1 bolsa de 5 kg</strong>.</li>
+        </ol>
+        <p>
+            Con acomodo diagonal (15 %): 20 × 1,15 = 23 m², 23 / 0,36 = 63,9 → 64 piezas y 23 / 1,44 =
+            15,97 → también 16 cajas, pero sin piezas de sobra.
+        </p>
+        <p>
+            <strong>Pared.</strong> El baño de 15,04 m² netos (ver arriba) con azulejo de
+            <strong>20 × 30 cm</strong>, 10 % de desperdicio y caja de 1,50 m²: 15,04 × 1,10 = 16,54 m²;
+            16,54 / 0,06 = 275,7 → <strong>276 piezas</strong>; 16,54 / 1,50 = 11,03 → <strong>12 cajas</strong>
+            (18 m²). Con 3,5 kg/m² de adhesivo: 15,04 × 3,5 = 52,6 kg → 3 sacos de 20 kg. Boquilla con junta
+            de 2 mm, 7 mm de profundidad y ρ = 1,6: (200 + 300) / (200 × 300) × 2 × 7 × 1,6 = 0,187 kg/m²;
+            × 15,04 = 2,8 kg → 1 bolsa de 5 kg.
+        </p>
+
+        <h3>Errores comunes</h3>
+        <ul>
+            <li><strong>Comprar los m² exactos</strong>: sin desperdicio faltarán piezas por los cortes, y una caja comprada después puede ser de otro lote de tono.</li>
+            <li><strong>Olvidar los zoclos</strong> (rodapiés): si los hará con la misma loseta, sume su superficie (perímetro × altura del zoclo).</li>
+            <li><strong>Calcular piezas con la medida nominal</strong> cuando la caja ya trae los m²: use la etiqueta.</li>
+            <li><strong>Usar un rendimiento de adhesivo genérico</strong>: cambia mucho con la llana y la base; use el de la ficha técnica.</li>
+            <li><strong>Restar puertas y ventanas en el piso</strong>: en el piso no se restan; en el muro sí, y sume las mochetas (jambas) si también las va a revestir.</li>
+        </ul>
+        <p>
+            Los resultados son una estimación para comprar material. Las juntas, la llana, la preparación
+            de la base y el adhesivo adecuado los indica el fabricante de la pieza y del adhesivo, cuyas
+            instrucciones prevalecen.
+        </p>
+    </div>
+
+    <div slot="faq">
+        <details class="mb-3 p-4 rounded-lg bg-black/[0.02] dark:bg-white/[0.03] border border-black/[0.05] dark:border-white/[0.06]">
+            <summary class="font-semibold cursor-pointer text-[var(--deep-text)] dark:text-white/90">
+                ¿Cómo se calculan los azulejos por m²?
+            </summary>
+            <p class="mt-3 text-black/70 dark:text-white/70 leading-relaxed">
+                Divida 1 m² entre el área de una pieza en m²: un azulejo de 30 × 30 cm mide 0,09 m², así que caben <strong>1 / 0,09 = 11,11 piezas por m²</strong>; uno de 60 × 60 cm, 2,78 piezas por m². Multiplique por la superficie con desperdicio y redondee hacia arriba.
+            </p>
+        </details>
+
+        <details class="mb-3 p-4 rounded-lg bg-black/[0.02] dark:bg-white/[0.03] border border-black/[0.05] dark:border-white/[0.06]">
+            <summary class="font-semibold cursor-pointer text-[var(--deep-text)] dark:text-white/90">
+                ¿Cómo calculo el azulejo para una pared?
+            </summary>
+            <p class="mt-3 text-black/70 dark:text-white/70 leading-relaxed">
+                Multiplique el largo de los muros (o el perímetro del cuarto) por la altura que va a revestir y reste puertas y ventanas. Un baño de 2,0 × 1,5 m con 2,40 m de altura: 7 × 2,40 = 16,8 m², menos 1,76 m² de puerta y ventana = 15,04 m². Agregue el desperdicio y divida entre los m² por caja.
+            </p>
+        </details>
+
+        <details class="mb-3 p-4 rounded-lg bg-black/[0.02] dark:bg-white/[0.03] border border-black/[0.05] dark:border-white/[0.06]">
+            <summary class="font-semibold cursor-pointer text-[var(--deep-text)] dark:text-white/90">
+                ¿Cuántas cajas de piso cerámico necesito para 20 m²?
+            </summary>
+            <p class="mt-3 text-black/70 dark:text-white/70 leading-relaxed">
+                Con cajas de 1,44 m² (por ejemplo, 4 piezas de 60 × 60 cm) y 10 % de desperdicio: 20 × 1,10 = 22 m², y 22 / 1,44 = 15,3 → <strong>16 cajas</strong>. Si coloca en diagonal, use 15 % de desperdicio: 23 / 1,44 = 15,97, también 16 cajas pero sin margen.
+            </p>
+        </details>
+
+        <details class="mb-3 p-4 rounded-lg bg-black/[0.02] dark:bg-white/[0.03] border border-black/[0.05] dark:border-white/[0.06]">
+            <summary class="font-semibold cursor-pointer text-[var(--deep-text)] dark:text-white/90">
+                ¿Cuántos m² tiene una caja de piso?
+            </summary>
+            <p class="mt-3 text-black/70 dark:text-white/70 leading-relaxed">
+                No hay una medida fija: viene impresa en la etiqueta y depende de la medida de la pieza y del fabricante. Si la caja solo indica piezas, calcule <strong>piezas × largo × ancho</strong> en metros: 4 piezas de 60 × 60 cm son 4 × 0,36 = 1,44 m².
+            </p>
+        </details>
+
+        <details class="mb-3 p-4 rounded-lg bg-black/[0.02] dark:bg-white/[0.03] border border-black/[0.05] dark:border-white/[0.06]">
+            <summary class="font-semibold cursor-pointer text-[var(--deep-text)] dark:text-white/90">
+                ¿Cuánta argamasa o pegazulejo se necesita para piso cerámico?
+            </summary>
+            <p class="mt-3 text-black/70 dark:text-white/70 leading-relaxed">
+                Multiplique la superficie por el rendimiento de la ficha técnica del producto, que suele estar entre 3 y 6 kg/m² según la llana y la pieza. Para 20 m² a 5 kg/m² son 100 kg: <strong>5 sacos de 20 kg</strong>. En piezas grandes con doble encolado el consumo es mayor.
+            </p>
+        </details>
+
+        <details class="mb-3 p-4 rounded-lg bg-black/[0.02] dark:bg-white/[0.03] border border-black/[0.05] dark:border-white/[0.06]">
+            <summary class="font-semibold cursor-pointer text-[var(--deep-text)] dark:text-white/90">
+                ¿Cuánta boquilla necesito por m²?
+            </summary>
+            <p class="mt-3 text-black/70 dark:text-white/70 leading-relaxed">
+                Use la fórmula de los fabricantes: <strong>(l + w) / (l × w) × junta × profundidad × densidad</strong>, todo en mm y la densidad en kg/dm³. Para loseta de 60 × 60 cm, junta de 3 mm y 10 mm de profundidad: 1200 / 360 000 × 3 × 10 × 1,7 = 0,17 kg/m². Con piezas chicas o juntas anchas el consumo sube.
+            </p>
+        </details>
+
+        <details class="p-4 rounded-lg bg-black/[0.02] dark:bg-white/[0.03] border border-black/[0.05] dark:border-white/[0.06]">
+            <summary class="font-semibold cursor-pointer text-[var(--deep-text)] dark:text-white/90">
+                ¿Qué porcentaje de desperdicio se considera en pisos?
+            </summary>
+            <p class="mt-3 text-black/70 dark:text-white/70 leading-relaxed">
+                Como práctica habitual, alrededor de <strong>10 % en colocación recta</strong> y <strong>15 % en diagonal o espiga</strong>. No es una norma: aumente el porcentaje en cuartos pequeños, con muchos recortes o con piezas grandes, y guarde algunas piezas de reserva del mismo lote.
+            </p>
+        </details>
+    </div>
+</ToolLayout>
