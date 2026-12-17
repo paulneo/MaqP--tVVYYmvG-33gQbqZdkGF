@@ -1,0 +1,262 @@
+---
+import ToolLayout from '../../layouts/ToolLayout.astro'
+import CalculadoraBtu from '../../components/tools/CalculadoraBtu.svelte'
+---
+
+<ToolLayout slug="calculadora-btu-aire-acondicionado">
+    <CalculadoraBtu slot="calculator" client:visible />
+
+    <div slot="explanation">
+        <h2>Cómo se calculan los BTU de un aire acondicionado</h2>
+        <p>
+            La capacidad de un aire acondicionado se expresa en <strong>BTU por hora</strong> (BTU/h): la
+            cantidad de calor que el equipo puede sacar de la habitación en una hora. Esta calculadora usa
+            la <strong>tabla de dimensionamiento de ENERGY STAR</strong> (programa de la Agencia de
+            Protección Ambiental de EE. UU.), que asigna una capacidad a cada rango de superficie, y
+            después aplica los cuatro ajustes que publica el mismo programa: sombra, sol, personas y
+            cocina.
+        </p>
+        <p class="text-center text-lg font-mono bg-black/[0.03] dark:bg-white/[0.05] p-3 rounded-lg">
+            BTU/h = tabla(A) × f<sub>sol</sub> + 600 × (P − 2) + 4.000 <sub>(cocina)</sub>
+        </p>
+        <p>
+            La tabla está en pies cuadrados, así que primero se convierte la superficie:
+            <code>A (ft²) = A (m²) × 10,7639</code>, porque un pie mide exactamente 0,3048 m y
+            1 / 0,3048² = 10,7639.
+        </p>
+
+        <h3>Variables</h3>
+        <ul>
+            <li><strong>A</strong> = superficie del piso de la habitación (m² o ft²)</li>
+            <li><strong>tabla(A)</strong> = capacidad de la fila de ENERGY STAR que contiene esa superficie (BTU/h)</li>
+            <li><strong>f<sub>sol</sub></strong> = 0,90 si la habitación está muy sombreada, 1,10 si es muy soleada, 1 en los demás casos</li>
+            <li><strong>P</strong> = personas que ocupan la habitación de forma habitual (el ajuste solo se aplica si P es mayor que 2)</li>
+            <li><strong>4.000 BTU/h</strong> = ajuste si la habitación es una cocina</li>
+        </ul>
+
+        <h3>Tabla de ENERGY STAR: superficie y BTU/h</h3>
+        <p>
+            Valores de la tabla de dimensionamiento para aires acondicionados de habitación publicada por
+            ENERGY STAR (energystar.gov). Las superficies en m² son la conversión de los pies cuadrados
+            de la tabla, redondeada a dos decimales. Cada fila va desde su límite inferior hasta, sin
+            incluirlo, el límite inferior de la siguiente.
+        </p>
+        <div class="overflow-x-auto">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Superficie (ft²)</th>
+                        <th>Superficie (m²)</th>
+                        <th>Capacidad (BTU/h)</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td>100 a 150</td><td>9,29 a 13,94</td><td>5.000</td></tr>
+                    <tr><td>150 a 250</td><td>13,94 a 23,23</td><td>6.000</td></tr>
+                    <tr><td>250 a 300</td><td>23,23 a 27,87</td><td>7.000</td></tr>
+                    <tr><td>300 a 350</td><td>27,87 a 32,52</td><td>8.000</td></tr>
+                    <tr><td>350 a 400</td><td>32,52 a 37,16</td><td>9.000</td></tr>
+                    <tr><td>400 a 450</td><td>37,16 a 41,81</td><td>10.000</td></tr>
+                    <tr><td>450 a 550</td><td>41,81 a 51,10</td><td>12.000</td></tr>
+                    <tr><td>550 a 700</td><td>51,10 a 65,03</td><td>14.000</td></tr>
+                    <tr><td>700 a 1.000</td><td>65,03 a 92,90</td><td>18.000</td></tr>
+                    <tr><td>1.000 a 1.200</td><td>92,90 a 111,48</td><td>21.000</td></tr>
+                    <tr><td>1.200 a 1.400</td><td>111,48 a 130,06</td><td>23.000</td></tr>
+                    <tr><td>1.400 a 1.500</td><td>130,06 a 139,35</td><td>24.000</td></tr>
+                    <tr><td>1.500 a 2.000</td><td>139,35 a 185,81</td><td>30.000</td></tr>
+                    <tr><td>2.000 a 2.500</td><td>185,81 a 232,26</td><td>34.000</td></tr>
+                </tbody>
+            </table>
+        </div>
+        <p>
+            La tabla no da valores por debajo de 100 ft² (9,3 m²) ni por encima de 2.500 ft² (232 m²);
+            fuera de ese rango la calculadora muestra un aviso en lugar de inventar un número. Para
+            espacios más grandes hace falta un cálculo de carga térmica completo o dividir el área en
+            zonas con varios equipos.
+        </p>
+
+        <h3>Ajustes de ENERGY STAR y en qué orden se aplican</h3>
+        <ul>
+            <li><strong>Habitación muy sombreada:</strong> reducir la capacidad un 10 %.</li>
+            <li><strong>Habitación muy soleada:</strong> aumentar la capacidad un 10 %.</li>
+            <li><strong>Más de dos personas</strong> de forma habitual: sumar 600 BTU/h por cada persona adicional.</li>
+            <li><strong>Cocina:</strong> sumar 4.000 BTU/h.</li>
+        </ul>
+        <p>
+            ENERGY STAR no indica el orden. Esta calculadora aplica <strong>primero el porcentaje</strong>
+            de sol o sombra al valor de la tabla y <strong>después suma</strong> las cargas fijas de
+            personas y cocina. La razón: el sol cambia el calor que entra por muros y ventanas, que es lo
+            que representa el valor por superficie de la tabla, mientras que el calor de las personas y
+            de la estufa no aumenta porque la habitación sea soleada. Aplicar el 10 % también sobre esas
+            cargas fijas daría un resultado algo mayor (vea el ejemplo 2).
+        </p>
+
+        <h3>Ejemplos resueltos</h3>
+        <p>
+            <strong>Ejemplo 1 (valores por defecto).</strong> Una recámara de 5 m × 4 m = <strong>20 m²</strong>,
+            con sol normal y dos personas.
+        </p>
+        <ol>
+            <li>Conversión: 20 × 10,7639 = <strong>215,3 ft²</strong>.</li>
+            <li>Fila de la tabla: 150 a 250 ft² → <strong>6.000 BTU/h</strong>.</li>
+            <li>Sin ajustes de sol, personas ni cocina: <strong>6.000 BTU/h</strong>.</li>
+            <li>Toneladas: 6.000 / 12.000 = <strong>0,5 TR</strong>. Potencia térmica: 6.000 × 0,29307 = 1.758 W = <strong>1,76 kW</strong>.</li>
+            <li>Minisplit sugerido: el tamaño común igual o mayor es <strong>9.000 BTU/h</strong>.</li>
+        </ol>
+        <p>
+            <strong>Ejemplo 2.</strong> La misma habitación, <strong>muy soleada</strong> y con
+            <strong>4 personas</strong>.
+        </p>
+        <ol>
+            <li>Valor de la tabla: 6.000 BTU/h.</li>
+            <li>Sol: 6.000 × 1,10 = <strong>6.600 BTU/h</strong>.</li>
+            <li>Personas: 4 − 2 = 2 adicionales × 600 = <strong>+ 1.200 BTU/h</strong>.</li>
+            <li>Total: 6.600 + 1.200 = <strong>7.800 BTU/h</strong> = 0,65 TR = 2,29 kW térmicos. Minisplit sugerido: 9.000 BTU/h.</li>
+        </ol>
+        <p>
+            Con el orden inverso (sumar las personas y después el 10 %) saldría (6.000 + 1.200) × 1,10 =
+            7.920 BTU/h. La diferencia es pequeña y no cambia el equipo recomendado.
+        </p>
+        <p>
+            <strong>Ejemplo 3 (cocina).</strong> Una cocina de 15 m² = 161,5 ft² → 6.000 BTU/h + 4.000 =
+            <strong>10.000 BTU/h</strong>, que lleva a un minisplit de 12.000 BTU/h (1 TR).
+        </p>
+
+        <h3>BTU por m³ y techos altos</h3>
+        <p>
+            La tabla de ENERGY STAR se basa en la superficie del piso, no en el volumen, y el propio
+            programa indica que sus capacidades están <strong>calculadas para un techo de 8 pies</strong>
+            (2,44 m), la altura habitual de una vivienda en EE. UU. Si usted conoce el volumen de la
+            habitación en m³, la calculadora lo divide entre la altura del techo para obtener la
+            superficie: 60 m³ con 2,5 m de altura son 24 m² (258,3 ft²), que caen en la fila de
+            7.000 BTU/h.
+        </p>
+        <p>
+            Para techos más altos ENERGY STAR sugiere un equipo más capaz, pero no publica un factor. Si
+            marca la casilla de techo alto, la calculadora hace una <strong>aproximación propia,
+            proporcional a la altura</strong>: multiplica el valor de la tabla por altura / 2,44. Para
+            20 m² con techo de 3 m: 6.000 × 3 / 2,4384 = 6.000 × 1,230 = <strong>7.382 BTU/h</strong>.
+            Supone que la carga crece en proporción al volumen de aire, lo que no siempre es cierto:
+            úsela como orientación, no como dato de la norma. Con techos más bajos que 2,44 m no se
+            reduce la capacidad.
+        </p>
+
+        <h3>BTU por pies cuadrados</h3>
+        <p>
+            Si sus planos están en pies cuadrados, elija «ft²» en la unidad y la tabla se aplica sin
+            conversión: 400 ft² (37,2 m²) caen en la fila de 400 a 450 ft² y necesitan
+            <strong>10.000 BTU/h</strong>.
+        </p>
+
+        <h3>Toneladas de refrigeración, kW y tamaño del minisplit</h3>
+        <p>
+            Una <strong>tonelada de refrigeración</strong> (TR) son 12.000 BTU/h: el calor necesario para
+            derretir una tonelada corta de hielo en 24 horas. Para pasar a kilovatios térmicos se usa
+            1 BTU/h = 0,29307 W. Esos kW son de frío, no el consumo eléctrico del equipo, que es varias
+            veces menor y depende de su eficiencia.
+        </p>
+        <div class="overflow-x-auto">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Minisplit (BTU/h)</th>
+                        <th>Toneladas (TR)</th>
+                        <th>kW térmicos</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td>9.000</td><td>0,75</td><td>2,64</td></tr>
+                    <tr><td>12.000</td><td>1</td><td>3,52</td></tr>
+                    <tr><td>18.000</td><td>1,5</td><td>5,28</td></tr>
+                    <tr><td>24.000</td><td>2</td><td>7,03</td></tr>
+                    <tr><td>36.000</td><td>3</td><td>10,55</td></tr>
+                </tbody>
+            </table>
+        </div>
+        <p>
+            La calculadora sugiere el tamaño común igual o inmediatamente mayor que el resultado. En
+            México se dice «minisplit»; en Perú, Chile, Colombia y España es más común «split» o «equipo
+            dividido». La tabla de ENERGY STAR se publica para aires acondicionados de habitación (de
+            ventana o portátiles), y se usa como referencia para un minisplit que enfría una sola
+            habitación.
+        </p>
+
+        <h3>Limitaciones</h3>
+        <ul>
+            <li><strong>No hay ajuste por clima.</strong> ENERGY STAR no publica un factor para zonas muy calurosas. En la costa, el norte de México o lugares con más de 40 °C conviene confirmar el tamaño con un instalador.</li>
+            <li><strong>Una habitación a la vez.</strong> Para varias habitaciones calcule cada una por separado; una casa completa necesita un cálculo de carga térmica.</li>
+            <li><strong>No sobredimensione.</strong> Un equipo demasiado grande enfría muy rápido, se apaga antes de quitar la humedad y deja el ambiente frío pero húmedo.</li>
+            <li><strong>Ventanas grandes, techos sin aislamiento o equipos que generan calor</strong> (computadoras, hornos) pueden pedir más capacidad de la que da la tabla.</li>
+        </ul>
+        <p>
+            Los resultados son referenciales y sirven para elegir un equipo doméstico. Para locales
+            comerciales, espacios grandes o climas extremos, el cálculo debe hacerlo un especialista en
+            climatización.
+        </p>
+    </div>
+
+    <div slot="faq">
+        <details class="mb-3 p-4 rounded-lg bg-black/[0.02] dark:bg-white/[0.03] border border-black/[0.05] dark:border-white/[0.06]">
+            <summary class="font-semibold cursor-pointer text-[var(--deep-text)] dark:text-white/90">
+                ¿Cuántos BTU necesito por metro cuadrado?
+            </summary>
+            <p class="mt-3 text-black/70 dark:text-white/70 leading-relaxed">
+                La tabla de ENERGY STAR no usa un valor fijo por m²: asigna una capacidad a cada rango de superficie. Por ejemplo, de 13,9 a 23,2 m² corresponden <strong>6.000 BTU/h</strong>, y de 41,8 a 51,1 m², 12.000 BTU/h. Para 20 m² con sol normal y dos personas el resultado es 6.000 BTU/h; después se ajusta por sol, sombra, personas y cocina.
+            </p>
+        </details>
+
+        <details class="mb-3 p-4 rounded-lg bg-black/[0.02] dark:bg-white/[0.03] border border-black/[0.05] dark:border-white/[0.06]">
+            <summary class="font-semibold cursor-pointer text-[var(--deep-text)] dark:text-white/90">
+                ¿Cómo calculo los BTU por metro cúbico?
+            </summary>
+            <p class="mt-3 text-black/70 dark:text-white/70 leading-relaxed">
+                Divida el volumen entre la altura del techo para obtener la superficie y use la tabla: 60 m³ con 2,5 m de altura son 24 m², que piden <strong>7.000 BTU/h</strong>. La tabla de ENERGY STAR supone un techo de 8 pies (2,44 m). Para techos más altos no da un factor; la calculadora ofrece una aproximación proporcional a la altura, marcada como tal.
+            </p>
+        </details>
+
+        <details class="mb-3 p-4 rounded-lg bg-black/[0.02] dark:bg-white/[0.03] border border-black/[0.05] dark:border-white/[0.06]">
+            <summary class="font-semibold cursor-pointer text-[var(--deep-text)] dark:text-white/90">
+                ¿Cómo se calculan los BTU por pies cuadrados?
+            </summary>
+            <p class="mt-3 text-black/70 dark:text-white/70 leading-relaxed">
+                Busque la superficie en la tabla de ENERGY STAR, que está en pies cuadrados: de 150 a 250 ft² son 6.000 BTU/h, de 400 a 450 ft² son 10.000 BTU/h. Para pasar de m² a ft² multiplique por <strong>10,7639</strong>; para pasar de ft² a m², divida.
+            </p>
+        </details>
+
+        <details class="mb-3 p-4 rounded-lg bg-black/[0.02] dark:bg-white/[0.03] border border-black/[0.05] dark:border-white/[0.06]">
+            <summary class="font-semibold cursor-pointer text-[var(--deep-text)] dark:text-white/90">
+                ¿De cuántos BTU debe ser mi minisplit?
+            </summary>
+            <p class="mt-3 text-black/70 dark:text-white/70 leading-relaxed">
+                Calcule los BTU/h de la habitación y elija el tamaño comercial igual o inmediatamente mayor: 9.000, 12.000, 18.000, 24.000 o 36.000 BTU/h. Una recámara de 20 m² muy soleada con 4 personas necesita 7.800 BTU/h, así que basta un minisplit de <strong>9.000 BTU/h</strong>. No elija uno mucho más grande: deshumidifica peor.
+            </p>
+        </details>
+
+        <details class="mb-3 p-4 rounded-lg bg-black/[0.02] dark:bg-white/[0.03] border border-black/[0.05] dark:border-white/[0.06]">
+            <summary class="font-semibold cursor-pointer text-[var(--deep-text)] dark:text-white/90">
+                ¿Cuántos BTU tiene una tonelada de refrigeración?
+            </summary>
+            <p class="mt-3 text-black/70 dark:text-white/70 leading-relaxed">
+                <strong>12.000 BTU/h.</strong> Para pasar de BTU/h a toneladas divida entre 12.000: un minisplit de 18.000 BTU/h es de 1,5 TR y uno de 24.000 BTU/h, de 2 TR. En kilovatios térmicos, una tonelada equivale a 12.000 × 0,29307 = 3,52 kW.
+            </p>
+        </details>
+
+        <details class="mb-3 p-4 rounded-lg bg-black/[0.02] dark:bg-white/[0.03] border border-black/[0.05] dark:border-white/[0.06]">
+            <summary class="font-semibold cursor-pointer text-[var(--deep-text)] dark:text-white/90">
+                ¿Cuánto aumentan los BTU por persona, por sol o en una cocina?
+            </summary>
+            <p class="mt-3 text-black/70 dark:text-white/70 leading-relaxed">
+                Según ENERGY STAR: <strong>+600 BTU/h</strong> por cada persona a partir de la tercera, <strong>+10 %</strong> si la habitación es muy soleada, <strong>−10 %</strong> si está muy sombreada y <strong>+4.000 BTU/h</strong> en una cocina. Esta calculadora aplica primero el porcentaje y después suma personas y cocina.
+            </p>
+        </details>
+
+        <details class="p-4 rounded-lg bg-black/[0.02] dark:bg-white/[0.03] border border-black/[0.05] dark:border-white/[0.06]">
+            <summary class="font-semibold cursor-pointer text-[var(--deep-text)] dark:text-white/90">
+                ¿Los kW del resultado son lo que consume el aire acondicionado?
+            </summary>
+            <p class="mt-3 text-black/70 dark:text-white/70 leading-relaxed">
+                No. Son kilovatios <strong>térmicos</strong>: el calor que el equipo saca de la habitación. El consumo eléctrico es varias veces menor y depende de la eficiencia del equipo, que aparece en su etiqueta.
+            </p>
+        </details>
+    </div>
+</ToolLayout>
