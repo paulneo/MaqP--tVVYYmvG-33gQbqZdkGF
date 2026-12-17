@@ -1,0 +1,271 @@
+---
+import ToolLayout from '../../layouts/ToolLayout.astro'
+import CalculadoraPanelesSolares from '../../components/tools/CalculadoraPanelesSolares.svelte'
+---
+
+<ToolLayout slug="calculadora-paneles-solares">
+    <CalculadoraPanelesSolares slot="calculator" client:visible />
+
+    <div slot="explanation">
+        <h2>Cómo se calcula cuántos paneles solares necesita</h2>
+        <p>
+            Un sistema solar fotovoltaico se dimensiona a partir de la energía que usted consume, no de
+            la potencia de sus aparatos. La calculadora toma el consumo de su recibo de luz en kWh, lo
+            pasa a consumo diario y lo divide entre la energía que produce cada kWp de paneles en su
+            ubicación. Así obtiene el tamaño del sistema en kWp, el número de paneles, la producción
+            estimada, el área de techo y el tamaño del inversor. Si activa la opción de baterías, también
+            calcula el banco para un sistema aislado o con respaldo.
+        </p>
+        <p class="text-center text-lg font-mono bg-black/[0.03] dark:bg-white/[0.05] p-3 rounded-lg">
+            P (kWp) = E<sub>día</sub> × % cubierto / (HSP × PR) &nbsp;·&nbsp; N = P × 1000 / W<sub>p</sub> (hacia arriba)
+        </p>
+        <p>
+            Con el número de paneles ya redondeado se calcula lo que el sistema produce de verdad:
+            <code>E<sub>prod</sub> = N × W<sub>p</sub> / 1000 × HSP × PR</code> en kWh por día, que se
+            multiplica por 30 para el mes y por 365 para el año. Como los paneles se redondean hacia
+            arriba, la producción casi siempre supera un poco el consumo que se quería cubrir.
+        </p>
+
+        <h3>Variables</h3>
+        <ul>
+            <li><strong>E<sub>día</sub></strong> = consumo diario en kWh. Recibo mensual ÷ 30; recibo bimestral de CFE ÷ 2 ÷ 30</li>
+            <li><strong>% cubierto</strong> = parte del consumo que quiere producir con los paneles (100 % = todo)</li>
+            <li><strong>HSP</strong> = horas solares pico de su ubicación, en h/día (equivalen a kWh/m² por día)</li>
+            <li><strong>PR</strong> = rendimiento del sistema o <em>performance ratio</em>, entre 0 y 1</li>
+            <li><strong>W<sub>p</sub></strong> = potencia pico de cada panel en watts, según su ficha técnica</li>
+            <li><strong>N</strong> = número de paneles, siempre redondeado hacia arriba</li>
+        </ul>
+
+        <h3>Horas solares pico (HSP): el dato que depende de su ciudad</h3>
+        <p>
+            Las horas solares pico son la energía solar que recibe al día un metro cuadrado de panel,
+            expresada como horas equivalentes a 1 000 W/m², la irradiancia de las condiciones estándar
+            de prueba (STC) con las que se mide la potencia de un panel según IEC 60904-3. Si un lugar
+            recibe 5,5 kWh/m² al día, tiene 5,5 HSP. No son las horas de luz del día: un día de 12 horas
+            de sol puede dar 5 o 6 HSP, porque en la mañana y en la tarde el sol es débil.
+        </p>
+        <p>
+            La calculadora usa <strong>5,0 HSP por defecto</strong>, pero <strong>debe reemplazarlo por
+            el valor de su ciudad</strong>: cambia entre regiones y entre meses, y es el dato que más
+            pesa en el resultado. Puede consultarlo gratis en tres bases de datos públicas:
+        </p>
+        <ul>
+            <li><strong>NASA POWER</strong> (power.larc.nasa.gov): irradiación diaria por coordenadas, promedios mensuales y anuales.</li>
+            <li><strong>NREL</strong>, National Renewable Energy Laboratory de EE. UU., con su base NSRDB (nsrdb.nrel.gov), que cubre el continente americano.</li>
+            <li><strong>Global Solar Atlas</strong> (globalsolaratlas.info), del Grupo Banco Mundial: mapa mundial con la irradiación de cualquier punto.</li>
+        </ul>
+        <p>
+            Busque la irradiación en <strong>kWh/m² por día</strong>: ese número son las HSP. Si la
+            fuente la da por año, divídala entre 365. La irradiación sobre plano inclinado (GTI) es la
+            más adecuada para paneles con inclinación; la horizontal (GHI) suele quedar del lado
+            conservador para paneles orientados hacia el ecuador. Para un sistema conectado a la red use
+            el promedio anual; para uno aislado, el mes con menos sol.
+        </p>
+
+        <h3>Rendimiento del sistema (PR): por qué 0,80</h3>
+        <p>
+            Un panel de 550 W solo entrega 550 W en las condiciones de laboratorio. En el techo pierde
+            energía por la temperatura de las celdas (el calor baja su tensión), la suciedad, las
+            sombras parciales, las diferencias entre paneles, los cables y la conversión del inversor.
+            El <strong>performance ratio</strong>, definido en la norma IEC 61724-1, agrupa todas esas
+            pérdidas en un solo número: la energía real dividida entre la que darían los paneles a su
+            potencia nominal con la misma irradiación.
+        </p>
+        <p>
+            Para sistemas residenciales bien instalados se suele usar un PR entre <strong>0,75 y
+            0,85</strong>. Use 0,75 en climas muy calurosos, con polvo o con algo de sombra; 0,85 en
+            climas templados con paneles limpios, bien ventilados y sin sombras. La calculadora parte de
+            0,80, un valor intermedio.
+        </p>
+
+        <h3>Ejemplo resuelto con los valores por defecto</h3>
+        <p>
+            Un recibo de CFE marca <strong>500 kWh en el bimestre</strong>. Se quiere cubrir el 100 % con
+            paneles de <strong>550 W</strong>, en un lugar con <strong>5,0 HSP</strong> y PR de
+            <strong>0,80</strong>.
+        </p>
+        <ol>
+            <li>Consumo mensual: 500 ÷ 2 = <strong>250 kWh/mes</strong>. Consumo diario: 250 ÷ 30 = <strong>8,33 kWh/día</strong>.</li>
+            <li>Tamaño del sistema: 8,33 ÷ (5,0 × 0,80) = 8,33 ÷ 4,0 = <strong>2,083 kWp</strong>.</li>
+            <li>Paneles: 2 083 W ÷ 550 W = 3,79, que se redondea a <strong>4 paneles</strong> (2,2 kWp instalados).</li>
+            <li>Producción: 2,2 × 5,0 × 0,80 = 8,8 kWh/día, es decir <strong>264 kWh/mes</strong> (528 por bimestre) y <strong>3 212 kWh/año</strong>. Cubre el 106 % del consumo.</li>
+            <li>Área: 4 × 2,6 m² = 10,4 m² de paneles; con el factor de separación de 1,2, unos <strong>12,5 m² de techo</strong>.</li>
+            <li>Inversor: con 2,2 kWp y una relación CC/CA entre 1,0 y 1,3, un inversor de red de 1,69 a 2,2 kW; lo habitual es elegir el modelo comercial más cercano a <strong>2 kW</strong>.</li>
+        </ol>
+        <p>
+            Si el mismo recibo corresponde a un lugar con <strong>5,5 HSP</strong>, el sistema baja a
+            8,33 ÷ (5,5 × 0,80) = 8,33 ÷ 4,4 = <strong>1,894 kWp</strong>; 1 894 ÷ 550 = 3,44, que sigue
+            siendo <strong>4 paneles</strong>, con una producción de 2,2 × 5,5 × 0,80 = 9,68 kWh/día
+            (290 kWh/mes).
+        </p>
+
+        <h3>Tabla: paneles según el consumo bimestral</h3>
+        <p>
+            Calculada con la misma fórmula, para 5,0 HSP, PR 0,80, paneles de 550 W y 100 % del consumo.
+            Con otras HSP los valores cambian: úsela solo como orientación y calcule su caso arriba.
+        </p>
+        <div class="overflow-x-auto">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Consumo (kWh/bimestre)</th>
+                        <th>Sistema mínimo (kWp)</th>
+                        <th>Paneles de 550 W</th>
+                        <th>Producción (kWh/bimestre)</th>
+                        <th>Techo aprox. (m²)</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td>300</td><td>1,25</td><td>3 (2,27)</td><td>396</td><td>9,4</td></tr>
+                    <tr><td>500</td><td>2,08</td><td>4 (3,79)</td><td>528</td><td>12,5</td></tr>
+                    <tr><td>750</td><td>3,13</td><td>6 (5,68)</td><td>792</td><td>18,7</td></tr>
+                    <tr><td>1 000</td><td>4,17</td><td>8 (7,58)</td><td>1 056</td><td>25,0</td></tr>
+                    <tr><td>1 500</td><td>6,25</td><td>12 (11,36)</td><td>1 584</td><td>37,4</td></tr>
+                    <tr><td>2 000</td><td>8,33</td><td>16 (15,15)</td><td>2 112</td><td>49,9</td></tr>
+                </tbody>
+            </table>
+        </div>
+
+        <h3>Cómo leer el recibo de CFE (y los recibos mensuales)</h3>
+        <p>
+            En México, el recibo doméstico de CFE suele ser <strong>bimestral</strong>: el consumo en kWh
+            que aparece corresponde a dos meses. Por eso la calculadora tiene la opción
+            «Bimestral», que lo divide entre 2. El recibo también muestra, normalmente, el historial de
+            periodos anteriores: <strong>use el promedio de un año completo</strong>, porque en verano
+            el aire acondicionado sube mucho el consumo y un solo recibo puede llevarlo a sobredimensionar
+            o quedarse corto. En Perú, Colombia, Chile y España los recibos suelen ser mensuales; elija
+            «Mensual». Si no tiene el recibo, puede estimar el consumo de cada aparato con la
+            <a href="/herramientas/consumo-electrico-kwh-costo/">calculadora de consumo eléctrico en kWh</a>
+            y elegir «Diario» o «Mensual».
+        </p>
+        <p>
+            Para conectar los paneles a la red de CFE se tramita un contrato de interconexión como
+            generación distribuida, y la energía que el sistema entrega a la red se compensa según el
+            esquema de la regulación vigente. Consulte las condiciones actuales con CFE o con un
+            instalador antes de decidir qué porcentaje del consumo cubrir; en tarifas de alto consumo
+            (DAC) el ahorro por kWh es mayor.
+        </p>
+
+        <h3>Inversor de red: relación CC/CA</h3>
+        <p>
+            El inversor convierte la corriente continua (CC) de los paneles en corriente alterna (CA)
+            para la casa y la red. La calculadora sugiere un inversor de potencia aproximadamente igual
+            a los kWp instalados y muestra el rango para una relación CC/CA (kWp de paneles ÷ kW del
+            inversor) de <strong>1,0 a 1,3</strong>, un rango habitual en sistemas conectados a la red:
+            como los paneles rara vez entregan su potencia nominal, un inversor algo menor casi no pierde
+            energía. La relación máxima, la tensión de las cadenas de paneles y la corriente de entrada
+            las fija la ficha técnica de cada inversor; revísela antes de comprar. En sistemas con
+            baterías se usa un inversor híbrido o aislado, que se dimensiona además por la potencia
+            máxima de los aparatos que funcionen al mismo tiempo.
+        </p>
+
+        <h3>Área de techo</h3>
+        <p>
+            Un panel de 550 W mide cerca de 2,28 × 1,13 m, unos 2,6 m²; use el área de la ficha técnica
+            de su panel. La calculadora multiplica el área de los paneles por un <strong>factor de
+            separación de 1,2</strong> (20 % adicional para huecos entre paneles, pasillos de acceso y
+            distancia a los bordes). Es un supuesto de esta calculadora para paneles montados sobre un
+            techo inclinado, no un valor de norma. En una azotea plana con estructuras inclinadas en
+            filas se necesita bastante más espacio, porque cada fila debe quedar lo bastante lejos de la
+            anterior para no hacerle sombra; en ese caso aumente el factor o pida un trazado al
+            instalador.
+        </p>
+
+        <h3>Paneles solares y baterías (sistema aislado)</h3>
+        <p class="text-center text-lg font-mono bg-black/[0.03] dark:bg-white/[0.05] p-3 rounded-lg">
+            E<sub>banco</sub> (kWh) = E<sub>día</sub> × días de autonomía / DoD &nbsp;·&nbsp; C (Ah) = E<sub>banco</sub> × 1000 / V
+        </p>
+        <p>
+            Los <strong>días de autonomía</strong> son los días que las baterías deben alimentar la casa
+            sin sol. La <strong>profundidad de descarga (DoD)</strong> es la fracción de la capacidad que
+            se usa en cada ciclo: descargar menos alarga la vida de la batería. La calculadora propone
+            <strong>0,8 para litio LiFePO4</strong> y <strong>0,5 para plomo-ácido</strong> (AGM, gel o
+            abierta), valores habituales; la ficha del fabricante manda.
+        </p>
+        <p>
+            <strong>Ejemplo:</strong> 5 kWh por día, 2 días de autonomía, banco de 48 V con LiFePO4
+            (DoD 0,8). Energía utilizable: 5 × 2 = 10 kWh. Energía nominal: 10 ÷ 0,8 =
+            <strong>12,5 kWh</strong>. Capacidad: 12 500 Wh ÷ 48 V = <strong>260,4 Ah</strong>. Con
+            plomo-ácido (DoD 0,5) harían falta 10 ÷ 0,5 = 20 kWh, es decir 416,7 Ah a 48 V.
+        </p>
+        <p>
+            El cálculo no incluye las pérdidas del inversor ni la eficiencia de carga y descarga de la
+            batería, que aumentan un poco la capacidad necesaria. En un sistema aislado los paneles deben
+            producir el consumo diario y además recargar el banco, así que dimensiónelos con las HSP del
+            mes con menos sol, no con el promedio anual.
+        </p>
+
+        <h3>Limitaciones</h3>
+        <ul>
+            <li><strong>Es una estimación preliminar</strong>: no considera la orientación ni la inclinación exactas, las sombras de árboles o edificios, ni la variación de un mes a otro.</li>
+            <li><strong>Mes de 30 días</strong>: el consumo y la producción mensual se calculan con 30 días; la anual, con 365.</li>
+            <li><strong>Las HSP y el PR son supuestos</strong>: un error del 10 % en las HSP produce un error del 10 % en el tamaño del sistema.</li>
+            <li><strong>No incluye costos</strong> ni el cálculo eléctrico de cables, protecciones y puesta a tierra, que debe hacer un instalador según la norma eléctrica de su país (en México, la NOM-001-SEDE).</li>
+        </ul>
+    </div>
+
+    <div slot="faq">
+        <details class="mb-3 p-4 rounded-lg bg-black/[0.02] dark:bg-white/[0.03] border border-black/[0.05] dark:border-white/[0.06]">
+            <summary class="font-semibold cursor-pointer text-[var(--deep-text)] dark:text-white/90">
+                ¿Cuántos paneles solares necesito para mi casa?
+            </summary>
+            <p class="mt-3 text-black/70 dark:text-white/70 leading-relaxed">
+                Divida su consumo diario entre la energía que da cada kWp en su ciudad y luego entre la potencia del panel: <strong>N = E<sub>día</sub> / (HSP × PR) × 1000 / W<sub>p</sub></strong>, redondeado hacia arriba. Con 250 kWh al mes (8,33 kWh/día), 5,0 HSP, PR 0,80 y paneles de 550 W salen 2,083 kWp, es decir 3,79 → <strong>4 paneles</strong>. El número depende sobre todo de su consumo y de las horas solares pico de su ubicación.
+            </p>
+        </details>
+
+        <details class="mb-3 p-4 rounded-lg bg-black/[0.02] dark:bg-white/[0.03] border border-black/[0.05] dark:border-white/[0.06]">
+            <summary class="font-semibold cursor-pointer text-[var(--deep-text)] dark:text-white/90">
+                ¿Cómo calculo los paneles solares con mi recibo de CFE?
+            </summary>
+            <p class="mt-3 text-black/70 dark:text-white/70 leading-relaxed">
+                El recibo doméstico de CFE suele ser bimestral: escriba los kWh del recibo y elija «Bimestral (recibo de CFE)»; la calculadora los divide entre 2 para obtener el consumo mensual. Mejor aún, use el promedio de los periodos del último año que aparecen en el historial del recibo, porque en verano el consumo sube. Con 500 kWh por bimestre y 5,5 HSP se necesitan 1,894 kWp: 4 paneles de 550 W.
+            </p>
+        </details>
+
+        <details class="mb-3 p-4 rounded-lg bg-black/[0.02] dark:bg-white/[0.03] border border-black/[0.05] dark:border-white/[0.06]">
+            <summary class="font-semibold cursor-pointer text-[var(--deep-text)] dark:text-white/90">
+                ¿Cómo calculo paneles solares y baterías?
+            </summary>
+            <p class="mt-3 text-black/70 dark:text-white/70 leading-relaxed">
+                Active la opción de baterías. La energía del banco es <strong>consumo diario × días de autonomía ÷ profundidad de descarga</strong>, y la capacidad en Ah es esa energía en Wh dividida entre la tensión del banco. Para 5 kWh/día, 2 días, 48 V y LiFePO4 (DoD 0,8): 5 × 2 ÷ 0,8 = 12,5 kWh y 12 500 ÷ 48 = 260,4 Ah. En un sistema aislado, dimensione los paneles con las HSP del mes con menos sol.
+            </p>
+        </details>
+
+        <details class="mb-3 p-4 rounded-lg bg-black/[0.02] dark:bg-white/[0.03] border border-black/[0.05] dark:border-white/[0.06]">
+            <summary class="font-semibold cursor-pointer text-[var(--deep-text)] dark:text-white/90">
+                ¿Qué son las horas solares pico y dónde las encuentro?
+            </summary>
+            <p class="mt-3 text-black/70 dark:text-white/70 leading-relaxed">
+                Son la energía solar diaria por metro cuadrado expresada en horas equivalentes a 1 000 W/m²: 5,5 kWh/m² al día son 5,5 HSP. No son las horas de luz. Dependen de la ubicación y del mes; consulte el valor de su ciudad en NASA POWER, en la base NSRDB de NREL o en Global Solar Atlas, y escríbalo en la calculadora en lugar del 5,0 por defecto.
+            </p>
+        </details>
+
+        <details class="mb-3 p-4 rounded-lg bg-black/[0.02] dark:bg-white/[0.03] border border-black/[0.05] dark:border-white/[0.06]">
+            <summary class="font-semibold cursor-pointer text-[var(--deep-text)] dark:text-white/90">
+                ¿De qué tamaño debe ser el inversor?
+            </summary>
+            <p class="mt-3 text-black/70 dark:text-white/70 leading-relaxed">
+                Para un sistema conectado a la red, de potencia aproximadamente igual a los kWp de paneles. Es habitual una relación CC/CA (kWp ÷ kW del inversor) entre 1,0 y 1,3: con 2,2 kWp, un inversor de 1,69 a 2,2 kW. Verifique en la ficha técnica del inversor la relación máxima admitida y la tensión de entrada de las cadenas de paneles.
+            </p>
+        </details>
+
+        <details class="mb-3 p-4 rounded-lg bg-black/[0.02] dark:bg-white/[0.03] border border-black/[0.05] dark:border-white/[0.06]">
+            <summary class="font-semibold cursor-pointer text-[var(--deep-text)] dark:text-white/90">
+                ¿Cuánto espacio en el techo ocupan los paneles?
+            </summary>
+            <p class="mt-3 text-black/70 dark:text-white/70 leading-relaxed">
+                Multiplique el número de paneles por el área de cada uno y agregue espacio para separaciones. Un panel de 550 W ocupa cerca de 2,6 m²; con un factor de 1,2, cuatro paneles necesitan unos 12,5 m². En azoteas planas con paneles en filas inclinadas se necesita más, para que una fila no le haga sombra a la siguiente.
+            </p>
+        </details>
+
+        <details class="p-4 rounded-lg bg-black/[0.02] dark:bg-white/[0.03] border border-black/[0.05] dark:border-white/[0.06]">
+            <summary class="font-semibold cursor-pointer text-[var(--deep-text)] dark:text-white/90">
+                ¿Esta calculadora de paneles solares online es exacta?
+            </summary>
+            <p class="mt-3 text-black/70 dark:text-white/70 leading-relaxed">
+                Es gratuita, funciona en el navegador sin registro y muestra cada fórmula con sus números, pero da una estimación preliminar: su exactitud depende de que use las HSP reales de su ciudad y un PR adecuado. No considera sombras, orientación ni la variación mensual. Úsela para saber el orden de magnitud y comparar cotizaciones; el diseño final lo debe revisar un instalador.
+            </p>
+        </details>
+    </div>
+</ToolLayout>
