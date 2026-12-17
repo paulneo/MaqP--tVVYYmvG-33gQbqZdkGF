@@ -90,6 +90,8 @@ Construir en un área urbana con acceso de materiales fácil es más barato en t
 
 Cambiar el tipo de piso de cerámica estándar a porcelanato importado puede aumentar el costo de esa partida en un 300%. El rubro de acabados (pisos, revestimientos, puertas, ventanas, griferías) es el que más diferencia al nivel económico del premium.
 
+Para los acabados, calcule cuántas cajas de piso y sacos de pegazulejo necesita con la [calculadora de azulejos y pisos](/herramientas/calculadora-de-azulejos-y-pisos/).
+
 ### 6. Complejidad arquitectónica
 
 Una planta rectangular simple es más barata que una con quiebres de fachada, voladizos, dobles alturas o techos con geometrías complejas. Cada metro lineal extra de losa con forma irregular suma encofrado y tiempo.
@@ -118,6 +120,8 @@ Presupuestar una obra sin método es garantía de sorpresas. Este proceso reduce
 ### Paso 1: Definir el área a construir
 
 No el área del terreno — el área **construida** (lo que va bajo techo). Si vas a construir en dos pisos, sumás los dos. Incluye muros, baños, escaleras.
+
+Si todavía no conoce la superficie de su lote, sáquela con la [calculadora de metros cuadrados de un terreno](/herramientas/calculadora-metros-cuadrados-terreno/), que también resuelve terrenos irregulares de cuatro lados.
 
 ### Paso 2: Elegir el nivel de construcción
 

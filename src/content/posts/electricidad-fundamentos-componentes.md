@@ -84,6 +84,8 @@ R1=15KΩ, R2=8KΩ y R3=3.7KΩ.
 Req = 2164.8Ω = 2.16KΩ
 \]
 
+Calcule al instante la resistencia total en serie o en paralelo, o lea el valor de una resistencia por sus colores, con la [calculadora de resistencias](/herramientas/codigo-de-colores-de-resistencias/).
+
 ## Instrumentos de Medición
 
 ### Multímetro
@@ -123,6 +125,8 @@ Un **termistor** es una resistencia que varía con la temperatura. Existen dos t
 ### Sensores de Efecto Hall
 
 Estos sensores detectan la presencia de un campo magnético y se utilizan para medir la velocidad, posición y otros parámetros en sistemas automotrices y de automatización.
+
+Para saber cuántos amperes consume un equipo según su potencia y voltaje, y así elegir el fusible o el disyuntor, use la [calculadora de amperaje](/herramientas/calculadora-de-amperaje/).
 
 ## Protección de Circuitos
 

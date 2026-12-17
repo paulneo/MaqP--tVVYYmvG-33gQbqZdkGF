@@ -140,6 +140,8 @@ Son valores de norma ASTM que dependen del espesor y de la especificación exact
 - **Planchas o placas:** productos planos laminados en caliente; el espesor define la clasificación.
 - **Tubos estructurales:** redondos, cuadrados y rectangulares.
 
+Si necesita saber cuánto pesa una plancha, una solera, un PTR o un tubo de A36 o de inoxidable 304, use la [calculadora de peso de acero](/herramientas/calculadora-peso-de-acero/).
+
 ### Acero de refuerzo para hormigón
 
 Se presenta como barras lisas o corrugadas, alambrón, alambres trefilados, mallas electrosoldadas (mallazo), armaduras en celosía, cordones para pretensado y aceros especiales para zonas de alto riesgo sísmico. Las barras suelen tener diámetros de 6 a 40 mm, aunque en las armaduras corrientes rara vez se pasa de 32 mm; los alambres de las mallas van de 4 a 12 mm. Un grado común de armadura tiene fluencia de 420 MPa (grado 60); en zonas sísmicas se exige que sea soldable y con ductilidad controlada.

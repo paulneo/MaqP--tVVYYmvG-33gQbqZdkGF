@@ -29,6 +29,9 @@ const SLUG_RULES: { keywords: RegExp; toolSlug: string }[] = [
   // Ladrillos / mampostería
   { keywords: /ladrillo|mamposter(i|í)a|muro-de-ladrillo/, toolSlug: 'ladrillos-por-metro-cuadrado' },
 
+  // Acero estructural (plancha, tubo, perfiles) antes de la regla general de varilla
+  { keywords: /clasificacion-aceros|plancha-de-acero|peso-de-acero|perfiles?-(metalicos|de-acero)|tubo-de-acero|tuberia-de-acero|acero-inoxidable|estructura-metalica/, toolSlug: 'calculadora-peso-de-acero' },
+
   // Acero
   { keywords: /acero|varilla|refuerzo|kilos-acero|barra-corrugada/, toolSlug: 'kilos-de-acero-por-varilla' },
 
@@ -43,6 +46,10 @@ const SLUG_RULES: { keywords: RegExp; toolSlug: string }[] = [
 
   // Consumo eléctrico
   { keywords: /consumo-electr|kwh|factura-luz|electrodomest|watt/, toolSlug: 'consumo-electrico-kwh-costo' },
+
+  // Pisos, azulejos y terrenos
+  { keywords: /azulejo|porcelanato|piso-ceramico|pisos-ceramicos|ceramica-para|enchape/, toolSlug: 'calculadora-de-azulejos-y-pisos' },
+  { keywords: /area-de-un-terreno|medir-un-terreno|metros-cuadrados-de-un|predio|lotizacion|subdivision-de-terreno/, toolSlug: 'calculadora-metros-cuadrados-terreno' },
 
   // Escaleras
   { keywords: /escalera|escalones|huella-contrahuella|peldan/, toolSlug: 'calculo-de-escaleras' },
@@ -72,6 +79,11 @@ const SLUG_RULES: { keywords: RegExp; toolSlug: string }[] = [
   // Conductores eléctricos
   { keywords: /caida-de-tension|ley-de-ohm|cable-electrico/, toolSlug: 'calculadora-caida-de-tension-cable' },
   { keywords: /calibre-de-cable|seccion-de-conductor|ampacidad|awg/, toolSlug: 'calculadora-calibre-de-cable' },
+  { keywords: /transformador/, toolSlug: 'calculadora-de-transformador' },
+  { keywords: /amperaje|amperio|potencia-electrica|corriente-electrica|electricidad|motor(es)?-electric/, toolSlug: 'calculadora-de-amperaje' },
+  { keywords: /codigo-de-colores|resistor|resistencias-electricas|resistencia-electrica|serie-y-paralelo|electronica-basica/, toolSlug: 'codigo-de-colores-de-resistencias' },
+  { keywords: /panel(es)?-solar|fotovoltai|energia-solar/, toolSlug: 'calculadora-paneles-solares' },
+  { keywords: /minisplit|btu|climatizacion|aire-acondicionado-(domestico|split|casa|hogar)/, toolSlug: 'calculadora-btu-aire-acondicionado' },
 ]
 
 // Fallback por categoría — si ningún slug matchea, sugerir según la categoría del post.

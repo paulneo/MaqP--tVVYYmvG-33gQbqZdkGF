@@ -434,6 +434,7 @@ fuga. Para localizarla y entender juntas y sellos, vea
 - [Aceites minerales vs sintéticos](/posts/aceites-minerales-vs-sinteticos/): bases de aceite.
 - [Fugas y estanqueidad](/posts/fugas-estanqueidad/): juntas, sellos y búsqueda de fugas.
 - [Conversor de presión](/herramientas/conversor-presion-torque/): bar, psi y kPa.
+- [Calculadora de BTU para aire acondicionado](/herramientas/calculadora-btu-aire-acondicionado/): el mismo ciclo en casa; capacidad en BTU/h y tamaño de minisplit para una habitación.
 
 **Fuentes:** curso de formación de Valeo Clim Service sobre el circuito de
 climatización, publicado en

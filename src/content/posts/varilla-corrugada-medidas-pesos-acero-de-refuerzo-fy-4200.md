@@ -355,6 +355,8 @@ repase [qué es el hormigón armado](/posts/que-es-el-hormigon-armado/), y para
 dimensionar la base de una columna, la guía de
 [la zapata de cimentación](/posts/que-es-una-zapata-de-cimentacion/).
 
+Para plancha, solera, PTR o tubo cédula 40 use la [calculadora de peso de acero](/herramientas/calculadora-peso-de-acero/).
+
 **Fuentes:** catálogo de productos de Corporación Aceros Arequipa (fierro
 corrugado ASTM A615 y A706 grado 60, corrugado de 4,7 mm, alambrón y
 alambre para construcción) publicado en

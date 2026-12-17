@@ -175,6 +175,8 @@ kilovatios-hora y a costo, use la
 <figcaption>Izquierda: triángulo de la ley de Ohm. Derecha: el circuito de la figura 2.2 del curso Sandvik, con la resistencia del foco tomada como constante para simplificar. Ilustración propia, no a escala.</figcaption>
 </figure>
 
+Para pasar de watts a amperes en 127 V, 220 V o trifásico, use la [calculadora de amperaje](/herramientas/calculadora-de-amperaje/), que también convierte HP y kVA con el factor de potencia.
+
 ## Circuitos en serie y en paralelo
 
 El curso Sandvik muestra los dos montajes con una batería y tres focos
@@ -199,6 +201,8 @@ camiones y máquinas; en paralelo siguen en 12 V y suman capacidad. El curso
 Sandvik carga dos baterías de **45 Ah y 60 Ah** en serie con el cargador en
 **24 V** y **4,5 a 6 A**, y en paralelo en **12 V** con unos **10 A** (5 A por
 batería), con el criterio de cargar al 10 % de la capacidad nominal.
+
+Si necesita saber el valor de una resistencia por sus colores o combinar varias en serie y paralelo, use la [calculadora de resistencias](/herramientas/codigo-de-colores-de-resistencias/).
 
 ## Leyes de Kirchhoff: lo básico
 

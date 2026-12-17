@@ -26,6 +26,8 @@ Además, Mammoth ha pensado en la comodidad de las familias al incluir puertos U
 La cocina exterior se despliega desde el panel lateral derecho e incluye un refrigerador integrado, un fregadero y una estufa de dos quemadores. También hay un área de mostrador y acceso adicional al almacenamiento desde el interior. Debajo del colchón principal se encuentra espacio de almacenamiento adicional.
 #### Energía y Calefacción
 El sistema de energía incluye una batería LFP Renogy de 400 Ah con calentadores para un uso y carga eficientes en climas fríos. Dos paneles solares flexibles de 100 vatios recargan estas baterías, y también se pueden recargar utilizando el sistema de carga del vehículo o un sistema de carga auxiliar impulsado por el motor. La calefacción del interior está a cargo de un calentador Dickenson alimentado por propano.
+¿Quiere dimensionar su propio sistema? Use la [calculadora de paneles solares y baterías](/herramientas/calculadora-paneles-solares/).
+
 ### Disponibilidad y Precio
 El Mammoth Overland Tall Boy estará disponible para la venta en el cuarto trimestre de 2024. La edición "Genesis" completamente equipada y de edición limitada tendrá un precio de $72,000, con solo 10 unidades disponibles. Puedes reservar la tuya en el sitio web de Mammoth con un depósito de $1,000. Los precios para la versión estándar del Tall Boy, equipada con neumáticos de 31 pulgadas, se anunciarán una vez que las unidades Genesis estén cerca de agotarse, según Mammoth.
 Con su diseño innovador y características avanzadas, el Mammoth Overland Tall Boy está listo para llevar tus aventuras de camping a un nuevo nivel de comodidad y versatilidad.

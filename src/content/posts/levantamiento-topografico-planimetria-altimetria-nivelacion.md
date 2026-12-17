@@ -165,6 +165,8 @@ Con coordenadas, el área sale directa y los lados se pueden comprobar: en un
 ejemplo del libro, un predio de cuatro vértices da **569,02 m²** y sus lados
 calculados coinciden con los medidos con diferencias de 1 cm o menos.
 
+Calcule el área de su predio por coordenadas o por diagonales con la [calculadora de metros cuadrados de un terreno](/herramientas/calculadora-metros-cuadrados-terreno/).
+
 ### Tolerancia de una distancia medida con cinta
 
 Cada lado se mide de ida y de regreso. El curso da la fórmula de tolerancia

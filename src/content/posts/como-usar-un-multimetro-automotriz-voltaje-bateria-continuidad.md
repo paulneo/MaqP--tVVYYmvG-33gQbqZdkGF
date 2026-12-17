@@ -264,6 +264,8 @@ pruebas por componente en
 [pruebas de sensores de inyección con multímetro](/posts/pruebas-sensores-inyeccion-electronica-gasolina-multimetro/)
 y en el [sistema de encendido](/posts/sistema-de-encendido-convencional-transistorizado-electronico/).
 
+Antes de medir una resistencia suelta, lea su valor esperado con el [código de colores de resistencias](/herramientas/codigo-de-colores-de-resistencias/) y compárelo con la lectura en ohmios.
+
 ## Cómo medir corriente y por qué se usa la toma de 10 A
 
 Para medir corriente el multímetro va **en serie**. El manual de uso indica

@@ -49,6 +49,9 @@ Controlan el flujo de corriente en un circuito. Los conmutadores permiten la ape
 Los capacitores almacenan energía en forma de campo eléctrico, mientras que las bobinas lo hacen en forma de campo magnético. Son cruciales en circuitos de filtrado y osciladores.
 ### Transformadores
 Transforman el voltaje de corriente alterna (AC) de un nivel a otro mediante inducción electromagnética. Son esenciales en la distribución de energía eléctrica.
+
+Para calcular los kVA de un transformador, su relación de transformación y la corriente del primario y del secundario, use la [calculadora de transformadores](/herramientas/calculadora-de-transformador/).
+
 ### Motores y Generadores
 Los motores convierten energía eléctrica en mecánica, y los generadores hacen lo contrario. Ambos dispositivos operan bajo los principios de electromagnetismo.
 ## Seguridad Eléctrica
