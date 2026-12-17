@@ -1,0 +1,283 @@
+---
+import ToolLayout from '../../layouts/ToolLayout.astro'
+import MetrosCuadradosTerreno from '../../components/tools/MetrosCuadradosTerreno.svelte'
+---
+
+<ToolLayout slug="calculadora-metros-cuadrados-terreno">
+    <MetrosCuadradosTerreno slot="calculator" client:visible />
+
+    <div slot="explanation">
+        <h2>Cómo sacar los metros cuadrados de un terreno</h2>
+        <p>
+            Los metros cuadrados (m²) miden la <strong>superficie</strong> de un terreno: cuántos
+            cuadrados de 1 m × 1 m caben dentro de sus linderos. Para calcularlos hay que medir los
+            lados (y, según la forma, una altura, una diagonal o las coordenadas de las esquinas) y
+            aplicar la fórmula de la figura que mejor describe el terreno. La calculadora resuelve
+            seis casos: rectángulo o cuadrado, triángulo, trapecio, círculo o sector, terreno
+            irregular de 4 lados y polígono por coordenadas. Entrega el área en metros cuadrados,
+            hectáreas y pies cuadrados, el perímetro, y muestra la fórmula con sus números.
+        </p>
+        <p class="text-center text-lg font-mono bg-black/[0.03] dark:bg-white/[0.05] p-3 rounded-lg">
+            A = largo × ancho &nbsp;·&nbsp; A = √(s(s − a)(s − b)(s − c)) &nbsp;·&nbsp; 1 ha = 10 000 m²
+        </p>
+        <p>
+            Si el terreno no tiene una forma simple, la regla general es <strong>dividirlo en
+            triángulos</strong>: se mide cada lado de cada triángulo, se calcula su área con la
+            fórmula de Herón y se suman. Es lo que hace la calculadora en el modo de 4 lados, y es el
+            método que se usa en topografía cuando se trabaja con cinta (también llamada wincha en
+            Perú y huincha en Chile).
+        </p>
+
+        <h3>Fórmulas de área y perímetro por forma</h3>
+        <div class="overflow-x-auto">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Forma</th>
+                        <th>Datos que se miden</th>
+                        <th>Área</th>
+                        <th>Perímetro</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td>Rectángulo o cuadrado</td><td>Largo l y ancho a</td><td>l × a</td><td>2 (l + a)</td></tr>
+                    <tr><td>Triángulo (base y altura)</td><td>Base b y altura h perpendicular</td><td>b × h / 2</td><td>Requiere los tres lados</td></tr>
+                    <tr><td>Triángulo (tres lados)</td><td>Lados a, b, c</td><td>√(s(s − a)(s − b)(s − c)), s = (a + b + c) / 2</td><td>a + b + c</td></tr>
+                    <tr><td>Trapecio</td><td>Bases paralelas B y b, altura h</td><td>(B + b) / 2 × h</td><td>B + b + lados inclinados</td></tr>
+                    <tr><td>Círculo</td><td>Radio r</td><td>π r²</td><td>2π r</td></tr>
+                    <tr><td>Sector circular</td><td>Radio r y ángulo θ</td><td>θ / 360 × π r²</td><td>2r + θ / 360 × 2π r</td></tr>
+                    <tr><td>Irregular de 4 lados</td><td>Cuatro lados y una diagonal</td><td>Herón (triángulo 1) + Herón (triángulo 2)</td><td>Suma de los 4 lados</td></tr>
+                    <tr><td>Polígono por coordenadas</td><td>X, Y de cada vértice en orden</td><td>|Σ (xᵢ yᵢ₊₁ − xᵢ₊₁ yᵢ)| / 2</td><td>Suma de las distancias entre vértices</td></tr>
+                </tbody>
+            </table>
+        </div>
+        <p>
+            La fórmula del rectángulo solo vale si las cuatro esquinas son a escuadra (90°). Un
+            terreno de «10 por 20» con esquinas que no son rectas tiene menos de 200 m²: en ese caso
+            use el modo de 4 lados con una diagonal.
+        </p>
+
+        <h3>Terreno irregular de 4 lados: por qué hace falta una diagonal</h3>
+        <p>
+            Un cuadrilátero <strong>no es una figura rígida</strong>. Con los mismos cuatro lados el
+            contorno puede «abrirse» o «cerrarse» como una bisagra, y el área cambia aunque ningún
+            lado cambie de largo. Un triángulo, en cambio, queda fijo con sus tres lados. Por eso
+            se mide una diagonal: divide el terreno en dos triángulos rígidos y cada uno se resuelve
+            con la fórmula de Herón.
+        </p>
+        <p>
+            Nombre las esquinas A, B, C y D en orden alrededor del terreno. El lado 1 va de A a B, el
+            lado 2 de B a C, el lado 3 de C a D y el lado 4 de D a A. La diagonal va de A a C, por
+            dentro del terreno. El triángulo 1 tiene los lados 1, 2 y la diagonal; el triángulo 2, los
+            lados 3, 4 y la diagonal.
+        </p>
+        <p><strong>Ejemplo resuelto:</strong> lados de 20, 30, 22 y 28 m con una diagonal de 36 m.</p>
+        <ol>
+            <li>Triángulo 1 (20, 30, 36): s₁ = (20 + 30 + 36) / 2 = 43; A₁ = √(43 × 23 × 13 × 7) = √89 999 = <strong>299,998 m²</strong>.</li>
+            <li>Triángulo 2 (22, 28, 36): s₂ = (22 + 28 + 36) / 2 = 43; A₂ = √(43 × 21 × 15 × 7) = √94 815 = <strong>307,920 m²</strong>.</li>
+            <li>Área del terreno: 299,998 + 307,920 = <strong>607,92 m²</strong> = 0,0608 ha. Perímetro: 20 + 30 + 22 + 28 = 100 m.</li>
+        </ol>
+        <p>
+            Con los mismos cuatro lados y una diagonal de 30 m en lugar de 36 m, el área baja a
+            282,84 + 293,94 = <strong>576,78 m²</strong>: 31 m² menos sin cambiar ningún lado. Esa es
+            la prueba de que cuatro lados no bastan.
+        </p>
+        <div class="overflow-x-auto">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Lados 20, 30, 22 y 28 m</th>
+                        <th>Área</th>
+                        <th>Comentario</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td>Diagonal A–C de 36 m</td><td>607,92 m²</td><td>Resultado con la diagonal medida</td></tr>
+                    <tr><td>Diagonal A–C de 30 m</td><td>576,78 m²</td><td>Mismos lados, otra forma</td></tr>
+                    <tr><td>Máximo posible (Brahmagupta)</td><td>607,95 m²</td><td>√((s − a)(s − b)(s − c)(s − d)), s = 50; solo si el terreno se puede inscribir en un círculo</td></tr>
+                    <tr><td>«Promediar lados opuestos»</td><td>609,00 m²</td><td>(20 + 22) / 2 × (30 + 28) / 2 = 21 × 29; nunca queda por debajo del área real</td></tr>
+                </tbody>
+            </table>
+        </div>
+        <p>
+            El método de promediar los lados opuestos es muy común, pero solo es exacto en un
+            rectángulo: en cualquier otro cuadrilátero da un área mayor que la real, y el error
+            crece cuanto más se alejan las esquinas de 90°. La calculadora muestra cuánto de más
+            daría ese atajo con sus medidas.
+        </p>
+        <p>
+            <strong>Comprobación con la otra diagonal.</strong> Si puede medir también la diagonal
+            B–D, ingrese los lados empezando por el lado 2 (lado 2, 3, 4 y 1) y use B–D como
+            diagonal. Las dos áreas deben coincidir; si difieren mucho, alguna medida está mal. En el
+            ejemplo, B–D mide 35,55 m y el área vuelve a dar 607,92 m².
+        </p>
+        <p>
+            Si el terreno tiene una esquina «hundida» hacia adentro (cuadrilátero cóncavo), mida la
+            diagonal que queda por dentro del terreno. Con la que pasa por fuera, el área real es la
+            resta de los dos triángulos, y la calculadora, que los suma, daría un valor equivocado.
+        </p>
+
+        <h3>Terreno por coordenadas: fórmula del agrimensor (de Gauss)</h3>
+        <p>
+            Cuando tiene las coordenadas de las esquinas (de un plano, de una estación total o de un
+            receptor GNSS), el área sale directa con la <strong>fórmula del agrimensor</strong>,
+            también llamada fórmula de Gauss o «de los cordones de zapato»: se multiplican en cruz
+            las coordenadas de cada vértice con las del siguiente, se suman las diferencias y el
+            resultado se divide entre dos.
+        </p>
+        <p><strong>Ejemplo:</strong> vértices (0, 0), (20, 0), (25, 15) y (0, 18) en metros.</p>
+        <div class="overflow-x-auto">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Vértice i → i + 1</th>
+                        <th>xᵢ · yᵢ₊₁ − xᵢ₊₁ · yᵢ</th>
+                        <th>Resultado</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td>1 → 2</td><td>0 × 0 − 20 × 0</td><td>0</td></tr>
+                    <tr><td>2 → 3</td><td>20 × 15 − 25 × 0</td><td>300</td></tr>
+                    <tr><td>3 → 4</td><td>25 × 18 − 0 × 15</td><td>450</td></tr>
+                    <tr><td>4 → 1</td><td>0 × 0 − 0 × 18</td><td>0</td></tr>
+                    <tr><td colspan="2"><strong>Suma</strong></td><td><strong>750</strong></td></tr>
+                </tbody>
+            </table>
+        </div>
+        <p>
+            Área = |750| / 2 = <strong>375 m²</strong>. El perímetro es la suma de las distancias
+            entre vértices: 20 + √(5² + 15²) + √(25² + 3²) + 18 = 20 + 15,81 + 25,18 + 18 =
+            <strong>78,99 m</strong>.
+        </p>
+        <ul>
+            <li><strong>Orden:</strong> los vértices deben ir en orden alrededor del terreno, en cualquier sentido. Si salta de un lado a otro, el contorno se cruza a sí mismo y el resultado no es el área; la calculadora detecta los lados que se cruzan o se tocan y lo avisa.</li>
+            <li><strong>No repita el primer vértice al final:</strong> la calculadora cierra el polígono sola. Acepta de 3 a 20 vértices.</li>
+            <li><strong>Coordenadas UTM:</strong> se pueden usar directamente (X = este, Y = norte, en metros). El área resultante es la de la proyección UTM; en el meridiano central el factor de escala es 0,9996, de modo que esa área queda alrededor de 0,08 % por debajo de la del terreno, y la diferencia cambia según la distancia al meridiano central. Para un trámite legal, use el área que calcula el perito o el catastro con el sistema oficial.</li>
+            <li><strong>GPS del celular:</strong> sirve para un croquis, pero su error típico es de varios metros por punto, lo que en un lote pequeño puede cambiar el área de forma notable. Para medir con precisión se usa estación total o GNSS de doble frecuencia.</li>
+        </ul>
+
+        <h3>Metros cuadrados a hectáreas y pies cuadrados</h3>
+        <p>
+            La hectárea es una unidad aceptada para usar con el Sistema Internacional (Folleto del SI,
+            BIPM, 9.ª edición): <strong>1 ha = 10 000 m²</strong>, el área de un cuadrado de 100 m
+            de lado. Para pasar de metros cuadrados a hectáreas se divide entre 10 000. El pie
+            internacional mide exactamente 0,3048 m (acuerdo internacional de la yarda y la libra de
+            1959), así que 1 ft² = 0,3048² = 0,09290304 m².
+        </p>
+        <div class="overflow-x-auto">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Unidad</th>
+                        <th>Equivale a</th>
+                        <th>Conversión</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td>1 hectárea (ha)</td><td>10 000 m²</td><td>m² ÷ 10 000 = ha</td></tr>
+                    <tr><td>1 área (a)</td><td>100 m²</td><td>1 ha = 100 a</td></tr>
+                    <tr><td>1 kilómetro cuadrado (km²)</td><td>1 000 000 m² = 100 ha</td><td>ha ÷ 100 = km²</td></tr>
+                    <tr><td>1 pie cuadrado (ft²)</td><td>0,09290304 m²</td><td>ft² × 0,09290304 = m²</td></tr>
+                    <tr><td>1 metro cuadrado (m²)</td><td>10,7639 ft²</td><td>m² ÷ 0,09290304 = ft²</td></tr>
+                    <tr><td>1 acre internacional</td><td>4046,8564224 m²</td><td>≈ 0,4047 ha</td></tr>
+                </tbody>
+            </table>
+        </div>
+        <p>
+            Ejemplos: 300 m² = 300 / 10 000 = 0,03 ha; un lote de 2500 m² = 0,25 ha (un cuarto de
+            hectárea); 1 ha = 107 639 ft². Unidades tradicionales como la vara cuadrada, la manzana o
+            la fanegada cambian de valor según el país y la región, por eso la calculadora no las
+            incluye: confirme la equivalencia oficial de su localidad.
+        </p>
+
+        <h3>Ejemplos resueltos con los valores por defecto</h3>
+        <ul>
+            <li><strong>Rectángulo de 12 × 25 m:</strong> 12 × 25 = <strong>300 m²</strong> = 0,03 ha = 3229,17 ft²; perímetro 2 × (12 + 25) = 74 m.</li>
+            <li><strong>Triángulo de lados 3, 4 y 5 m:</strong> s = 6; √(6 × 3 × 2 × 1) = √36 = <strong>6 m²</strong> (es un triángulo rectángulo: 3 × 4 / 2 = 6 lo confirma).</li>
+            <li><strong>Trapecio de bases 30 y 20 m con 10 m de altura:</strong> (30 + 20) / 2 × 10 = <strong>250 m²</strong>.</li>
+            <li><strong>Círculo de 10 m de radio:</strong> π × 10² = <strong>314,16 m²</strong>; un sector de 90° es la cuarta parte, 78,54 m².</li>
+            <li><strong>4 lados (20, 30, 22, 28 m) y diagonal de 36 m:</strong> 299,998 + 307,920 = <strong>607,92 m²</strong>.</li>
+            <li><strong>Coordenadas (0, 0), (20, 0), (25, 15), (0, 18):</strong> 750 / 2 = <strong>375 m²</strong>.</li>
+        </ul>
+
+        <h3>Errores comunes y límites</h3>
+        <ul>
+            <li><strong>Suponer que las esquinas son rectas:</strong> largo × ancho solo sirve con esquinas a 90°. Compruebe la escuadra con el método 3-4-5 o mida una diagonal.</li>
+            <li><strong>Promediar lados opuestos:</strong> sobrestima el área de cualquier terreno que no sea rectangular.</li>
+            <li><strong>Medir sobre la pendiente:</strong> la superficie de un terreno se expresa en proyección horizontal. En un terreno inclinado, la cinta apoyada en el suelo da lados más largos que los horizontales; con la <a href="/herramientas/calculadora-de-pendiente-rampa">calculadora de pendiente</a> puede obtener la distancia horizontal a partir del desnivel.</li>
+            <li><strong>Mezclar unidades:</strong> ingrese todas las medidas en metros o todas en pies.</li>
+            <li><strong>Confundir terreno con construcción:</strong> los m² del lote no son los m² construidos. Para estimar el costo de una casa según su superficie construida use el <a href="/herramientas/presupuesto-construccion-por-metro-cuadrado">presupuesto de construcción por metro cuadrado</a>.</li>
+        </ul>
+        <p>
+            Los resultados son referenciales y sirven para planear, verificar una medición o
+            comparar con un plano. La superficie legal de un predio es la que consta en la escritura,
+            el plano aprobado o el catastro de su municipio; ante una compraventa, una subdivisión o
+            una diferencia de linderos, contrate a un topógrafo o perito agrimensor.
+        </p>
+    </div>
+
+    <div slot="faq">
+        <details class="mb-3 p-4 rounded-lg bg-black/[0.02] dark:bg-white/[0.03] border border-black/[0.05] dark:border-white/[0.06]">
+            <summary class="font-semibold cursor-pointer text-[var(--deep-text)] dark:text-white/90">
+                ¿Cómo sacar los metros cuadrados de un terreno?
+            </summary>
+            <p class="mt-3 text-black/70 dark:text-white/70 leading-relaxed">
+                Mida los lados en metros y aplique la fórmula de su forma. Si es rectangular con esquinas a 90°, multiplique <strong>largo × ancho</strong>: un terreno de 12 × 25 m tiene 300 m². Si es irregular, divídalo en triángulos midiendo diagonales, calcule cada uno con la fórmula de Herón y sume las áreas.
+            </p>
+        </details>
+
+        <details class="mb-3 p-4 rounded-lg bg-black/[0.02] dark:bg-white/[0.03] border border-black/[0.05] dark:border-white/[0.06]">
+            <summary class="font-semibold cursor-pointer text-[var(--deep-text)] dark:text-white/90">
+                ¿Cómo se calculan los metros cuadrados de un terreno irregular?
+            </summary>
+            <p class="mt-3 text-black/70 dark:text-white/70 leading-relaxed">
+                Hay dos caminos. Con cinta: divida el terreno en triángulos midiendo diagonales y sume sus áreas (fórmula de Herón: s = semisuma de los lados, A = √(s(s − a)(s − b)(s − c))). Con coordenadas de las esquinas: use la fórmula del agrimensor, A = |Σ (xᵢ yᵢ₊₁ − xᵢ₊₁ yᵢ)| / 2. La calculadora hace ambos, hasta 20 vértices.
+            </p>
+        </details>
+
+        <details class="mb-3 p-4 rounded-lg bg-black/[0.02] dark:bg-white/[0.03] border border-black/[0.05] dark:border-white/[0.06]">
+            <summary class="font-semibold cursor-pointer text-[var(--deep-text)] dark:text-white/90">
+                ¿Cómo calcular un terreno irregular de 4 lados?
+            </summary>
+            <p class="mt-3 text-black/70 dark:text-white/70 leading-relaxed">
+                Mida los cuatro lados y <strong>una diagonal</strong>. La diagonal divide el terreno en dos triángulos; calcule cada uno con Herón y súmelos. Con lados de 20, 30, 22 y 28 m y diagonal de 36 m: 299,998 + 307,920 = 607,92 m². Los cuatro lados solos no alcanzan, porque el mismo contorno puede tener áreas distintas.
+            </p>
+        </details>
+
+        <details class="mb-3 p-4 rounded-lg bg-black/[0.02] dark:bg-white/[0.03] border border-black/[0.05] dark:border-white/[0.06]">
+            <summary class="font-semibold cursor-pointer text-[var(--deep-text)] dark:text-white/90">
+                ¿Cómo convertir metros cuadrados a hectáreas?
+            </summary>
+            <p class="mt-3 text-black/70 dark:text-white/70 leading-relaxed">
+                Divida entre 10 000, porque <strong>1 ha = 10 000 m²</strong> (un cuadrado de 100 × 100 m). Por ejemplo, 300 m² = 0,03 ha y 25 000 m² = 2,5 ha. Para el camino inverso multiplique las hectáreas por 10 000.
+            </p>
+        </details>
+
+        <details class="mb-3 p-4 rounded-lg bg-black/[0.02] dark:bg-white/[0.03] border border-black/[0.05] dark:border-white/[0.06]">
+            <summary class="font-semibold cursor-pointer text-[var(--deep-text)] dark:text-white/90">
+                ¿Sirve promediar los lados opuestos de un terreno?
+            </summary>
+            <p class="mt-3 text-black/70 dark:text-white/70 leading-relaxed">
+                Solo si el terreno es un rectángulo. En cualquier otro cuadrilátero, (lado 1 + lado 3) / 2 × (lado 2 + lado 4) / 2 da <strong>más área de la real</strong>. En el ejemplo de 20, 30, 22 y 28 m da 609 m², contra 607,92 m² medidos con la diagonal; con esquinas más alejadas de 90° la diferencia crece.
+            </p>
+        </details>
+
+        <details class="mb-3 p-4 rounded-lg bg-black/[0.02] dark:bg-white/[0.03] border border-black/[0.05] dark:border-white/[0.06]">
+            <summary class="font-semibold cursor-pointer text-[var(--deep-text)] dark:text-white/90">
+                ¿Cuántos metros cuadrados tiene un terreno de 10 por 20?
+            </summary>
+            <p class="mt-3 text-black/70 dark:text-white/70 leading-relaxed">
+                Si las esquinas son a escuadra, 10 × 20 = <strong>200 m²</strong>, que son 0,02 ha y unos 2152,8 ft². Si las esquinas no son rectas, el área es menor: mida una diagonal y use el modo de terreno irregular de 4 lados. En un rectángulo de 10 × 20 m la diagonal debe medir √(10² + 20²) = 22,36 m.
+            </p>
+        </details>
+
+        <details class="p-4 rounded-lg bg-black/[0.02] dark:bg-white/[0.03] border border-black/[0.05] dark:border-white/[0.06]">
+            <summary class="font-semibold cursor-pointer text-[var(--deep-text)] dark:text-white/90">
+                ¿Puedo calcular el área con coordenadas UTM o del GPS?
+            </summary>
+            <p class="mt-3 text-black/70 dark:text-white/70 leading-relaxed">
+                Sí. Ingrese X (este) e Y (norte) de cada esquina en orden; la calculadora aplica la fórmula del agrimensor y avisa si el contorno se cruza. Con coordenadas UTM el resultado es el área en la proyección, muy cercana a la real. El GPS de un celular tiene errores de varios metros, así que úselo solo como estimación.
+            </p>
+        </details>
+    </div>
+</ToolLayout>
