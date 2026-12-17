@@ -1,0 +1,261 @@
+---
+import ToolLayout from '../../layouts/ToolLayout.astro'
+import CalculadoraTransformador from '../../components/tools/CalculadoraTransformador.svelte'
+---
+
+<ToolLayout slug="calculadora-de-transformador">
+    <CalculadoraTransformador slot="calculator" client:visible />
+
+    <div slot="explanation">
+        <h2>Cómo se calcula un transformador</h2>
+        <p>
+            Esta calculadora de transformadores resuelve las tres preguntas más comunes al elegir o
+            revisar un transformador monofásico o trifásico: <strong>de cuántos kVA</strong> debe ser
+            para una carga dada, <strong>qué corriente</strong> circula por el primario y por el
+            secundario a plena carga, y <strong>cuál es su relación de transformación</strong>. Funciona
+            en línea, en el navegador, y muestra cada fórmula con sus números para que pueda revisar el
+            cálculo a mano.
+        </p>
+
+        <h3>1. Capacidad en kVA a partir de la carga</h3>
+        <p>
+            Un transformador se especifica por su potencia aparente (kVA), no por los kW de la carga.
+            Para pasar de una a otra se usa el factor de potencia, y antes se descuenta la parte de la
+            carga que no funciona al mismo tiempo (factor de demanda) y se agrega un margen para el
+            crecimiento futuro:
+        </p>
+        <p class="text-center text-lg font-mono bg-black/[0.03] dark:bg-white/[0.05] p-3 rounded-lg">
+            S = P × Fd ÷ FP × (1 + R / 100)
+        </p>
+        <ul>
+            <li><strong>S</strong> = potencia aparente requerida (kVA)</li>
+            <li><strong>P</strong> = carga instalada, suma de la potencia activa de los equipos (kW)</li>
+            <li><strong>Fd</strong> = factor de demanda, entre 0 y 1 (en España y Chile se le llama también factor de simultaneidad)</li>
+            <li><strong>FP</strong> = factor de potencia de la carga (cos φ), entre 0 y 1</li>
+            <li><strong>R</strong> = reserva para crecimiento (%)</li>
+        </ul>
+        <p>
+            Con S calculado se elige la <strong>capacidad comercial inmediata superior</strong>. Si
+            tiene una lista de equipos, use la opción «Sumar una lista de cargas»: la calculadora
+            multiplica la potencia de cada equipo por su cantidad y suma todo. Si un equipo está en
+            caballos de fuerza, conviértalo con 1 HP = 0,746 kW.
+        </p>
+
+        <h3>2. Corriente del primario y del secundario</h3>
+        <p>
+            La corriente nominal (a plena carga) de cada lado sale de la potencia del transformador y
+            de la tensión de ese lado. En trifásico se usa la tensión entre fases:
+        </p>
+        <p class="text-center text-lg font-mono bg-black/[0.03] dark:bg-white/[0.05] p-3 rounded-lg">
+            Monofásico: I = kVA × 1000 ÷ V &nbsp;·&nbsp; Trifásico: I = kVA × 1000 ÷ (√3 × V)
+        </p>
+        <p>
+            Como la potencia es la misma en los dos lados (despreciando las pérdidas), la corriente es
+            inversamente proporcional a la tensión: el lado de alta tensión lleva poca corriente y el
+            de baja, mucha. Estas corrientes sirven para elegir conductores y protecciones, pero no
+            incluyen el arranque de motores ni la corriente de energización (inrush) del transformador.
+        </p>
+
+        <h3>3. Relación de transformación</h3>
+        <p class="text-center text-lg font-mono bg-black/[0.03] dark:bg-white/[0.05] p-3 rounded-lg">
+            a = Vp ÷ Vs = Np ÷ Ns = Is ÷ Ip
+        </p>
+        <p>
+            En un transformador ideal la relación de tensiones es igual a la de vueltas (espiras) de
+            los devanados, y la de corrientes es la inversa. Si a &gt; 1 el transformador es
+            <strong>reductor</strong>; si a &lt; 1, <strong>elevador</strong>. En un trifásico hay que
+            mirar la conexión: un devanado en <strong>delta</strong> recibe la tensión entre fases y uno
+            en <strong>estrella</strong>, la tensión entre fases ÷ √3. Por eso en un transformador
+            delta–estrella (Dyn) de 13 200 V / 220 V la relación de tensiones es 60, pero la de vueltas
+            por fase es 13 200 ÷ 127 = 103,9.
+        </p>
+
+        <h3>Capacidades comerciales (kVA) y corriente a plena carga</h3>
+        <p>
+            La calculadora elige entre las capacidades preferentes de transformadores de distribución
+            de la norma estadounidense <strong>IEEE C57.12.00</strong> (serie ANSI C57.12), que son
+            las que se encuentran en catálogos de México y de buena parte de América Latina. En México
+            los transformadores de distribución se rigen por la <strong>NMX-J-116-ANCE</strong>;
+            confirme con el fabricante o con la compañía suministradora (CFE en México) que la capacidad
+            elegida está disponible en la tensión que necesita. Las corrientes de las tablas se
+            calcularon con las fórmulas de arriba.
+        </p>
+        <p><strong>Trifásicos</strong> (corriente de línea, A):</p>
+        <div class="overflow-x-auto">
+            <table>
+                <thead>
+                    <tr>
+                        <th>kVA</th>
+                        <th>13 200 V</th>
+                        <th>480 V</th>
+                        <th>440 V</th>
+                        <th>220 V</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td>15</td><td>0,66</td><td>18,0</td><td>19,7</td><td>39,4</td></tr>
+                    <tr><td>30</td><td>1,31</td><td>36,1</td><td>39,4</td><td>78,7</td></tr>
+                    <tr><td>45</td><td>1,97</td><td>54,1</td><td>59,0</td><td>118,1</td></tr>
+                    <tr><td>75</td><td>3,28</td><td>90,2</td><td>98,4</td><td>196,8</td></tr>
+                    <tr><td>112,5</td><td>4,92</td><td>135,3</td><td>147,6</td><td>295,2</td></tr>
+                    <tr><td>150</td><td>6,56</td><td>180,4</td><td>196,8</td><td>393,6</td></tr>
+                    <tr><td>225</td><td>9,84</td><td>270,6</td><td>295,2</td><td>590,5</td></tr>
+                    <tr><td>300</td><td>13,12</td><td>360,8</td><td>393,6</td><td>787,3</td></tr>
+                    <tr><td>500</td><td>21,87</td><td>601,4</td><td>656,1</td><td>1.312,2</td></tr>
+                    <tr><td>750</td><td>32,80</td><td>902,1</td><td>984,1</td><td>1.968,2</td></tr>
+                    <tr><td>1.000</td><td>43,74</td><td>1.202,8</td><td>1.312,2</td><td>2.624,3</td></tr>
+                    <tr><td>1.500</td><td>65,61</td><td>1.804,2</td><td>1.968,2</td><td>3.936,5</td></tr>
+                    <tr><td>2.000</td><td>87,48</td><td>2.405,6</td><td>2.624,3</td><td>5.248,6</td></tr>
+                    <tr><td>2.500</td><td>109,35</td><td>3.007,0</td><td>3.280,4</td><td>6.560,8</td></tr>
+                </tbody>
+            </table>
+        </div>
+        <p><strong>Monofásicos</strong> (corriente del secundario a 240 V, A):</p>
+        <div class="overflow-x-auto">
+            <table>
+                <thead>
+                    <tr>
+                        <th>kVA</th>
+                        <th>240 V</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td>10</td><td>41,7</td></tr>
+                    <tr><td>15</td><td>62,5</td></tr>
+                    <tr><td>25</td><td>104,2</td></tr>
+                    <tr><td>37,5</td><td>156,3</td></tr>
+                    <tr><td>50</td><td>208,3</td></tr>
+                    <tr><td>75</td><td>312,5</td></tr>
+                    <tr><td>100</td><td>416,7</td></tr>
+                    <tr><td>167</td><td>695,8</td></tr>
+                    <tr><td>250</td><td>1.041,7</td></tr>
+                    <tr><td>333</td><td>1.387,5</td></tr>
+                    <tr><td>500</td><td>2.083,3</td></tr>
+                </tbody>
+            </table>
+        </div>
+        <p>
+            Note que la serie trifásica salta de 75 a 112,5 kVA: no existe un trifásico «de 100 kVA»
+            en esta serie, mientras que en monofásicos sí hay de 100 kVA. La serie también tiene
+            capacidades mayores (de subestación) que esta calculadora no incluye; si su carga supera
+            2 500 kVA trifásicos o 500 kVA monofásicos, la calculadora le indica la potencia requerida
+            para que la consulte con el fabricante.
+        </p>
+
+        <h3>Ejemplos resueltos con los valores por defecto</h3>
+        <p>
+            <strong>Capacidad desde la carga.</strong> Un taller tiene <strong>60 kW</strong>
+            instalados con factor de potencia <strong>0,9</strong>; se estima que funciona el
+            <strong>80 %</strong> de la carga a la vez y se quiere dejar <strong>25 %</strong> de
+            reserva, con secundario trifásico de 220 V.
+        </p>
+        <ol>
+            <li>Demanda: 60 × 0,8 = <strong>48 kW</strong>.</li>
+            <li>Potencia aparente: 48 ÷ 0,9 = <strong>53,33 kVA</strong>.</li>
+            <li>Con reserva: 53,33 × 1,25 = <strong>66,67 kVA</strong>.</li>
+            <li>Capacidad comercial inmediata superior: <strong>75 kVA trifásico</strong>, que trabajaría al 66,67 ÷ 75 = 88,9 % de su capacidad.</li>
+            <li>Corriente del secundario a plena carga: 75 000 ÷ (√3 × 220) = <strong>196,8 A</strong>.</li>
+        </ol>
+        <p>
+            <strong>Corrientes de un trifásico.</strong> Transformador de <strong>75 kVA</strong>,
+            13 200 V / 220 V:
+        </p>
+        <ol>
+            <li>Primario: 75 000 ÷ (√3 × 13 200) = 75 000 ÷ 22 863 = <strong>3,28 A</strong>.</li>
+            <li>Secundario: 75 000 ÷ (√3 × 220) = 75 000 ÷ 381,05 = <strong>196,8 A</strong>.</li>
+            <li>Relación de tensiones: 13 200 ÷ 220 = <strong>60</strong>. En conexión delta–estrella, la relación de vueltas por fase es 13 200 ÷ (220 ÷ √3) = <strong>103,9</strong>.</li>
+        </ol>
+        <p>
+            <strong>Corrientes de un monofásico.</strong> Transformador de <strong>25 kVA</strong>,
+            13 200 V / 240 V: primario 25 000 ÷ 13 200 = <strong>1,89 A</strong>; secundario
+            25 000 ÷ 240 = <strong>104,2 A</strong>; relación 13 200 ÷ 240 = 55.
+        </p>
+        <p>
+            <strong>Relación de vueltas.</strong> Un devanado primario de <strong>1000 vueltas</strong>
+            y un secundario de <strong>50 vueltas</strong> dan a = 1000 ÷ 50 = 20. Con 13 200 V en el
+            primario, el secundario entrega 13 200 ÷ 20 = <strong>660 V</strong>, y si el primario
+            toma 2 A, el secundario entrega 2 × 20 = <strong>40 A</strong>.
+        </p>
+
+        <h3>Qué factor de demanda y qué reserva usar</h3>
+        <p>
+            El factor de demanda depende del tipo de instalación: en una vivienda o un comercio rara vez
+            funcionan todos los equipos a la vez, mientras que en un proceso continuo (bombeo, hornos,
+            una línea de producción) puede estar cerca de 1. Para instalaciones en México, el artículo
+            220 de la NOM-001-SEDE (equivalente al artículo 220 del NEC de EE. UU.) da factores de
+            demanda para ciertos tipos de carga. Si no tiene un dato mejor, use 1: el resultado queda
+            del lado seguro. Una reserva de 20 a 25 % es una práctica común para dejar lugar a cargas
+            futuras.
+        </p>
+
+        <h3>Limitaciones</h3>
+        <ul>
+            <li>El dimensionamiento supone cargas lineales y un solo factor de potencia para todo el conjunto.</li>
+            <li>No revisa el arranque de motores grandes ni las cargas con muchas armónicas (variadores, rectificadores, equipos de cómputo), que pueden exigir un transformador más grande o de diseño especial (factor K).</li>
+            <li>No considera la temperatura ambiente ni la altitud, que pueden reducir la capacidad del transformador; consulte la placa y el catálogo del fabricante.</li>
+            <li>El modo de vueltas usa el modelo ideal: sin pérdidas ni caída de tensión interna.</li>
+        </ul>
+        <p>
+            Los resultados son referenciales y sirven para anteproyectos y verificaciones. El proyecto
+            final debe cumplir la norma eléctrica de su país (NOM-001-SEDE en México, el Código
+            Nacional de Electricidad en Perú, el RETIE en Colombia) y lo que indique la compañía
+            suministradora.
+        </p>
+    </div>
+
+    <div slot="faq">
+        <details class="mb-3 p-4 rounded-lg bg-black/[0.02] dark:bg-white/[0.03] border border-black/[0.05] dark:border-white/[0.06]">
+            <summary class="font-semibold cursor-pointer text-[var(--deep-text)] dark:text-white/90">
+                ¿Cómo sé de cuántos kVA necesito un transformador?
+            </summary>
+            <p class="mt-3 text-black/70 dark:text-white/70 leading-relaxed">
+                Sume los kW de la carga, multiplíquelos por el factor de demanda, divida entre el factor de potencia y agregue la reserva: <strong>kVA = kW × Fd ÷ FP × (1 + reserva)</strong>. Con 60 kW, FP 0,9, factor de demanda 0,8 y 25 % de reserva resultan 66,7 kVA, así que se elige el comercial inmediato superior: <strong>75 kVA</strong>.
+            </p>
+        </details>
+
+        <details class="mb-3 p-4 rounded-lg bg-black/[0.02] dark:bg-white/[0.03] border border-black/[0.05] dark:border-white/[0.06]">
+            <summary class="font-semibold cursor-pointer text-[var(--deep-text)] dark:text-white/90">
+                ¿Cómo se calcula un transformador trifásico?
+            </summary>
+            <p class="mt-3 text-black/70 dark:text-white/70 leading-relaxed">
+                La capacidad se calcula igual que arriba y se elige de la serie trifásica (15, 30, 45, 75, 112,5, 150, 225, 300, 500 kVA…). La corriente de cada lado es <strong>I = kVA × 1000 ÷ (√3 × V)</strong>, con la tensión entre fases: un trifásico de 75 kVA a 13 200 V / 220 V toma 3,28 A en el primario y entrega 196,8 A en el secundario. Elija «Trifásico» en la calculadora.
+            </p>
+        </details>
+
+        <details class="mb-3 p-4 rounded-lg bg-black/[0.02] dark:bg-white/[0.03] border border-black/[0.05] dark:border-white/[0.06]">
+            <summary class="font-semibold cursor-pointer text-[var(--deep-text)] dark:text-white/90">
+                ¿Cómo se calcula un transformador monofásico?
+            </summary>
+            <p class="mt-3 text-black/70 dark:text-white/70 leading-relaxed">
+                Igual, pero sin el √3: <strong>I = kVA × 1000 ÷ V</strong>, y la capacidad se elige de la serie monofásica (10, 15, 25, 37,5, 50, 75, 100, 167 kVA…). Un monofásico de 25 kVA a 13 200 V / 240 V toma 1,89 A en el primario y entrega 104,2 A en el secundario. Elija «Monofásico» en la calculadora.
+            </p>
+        </details>
+
+        <details class="mb-3 p-4 rounded-lg bg-black/[0.02] dark:bg-white/[0.03] border border-black/[0.05] dark:border-white/[0.06]">
+            <summary class="font-semibold cursor-pointer text-[var(--deep-text)] dark:text-white/90">
+                ¿Qué es la relación de transformación y cómo se calcula?
+            </summary>
+            <p class="mt-3 text-black/70 dark:text-white/70 leading-relaxed">
+                Es el cociente entre la tensión del primario y la del secundario, igual al cociente entre sus vueltas: <strong>a = Vp ÷ Vs = Np ÷ Ns</strong>. Un transformador de 13 200 V a 220 V tiene a = 60. En trifásicos con conexión delta–estrella la relación de vueltas por fase es distinta (103,9 en ese ejemplo) porque el devanado en estrella recibe la tensión entre fases ÷ √3.
+            </p>
+        </details>
+
+        <details class="mb-3 p-4 rounded-lg bg-black/[0.02] dark:bg-white/[0.03] border border-black/[0.05] dark:border-white/[0.06]">
+            <summary class="font-semibold cursor-pointer text-[var(--deep-text)] dark:text-white/90">
+                ¿Por qué no hay transformador trifásico de 100 kVA?
+            </summary>
+            <p class="mt-3 text-black/70 dark:text-white/70 leading-relaxed">
+                En la serie de capacidades preferentes de IEEE C57.12.00 los trifásicos pasan de 75 a <strong>112,5 kVA</strong>. Si su cálculo da, por ejemplo, 90 o 100 kVA, la capacidad comercial siguiente es 112,5 kVA. En monofásicos sí existe el de 100 kVA.
+            </p>
+        </details>
+
+        <details class="p-4 rounded-lg bg-black/[0.02] dark:bg-white/[0.03] border border-black/[0.05] dark:border-white/[0.06]">
+            <summary class="font-semibold cursor-pointer text-[var(--deep-text)] dark:text-white/90">
+                ¿Esta calculadora de transformadores online es gratuita?
+            </summary>
+            <p class="mt-3 text-black/70 dark:text-white/70 leading-relaxed">
+                Sí. Funciona en línea desde el navegador, sin registro ni descarga, también en el celular. Calcula la capacidad en kVA, las corrientes del primario y del secundario y la relación de transformación, y muestra cada fórmula con sus números para que pueda comprobar el resultado.
+            </p>
+        </details>
+    </div>
+</ToolLayout>
